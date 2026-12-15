@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (30 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (36 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -35,6 +35,17 @@ CT was dropped on purpose. Not a git repo.
   cancer, lung cancer, lung cancer + blood, all. User asked for plain counts, NO base-rate/fold comparison. Kinase senses
   excluded (tyrosine, PI/phosphoinositide). Selection of the panel is unchanged (training cohort); literature is context only.
   Optional `NCBI_API_KEY` env for 10 req/s. Rebuild after rebuilding the marker panel.
+- Drug repurposing (branch `drug-repurposing`, 2026-12-15): `drugs/{repurpose,sources,service}.py` +
+  `scripts/build_drug_repurposing.py` -> `models/drugs/drug_repurposing.json` (API cache `data/drugs/api_cache.json`,
+  both gitignored). Idea 1 = in-silico target normalisation: a drug's abnormal targets are set to z=0 (inhibitor lowers
+  raised, activator raises lowered, unknown action treated as inhibition), propagated through the SAME kernel, re-scored
+  by the network classifier; delta logit < 0 = toward normal. Linear propagation => all drugs in one sparse matmul
+  (~0.4 s/patient), run live in `/api/patient/{pid}/drugs`. Idea 2 = metabolite mimicry: Tanimoto >= 0.5 (RDKit Morgan)
+  drug vs network metabolite, PLUS the mechanistic check "does the drug act on that metabolite's own curated enzyme"
+  (methotrexate ~ folate + DHFR). Evidence per drug: DGIdb (approved, curated/typed only), BindingDB affinity matched by
+  InChIKey skeleton, PubChem properties + Lipinski, ClinicalTrials.gov lung trials, PubMed lung papers -> novelty tier.
+  New UI tab "Drug repurposing"; assistant gets drug facts when the question mentions drugs/treatment.
+  NOTE: hypothesis generator only - no dose/exposure/selectivity/resistance, classifier was trained on tissue type.
 - TCGA data (slides, features, reports, `models/histology`) deleted 2026-12-15 at the user's request; CPTAC is the only cohort.
 - Notes stream: no pathology reports exist for CPTAC lung patients (GDC has none, open or controlled), so 0 attached; by data, not a bug.
 - LLM: Ollama service (systemd) with `llama3.2:3b` (default; 8B removed: ~15 min/answer on this CPU) and `nomic-embed-text`; retrieval is hybrid.

@@ -100,6 +100,8 @@ class LLMAgent:
                           + (f"; this sample's score {info['patient_score']:+.2f}" if info.get("patient_score") is not None else "")
                           + ("; PubMed publications per enriched pathway (cancer / lung cancer): " + ", ".join(
                               f"{t['term']} {t['n_cancer']}/{t['n_lung']}" for t in info["literature"]) if info.get("literature") else ""))
+        if pid and re.search(r"drug|repurpos|treat|therap|inhibitor|medic", question, flags=re.I):
+            facts += self.drug_facts(pid)
         user = (f"Question: {question}\n\nCurrent patient: {pid or 'none open'}\n\n"
                 + (f"Patient facts (from the app, exact):\n{facts}\n\n" if facts else "") + f"Sources:\n{context}")
         messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
@@ -147,6 +149,25 @@ class LLMAgent:
             model_time += msg.pop("_latency_s", 0)
             answer = (msg.get("content") or "").strip() or "I could not produce an answer."
         return answer, model_time
+
+    def drug_facts(self, pid, n: int = 4) -> str:
+        """Top repurposing candidates for this tumour (in-silico target normalisation), as exact facts."""
+        svc = getattr(self.s, "drugs", None)
+        if svc is None or pid not in self.s.activity.index:
+            return ""
+        try:
+            d = svc.patient(self.s.protein_z.loc[pid], self.s.activity.loc[pid], top=n)
+        except Exception:
+            return ""
+        if not d.get("available") or not d["candidates"]:
+            return "\n- Drug repurposing: no approved drug corrects an abnormal target in this sample"
+        L = [f"\n- Drug repurposing (research hypotheses, NOT treatment advice; in-silico normalisation of each approved drug's "
+             f"abnormal targets, re-scored by the network classifier; {d['n_correcting']} of {d['n_drugs']} drugs correct a target here):"]
+        for r in d["candidates"]:
+            tg = ", ".join(f"{t['gene']} z {t['z']:+.1f}" for t in r["targets"] if t["corrected"])[:80]
+            L.append(f"  {r['drug']}: effect {r['delta_logit']:+.2f} log-odds; corrects {tg}; {r['novelty']}"
+                     f" ({r['lung_cancer_trials'] if r['lung_cancer_trials'] is not None else '?'} lung cancer trials)")
+        return "\n".join(L)
 
     def patient_facts(self, pid: str) -> str:
         """Compact, exact summary of the open patient, so a small local model answers from facts instead of

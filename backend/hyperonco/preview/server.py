@@ -183,6 +183,17 @@ def create_app(state):
         bio = getattr(state, "biology", None)
         return bio.module_literature(m) if bio is not None and getattr(bio, "literature", None) else None
 
+    @app.get("/api/patient/{pid}/drugs")
+    def patient_drugs(pid: str, top: int = 25):
+        if pid not in state.results:
+            raise HTTPException(404, "unknown patient")
+        svc = getattr(state, "drugs", None)
+        if svc is None:
+            return {"available": False, "reason": "drug repurposing table not built (scripts/build_drug_repurposing.py)"}
+        if pid not in state.activity.index:
+            return {"available": False, "reason": "no proteomics for this sample"}
+        return _finite(svc.patient(state.protein_z.loc[pid], state.activity.loc[pid], top=min(max(top, 5), 60)))
+
     @app.get("/api/network")
     def network():
         n = state.nodes

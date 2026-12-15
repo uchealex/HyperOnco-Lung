@@ -18,3 +18,4 @@ data/network/*_distance.csv
 data/network/model/*.pkl
 models/network/*.pkl
 data/network/annotation/pubmed_cache.json
+data/drugs/

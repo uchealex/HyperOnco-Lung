@@ -229,6 +229,16 @@ def build_real_state(root, use_llm: bool = True, quiet: bool = False) -> Preview
         say(f"literature evidence (PubMed): {len(st.biology.literature.get('terms', {}))} terms for the panel markers and module annotation")
     else:
         say("literature evidence: not built (run scripts/build_literature_evidence.py)")
+    st.drugs = None
+    drug_file = P.models / "drugs" / "drug_repurposing.json"
+    if drug_file.exists() and ns is not None:
+        from ..drugs.service import DrugService
+        dd = json.loads(drug_file.read_text())
+        st.drugs = DrugService(dd, ns["kernel"].weights, ns["bundle"], nodes["r"], st.biology)
+        say(f"drug repurposing: {len(dd['drugs']):,} approved drugs on network proteins, "
+            f"{dd['counts']['mimicry_pairs']} metabolite-mimicry pairs (built {dd['built']})")
+    else:
+        say("drug repurposing: not built (run scripts/build_drug_repurposing.py)")
     say(f"curated biology: {len(st.biology.links):,} protein-lipid/metabolite links, "
         f"tissue map {'loaded' if st.biology.has_tissue else 'missing'}")
     st.arrival = {pid: pd.Timestamp.today().normalize() for pid in ids}     # research samples: date added, no invented visit history

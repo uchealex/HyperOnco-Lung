@@ -282,12 +282,12 @@ async function patient(main, pid) {
         <div class="small muted">Each bar is a stream's push on the score, in log-odds. Right = towards tumour. Starting point: ${r.baseline_logit.toFixed(2)}.${r.fusion_mode ? ` Fusion: ${esc(r.fusion_mode)}.` : ""}${r.not_scored ? ` ${r.not_scored.map(m => SLABEL[m]).join(" and ")} are shown but not scored (no public training data with non-cancer patients).` : ""}</div></div>
     </div>
     <div class="card">
-      <div class="tabs" role="tablist">${[["net", "Network"], ["met", "Monitoring metabolic biomarkers"], ["his", "Histology"], ["note", "Doctor's note"]].map(([k, l], i) => `<button class="tab ${i ? "" : "on"}" role="tab" data-k="${k}">${l}</button>`).join("")}</div>
-      <div id="tab-net"></div><div id="tab-met" hidden></div><div id="tab-his" hidden></div><div id="tab-note" hidden></div>
+      <div class="tabs" role="tablist">${[["net", "Network"], ["met", "Monitoring metabolic biomarkers"], ["drug", "Drug repurposing"], ["his", "Histology"], ["note", "Doctor's note"]].map(([k, l], i) => `<button class="tab ${i ? "" : "on"}" role="tab" data-k="${k}">${l}</button>`).join("")}</div>
+      <div id="tab-net"></div><div id="tab-met" hidden></div><div id="tab-drug" hidden></div><div id="tab-his" hidden></div><div id="tab-note" hidden></div>
     </div>
    </div>
    <div class="card chat" aria-label="Assistant"><h2>Assistant <span class="small muted">(${assistantLabel()})</span></h2>
-     <div class="chips" id="sugg">${["Why is the score " + r.tier + "?", "Which proteins drive the network signal?", "What metabolic imbalance is inferred?", "What did the slide show?", "What was removed from the note?", "How reliable is this score?", "Should we operate?"].map(x => `<button class="chip">${esc(x)}</button>`).join("")}</div>
+     <div class="chips" id="sugg">${["Why is the score " + r.tier + "?", "Which proteins drive the network signal?", "What metabolic imbalance is inferred?", "Which approved drugs could be repurposed here?", "What did the slide show?", "What was removed from the note?", "How reliable is this score?", "Should we operate?"].map(x => `<button class="chip">${esc(x)}</button>`).join("")}</div>
      <div class="log" id="log" aria-live="polite"></div>
      <form class="ask" id="askf"><input id="askq" placeholder="Ask about this patient…" aria-label="Question" autocomplete="off"><button class="btn">Ask</button></form>
    </div>
@@ -310,7 +310,8 @@ async function patient(main, pid) {
   // tabs
   main.querySelectorAll(".tab").forEach(b => b.onclick = () => {
     main.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
-    ["net", "met", "his", "note"].forEach(k => $("#tab-" + k).hidden = k !== b.dataset.k);
+    ["net", "met", "drug", "his", "note"].forEach(k => $("#tab-" + k).hidden = k !== b.dataset.k);
+    if (b.dataset.k === "drug" && !$("#tab-drug").dataset.loaded) { $("#tab-drug").dataset.loaded = 1; renderDrugTab($("#tab-drug"), pid); }
     window.dispatchEvent(new Event("resize"));
   });
   renderNetworkTab($("#tab-net"), d.network);
@@ -415,6 +416,66 @@ function renderNetworkTab(el, n) {
     customdata: mods.map(m => (n.titles && n.titles[m]) || ""),
     hovertemplate: "%{x}: <b>%{y:+.2f}</b><br>%{customdata}<extra></extra>" }],
     baseLayout({ margin: { l: 44, r: 8, t: 4, b: 30 }, yaxis: { zeroline: true, zerolinecolor: v("--axis"), gridcolor: v("--grid"), title: { text: "mean z vs normal" } } }), PLOT_CFG);
+}
+
+// ---------------------------------------------------------------- drug repurposing tab
+async function renderDrugTab(el, pid) {
+  el.innerHTML = '<div class="muted small" style="padding:10px">Simulating every approved drug on this tumour…</div>';
+  let d;
+  try { d = await api(`/api/patient/${encodeURIComponent(pid)}/drugs`); }
+  catch (e) { el.innerHTML = `<div class="small" style="color:var(--div-pos)">Could not load: ${esc(String(e.message || e))}</div>`; return; }
+  if (!d.available) { el.innerHTML = `<div class="muted small" style="padding:10px">${esc(d.reason || "Not available")}</div>`; return; }
+  const z = x => x === null || x === undefined ? '<span class="muted">n/m</span>' : `<span style="color:${x >= 0 ? v("--div-pos") : v("--div-neg")}">${x >= 0 ? "+" : ""}${x.toFixed(1)}</span>`;
+  const nov = t => `<span class="badge ${t.startsWith("new") ? "b-high" : t.startsWith("explored") ? "b-intermediate" : ""}">${esc(t)}</span>`;
+  const act = a => a === "inhibits" ? "inhibitor" : a === "activates" ? "activator" : "action not recorded";
+  const LQ = '("lung neoplasms"[mh] OR "lung cancer"[tiab] OR NSCLC[tiab] OR "lung adenocarcinoma"[tiab] OR "non-small cell lung"[tiab])';
+  const tgt = t => `<div style="margin-bottom:3px">${t.corrected ? "✓ " : '<span class="muted">· </span>'}<a href="https://www.uniprot.org/uniprotkb/${t.uniprot}" target="_blank" rel="noopener"><b>${esc(t.gene)}</b></a>
+      ${z(t.z)} <span class="small muted">${esc(act(t.action))}${t.curated_enzyme ? " · metabolic enzyme" : ""}</span>
+      ${t.panel_markers_linked && t.panel_markers_linked.length ? `<div class="small">makes/uses shifted marker: ${t.panel_markers_linked.map(m => esc(m.name)).join(", ")}</div>` : ""}</div>`;
+  const bind = r => {
+    const withAff = r.targets.filter(t => t.affinity);
+    if (withAff.length) return withAff.slice(0, 2).map(t => `<div><b>${t.affinity.p_affinity.toFixed(1)}</b> <span class="small">p${esc(t.affinity.type || "")} on ${esc(t.gene)}<br>(${t.affinity.nM >= 1000 ? (t.affinity.nM / 1000).toPrecision(3) + " µM" : t.affinity.nM.toPrecision(3) + " nM"}, ${t.affinity.n_measurements} meas.${t.affinity.pmid ? `, <a href="https://pubmed.ncbi.nlm.nih.gov/${t.affinity.pmid}/" target="_blank" rel="noopener">ref</a>` : ""})</span></div>`).join("");
+    const lig = r.targets.find(t => t.target_ligands_bindingdb != null);
+    return lig ? `<span class="small muted">no measurement for this drug; ${esc(lig.gene)} has ${lig.target_ligands_sub_um} ligands &lt; 1 µM in BindingDB</span>` : '<span class="small muted">–</span>';
+  };
+  const props = p => !p ? '<span class="small muted">no PubChem structure (biologic?)</span>' :
+    `<div class="small"><a href="https://pubchem.ncbi.nlm.nih.gov/compound/${p.CID}" target="_blank" rel="noopener">CID ${p.CID}</a><br>MW ${Number(p.MolecularWeight).toFixed(0)} · XLogP ${p.XLogP ?? "–"} · TPSA ${p.TPSA ?? "–"}<br>
+     ${p.lipinski_violations === 0 ? '<span style="color:var(--good, #2e7d32)">rule of 5 ✓</span>' : `${p.lipinski_violations} rule-of-5 violation${p.lipinski_violations > 1 ? "s" : ""}`}</div>`;
+  const lung = r => `${nov(r.novelty)}<div class="small">${r.lung_cancer_trials != null ? `<a href="https://clinicaltrials.gov/search?cond=lung%20cancer&intr=${encodeURIComponent(r.drug)}" target="_blank" rel="noopener">${r.lung_cancer_trials}</a> trials` : "trials –"} ·
+     ${r.pubmed_lung_cancer != null ? `<a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent('"' + r.drug + '"[tiab] AND ' + LQ)}" target="_blank" rel="noopener">${r.pubmed_lung_cancer}</a> papers` : "papers –"}</div>`;
+  const coh = c => !c ? "–" : `<div class="small">rank <b>${c.rank}</b><br>corrects a target in ${(c.share_corrected * 100).toFixed(0)}% of tumours<br>Δ LUAD ${c.mean_delta_logit_LUAD?.toFixed(2) ?? "–"} · LSCC ${c.mean_delta_logit_LSCC?.toFixed(2) ?? "–"}</div>`;
+  const m = d.meta || {};
+  el.innerHTML = `<div class="small" style="padding:8px 10px;border-left:3px solid var(--brand);background:var(--brand-tint);margin-bottom:10px">
+      <b>Research hypotheses, not treatment advice.</b> Approved drugs whose targets are measured in this tumour, ranked by an in-silico experiment:
+      the drug's abnormal targets are brought back to normal-lung levels (inhibitors lower raised targets, activators raise lowered ones),
+      the change is propagated through the protein–lipid–metabolite network, and the network classifier re-scores the inferred metabolic state.
+      Dose, exposure, selectivity and resistance are not modelled.</div>
+    <div class="kv"><div>Approved drugs screened</div><div><b>${d.n_drugs.toLocaleString()}</b> (DGIdb, curated or typed interactions)</div>
+      <div>Correct at least one abnormal target here</div><div><b>${d.n_correcting}</b></div>
+      <div>Marker-panel lipids/metabolites shifted</div><div>${d.panel_shifted} of the panel</div>
+      <div>Network tumour log-odds now</div><div>${d.base_logit.toFixed(2)}</div></div>
+    <h2 style="margin-top:14px">Repurposing candidates for this tumour</h2>
+    <table><thead><tr><th>Drug</th><th>Targets in this tumour (z)</th><th>Simulated effect</th><th>Binding strength (BindingDB)</th><th>Molecule (PubChem)</th><th>Lung cancer status</th><th>Held-out tumours</th></tr></thead><tbody>
+    ${d.candidates.map(r => `<tr><td><b>${esc(r.drug)}</b><div class="small muted">${r.targets_corrected} of ${r.n_targets} target${r.n_targets > 1 ? "s" : ""} corrected</div></td>
+      <td>${r.targets.slice(0, 3).map(tgt).join("")}${r.n_targets > 3 ? `<div class="small muted">+${r.n_targets - 3} more</div>` : ""}</td>
+      <td><b>${r.delta_logit.toFixed(2)}</b> <span class="small">log-odds</span>${r.panel_normalised ? `<div class="small">${r.panel_normalised} panel marker${r.panel_normalised > 1 ? "s" : ""} back in normal range</div>` : ""}</td>
+      <td>${bind(r)}</td><td>${props(r.pubchem)}</td><td>${lung(r)}</td><td>${coh(r.cohort)}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">No approved drug corrects an abnormal target in this sample.</td></tr>'}</tbody></table>
+    <div class="small muted" style="margin-top:4px">Simulated effect: change in the network classifier's tumour log-odds after the drug's targets are normalised (more negative = metabolic state closer to normal lung).
+      ✓ = target abnormal in this tumour in the direction the drug corrects. Binding: best measured affinity of this drug on its target, as p-value = −log10(M) (8 = 10 nM).
+      "New for lung cancer" = no registered lung cancer trial and fewer than 10 lung cancer papers. Held-out tumours: the same experiment on the ${m.n_held_out_tumours || ""} CPTAC tumours not used for training.</div>
+    <h2 style="margin-top:16px">Metabolite-mimetic drugs</h2>
+    <div class="small muted">Approved drugs that look like this tumour's most shifted metabolites (Morgan fingerprints, Tanimoto ≥ 0.5), so they may compete with the metabolite at the enzymes that make or use it — the antimetabolite idea behind methotrexate (resembles folate, inhibits its enzyme DHFR). A pair is only a real hypothesis when the drug is already known to act on one of that metabolite's own enzymes.</div>
+    ${d.mimicry.length ? `<table><thead><tr><th>Metabolite</th><th>Inferred activity</th><th>Similar approved drug</th><th>Tanimoto</th><th>Mechanistic support</th></tr></thead><tbody>
+      ${d.mimicry.map(x => x.drugs.map((g, i) => `<tr>
+        ${i ? "" : `<td rowspan="${x.drugs.length}"><a href="https://pubchem.ncbi.nlm.nih.gov/compound/${x.metabolite.split(":")[1]}" target="_blank" rel="noopener">${esc(x.name)}</a>${x.panel_marker ? ' <span class="badge b-intermediate">panel marker</span>' : ""}
+           <div class="small muted">${x.n_enzymes} curated enzyme${x.n_enzymes === 1 ? "" : "s"} · ${esc(x.hypothesis)}</div></td><td rowspan="${x.drugs.length}">${z(x.activity)}</td>`}
+        <td>${g.cid ? `<a href="https://pubchem.ncbi.nlm.nih.gov/compound/${g.cid}" target="_blank" rel="noopener">${esc(g.drug)}</a>` : esc(g.drug)} ${nov(g.novelty)}</td>
+        <td><b>${g.tanimoto.toFixed(2)}</b>${g.identical ? '<div class="small muted">is this metabolite</div>' : ""}</td>
+        <td>${g.shared_enzymes && g.shared_enzymes.length
+              ? `<span class="badge b-high">acts on its enzyme</span> ${g.shared_enzymes.map(e => `<a href="https://www.uniprot.org/uniprotkb/${e.uniprot}" target="_blank" rel="noopener">${esc(e.gene)}</a> <span class="small muted">(${esc(act(e.action))})</span>`).join(", ")}`
+              : '<span class="small muted">structure only</span>'}</td></tr>`).join("")).join("")}</tbody></table>`
+      : '<div class="muted small">No approved drug resembles this tumour\'s most shifted metabolites.</div>'}
+    <div class="small muted" style="margin-top:8px">Sources: DGIdb (drug–gene interactions), BindingDB (measured affinities), PubChem (structures, properties), ClinicalTrials.gov, PubMed. Built ${esc(m.built || "")}.</div>`;
 }
 
 function renderMetabolicTab(el, m) {
