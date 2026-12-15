@@ -1,0 +1,1877 @@
+{
+ "queries": {
+  "cancer": "(neoplasms[mh] OR cancer*[tiab] OR tumor*[tiab] OR tumour*[tiab] OR carcinoma*[tiab] OR malignan*[tiab])",
+  "lung_cancer": "(\"lung neoplasms\"[mh] OR \"lung cancer\"[tiab] OR \"lung cancers\"[tiab] OR \"lung adenocarcinoma\"[tiab] OR \"lung squamous\"[tiab] OR NSCLC[tiab] OR \"non-small cell lung\"[tiab] OR \"small cell lung\"[tiab] OR \"lung tumor\"[tiab] OR \"lung tumour\"[tiab])",
+  "blood": "(plasma[tiab] OR serum[tiab] OR blood[tiab] OR circulating[tiab])"
+ },
+ "terms": {
+  "1-arachidonoylglycerol": {
+   "term": "1-arachidonoylglycerol",
+   "query": "\"1-arachidonoylglycerol\"[tiab]",
+   "n_total": 22,
+   "n_cancer": 2,
+   "n_lung": 0,
+   "n_lung_blood": 0,
+   "top_lung_pmids": [],
+   "tier": "no lung cancer papers"
+  },
+  "Aerobic respiration and respiratory electron transport": {
+   "term": "Aerobic respiration and respiratory electron transport",
+   "query": "(\"electron transport chain\"[tiab] OR \"oxidative phosphorylation\"[tiab] OR \"mitochondrial respiration\"[tiab])",
+   "n_total": 55668,
+   "n_cancer": 11332,
+   "n_lung": 687,
+   "n_lung_blood": 57,
+   "top_lung_pmids": [
+    "38876105",
+    "39939778",
+    "34559989"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "CDC42 GTPase cycle": {
+   "term": "CDC42 GTPase cycle",
+   "query": "\"Cdc42\"[tiab]",
+   "n_total": 8186,
+   "n_cancer": 2232,
+   "n_lung": 169,
+   "n_lung_blood": 18,
+   "top_lung_pmids": [
+    "30136914",
+    "31980169",
+    "28816646"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "CHD3, CHD4, CHD5 subfamily": {
+   "term": "CHD3, CHD4, CHD5 subfamily",
+   "query": "(\"CHD4\"[tiab] OR \"CHD3\"[tiab] OR \"CHD5\"[tiab] OR \"NuRD\"[tiab])",
+   "n_total": 1658,
+   "n_cancer": 610,
+   "n_lung": 35,
+   "n_lung_blood": 1,
+   "top_lung_pmids": [
+    "30008631",
+    "22186629",
+    "27524420"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Chromatin modifying enzymes": {
+   "term": "Chromatin modifying enzymes",
+   "query": "(\"histone modification\"[tiab] OR \"histone modifications\"[tiab] OR \"histone methyltransferase\"[tiab] OR \"histone deacetylase\"[tiab] OR \"histone acetyltransferase\"[tiab])",
+   "n_total": 51973,
+   "n_cancer": 21207,
+   "n_lung": 1328,
+   "n_lung_blood": 65,
+   "top_lung_pmids": [
+    "31090223",
+    "20682643",
+    "19179890"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Chromatin organization": {
+   "term": "Chromatin organization",
+   "query": "(\"chromatin remodeling\"[tiab] OR \"chromatin remodelling\"[tiab] OR \"chromatin organization\"[tiab])",
+   "n_total": 20771,
+   "n_cancer": 6655,
+   "n_lung": 395,
+   "n_lung_blood": 24,
+   "top_lung_pmids": [
+    "29277754",
+    "36450331",
+    "37541244"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Clathrin-mediated endocytosis": {
+   "term": "Clathrin-mediated endocytosis",
+   "query": "(\"clathrin-mediated endocytosis\"[tiab] OR \"clathrin\"[tiab])",
+   "n_total": 12283,
+   "n_cancer": 1838,
+   "n_lung": 123,
+   "n_lung_blood": 23,
+   "top_lung_pmids": [
+    "29053471",
+    "22915586",
+    "24930590"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Complex I biogenesis": {
+   "term": "Complex I biogenesis",
+   "query": "(\"mitochondrial complex I\"[tiab] OR \"respiratory complex I\"[tiab] OR \"NADH dehydrogenase\"[tiab])",
+   "n_total": 8774,
+   "n_cancer": 1020,
+   "n_lung": 62,
+   "n_lung_blood": 4,
+   "top_lung_pmids": [
+    "40788065",
+    "22777349",
+    "27384481"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Cross-presentation of soluble exogenous antigens (endosomes)": {
+   "term": "Cross-presentation of soluble exogenous antigens (endosomes)",
+   "query": "(\"cross-presentation\"[tiab] OR \"antigen cross-presentation\"[tiab])",
+   "n_total": 2769,
+   "n_cancer": 1613,
+   "n_lung": 47,
+   "n_lung_blood": 7,
+   "top_lung_pmids": [
+    "40904209",
+    "39515330",
+    "38270915"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Cytosolic tRNA aminoacylation": {
+   "term": "Cytosolic tRNA aminoacylation",
+   "query": "(\"aminoacyl-tRNA synthetase\"[tiab] OR \"aminoacyl-tRNA synthetases\"[tiab] OR \"tRNA aminoacylation\"[tiab])",
+   "n_total": 4613,
+   "n_cancer": 326,
+   "n_lung": 35,
+   "n_lung_blood": 2,
+   "top_lung_pmids": [
+    "33330488",
+    "35546148",
+    "32549310"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Degradation of the extracellular matrix": {
+   "term": "Degradation of the extracellular matrix",
+   "query": "(\"matrix degradation\"[tiab] OR \"matrix metalloproteinase\"[tiab] OR \"matrix metalloproteinases\"[tiab])",
+   "n_total": 70502,
+   "n_cancer": 27635,
+   "n_lung": 2061,
+   "n_lung_blood": 324,
+   "top_lung_pmids": [
+    "37045997",
+    "38355937",
+    "30562054"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "ECM proteoglycans": {
+   "term": "ECM proteoglycans",
+   "query": "(\"proteoglycan\"[tiab] OR \"proteoglycans\"[tiab])",
+   "n_total": 33888,
+   "n_cancer": 6064,
+   "n_lung": 254,
+   "n_lung_blood": 49,
+   "top_lung_pmids": [
+    "37729426",
+    "25093697",
+    "39083319"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Extracellular matrix organization": {
+   "term": "Extracellular matrix organization",
+   "query": "\"extracellular matrix\"[tiab]",
+   "n_total": 153917,
+   "n_cancer": 38761,
+   "n_lung": 2078,
+   "n_lung_blood": 326,
+   "top_lung_pmids": [
+    "39243762",
+    "40402927",
+    "38115703"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Formation of RNA Pol II elongation complex": {
+   "term": "Formation of RNA Pol II elongation complex",
+   "query": "(\"transcription elongation\"[tiab] OR \"transcriptional elongation\"[tiab])",
+   "n_total": 4523,
+   "n_cancer": 816,
+   "n_lung": 35,
+   "n_lung_blood": 3,
+   "top_lung_pmids": [
+    "39075464",
+    "31321645",
+    "16741955"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Indole-3-Acetic Acid": {
+   "term": "Indole-3-Acetic Acid",
+   "query": "\"Indole-3-Acetic Acid\"[tiab]",
+   "n_total": 7043,
+   "n_cancer": 241,
+   "n_lung": 4,
+   "n_lung_blood": 1,
+   "top_lung_pmids": [
+    "40802513",
+    "43087043",
+    "42630717"
+   ],
+   "tier": "few lung cancer papers"
+  },
+  "Interleukin-3, Interleukin-5 and GM-CSF signaling": {
+   "term": "Interleukin-3, Interleukin-5 and GM-CSF signaling",
+   "query": "(\"interleukin-3\"[tiab] OR \"interleukin-5\"[tiab] OR \"GM-CSF\"[tiab])",
+   "n_total": 30072,
+   "n_cancer": 11052,
+   "n_lung": 507,
+   "n_lung_blood": 183,
+   "top_lung_pmids": [
+    "36018829",
+    "32894005",
+    "39395838"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Major pathway of rRNA processing in the nucleolus and cytosol": {
+   "term": "Major pathway of rRNA processing in the nucleolus and cytosol",
+   "query": "(\"rRNA processing\"[tiab] OR \"ribosome biogenesis\"[tiab] OR \"ribosomal RNA processing\"[tiab])",
+   "n_total": 6786,
+   "n_cancer": 1685,
+   "n_lung": 81,
+   "n_lung_blood": 3,
+   "top_lung_pmids": [
+    "40316986",
+    "33079728",
+    "30077122"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Mitochondrial ribosome-associated quality control": {
+   "term": "Mitochondrial ribosome-associated quality control",
+   "query": "(\"mitochondrial translation\"[tiab] OR \"mitochondrial ribosome\"[tiab] OR \"mitoribosome\"[tiab])",
+   "n_total": 2178,
+   "n_cancer": 301,
+   "n_lung": 20,
+   "n_lung_blood": 0,
+   "top_lung_pmids": [
+    "36774778",
+    "37323822",
+    "33065148"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Negative regulation of the PI3K/AKT network": {
+   "term": "Negative regulation of the PI3K/AKT network",
+   "query": "(\"PI3K/AKT\"[tiab] OR \"PI3K-AKT\"[tiab] OR \"PI3K/Akt signaling\"[tiab])",
+   "n_total": 63389,
+   "n_cancer": 33735,
+   "n_lung": 3261,
+   "n_lung_blood": 229,
+   "top_lung_pmids": [
+    "41150710",
+    "39369217",
+    "39580524"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Processing of Intronless Pre-mRNAs": {
+   "term": "Processing of Intronless Pre-mRNAs",
+   "query": "(\"mRNA processing\"[tiab] OR \"pre-mRNA processing\"[tiab] OR \"intronless\"[tiab])",
+   "n_total": 5584,
+   "n_cancer": 860,
+   "n_lung": 58,
+   "n_lung_blood": 3,
+   "top_lung_pmids": [
+    "41861784",
+    "25131192",
+    "25619475"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Proteasome assembly": {
+   "term": "Proteasome assembly",
+   "query": "(\"proteasome\"[tiab] OR \"proteasomes\"[tiab])",
+   "n_total": 49184,
+   "n_cancer": 18484,
+   "n_lung": 1031,
+   "n_lung_blood": 52,
+   "top_lung_pmids": [
+    "37978273",
+    "38461173",
+    "36594471"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Protocatechuic Acid": {
+   "term": "Protocatechuic Acid",
+   "query": "\"Protocatechuic Acid\"[tiab]",
+   "n_total": 2873,
+   "n_cancer": 337,
+   "n_lung": 22,
+   "n_lung_blood": 2,
+   "top_lung_pmids": [
+    "25356681",
+    "15165144",
+    "29366947"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "RHO GTPase cycle": {
+   "term": "RHO GTPase cycle",
+   "query": "(\"Rho GTPase\"[tiab] OR \"Rho GTPases\"[tiab])",
+   "n_total": 7035,
+   "n_cancer": 2158,
+   "n_lung": 140,
+   "n_lung_blood": 15,
+   "top_lung_pmids": [
+    "28657426",
+    "23148235",
+    "31298335"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "RHOA GTPase cycle": {
+   "term": "RHOA GTPase cycle",
+   "query": "\"RhoA\"[tiab]",
+   "n_total": 13727,
+   "n_cancer": 3946,
+   "n_lung": 294,
+   "n_lung_blood": 26,
+   "top_lung_pmids": [
+    "32483387",
+    "36323783",
+    "37729426"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "RNA Polymerase II Pre-transcription Events": {
+   "term": "RNA Polymerase II Pre-transcription Events",
+   "query": "(\"transcription initiation\"[tiab] OR \"RNA polymerase II\"[tiab])",
+   "n_total": 24711,
+   "n_cancer": 3709,
+   "n_lung": 170,
+   "n_lung_blood": 10,
+   "top_lung_pmids": [
+    "30409083",
+    "36709426",
+    "41861784"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "RNA Polymerase II Transcription Termination": {
+   "term": "RNA Polymerase II Transcription Termination",
+   "query": "(\"transcription termination\"[tiab] OR \"mRNA 3' end processing\"[tiab] OR \"polyadenylation\"[tiab])",
+   "n_total": 12883,
+   "n_cancer": 1656,
+   "n_lung": 98,
+   "n_lung_blood": 3,
+   "top_lung_pmids": [
+    "37903990",
+    "39003419",
+    "31301362"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "RSV-host interactions": {
+   "term": "RSV-host interactions",
+   "query": "\"respiratory syncytial virus\"[tiab]",
+   "n_total": 22305,
+   "n_cancer": 790,
+   "n_lung": 36,
+   "n_lung_blood": 2,
+   "top_lung_pmids": [
+    "30643021",
+    "26819185",
+    "28901900"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "RUNX1 interacts with co-factors whose precise effect on RUNX1 targets is not known": {
+   "term": "RUNX1 interacts with co-factors whose precise effect on RUNX1 targets is not known",
+   "query": "\"RUNX1\"[tiab]",
+   "n_total": 5431,
+   "n_cancer": 3236,
+   "n_lung": 44,
+   "n_lung_blood": 6,
+   "top_lung_pmids": [
+    "29224995",
+    "37967345",
+    "33202495"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Signaling by Interleukins": {
+   "term": "Signaling by Interleukins",
+   "query": "(\"interleukin\"[tiab] OR \"interleukins\"[tiab])",
+   "n_total": 329884,
+   "n_cancer": 145467,
+   "n_lung": 4129,
+   "n_lung_blood": 1372,
+   "top_lung_pmids": [
+    "19505916",
+    "40205583",
+    "34290408"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Transcriptional regulation of white adipocyte differentiation": {
+   "term": "Transcriptional regulation of white adipocyte differentiation",
+   "query": "(\"adipocyte differentiation\"[tiab] OR \"adipogenesis\"[tiab])",
+   "n_total": 19625,
+   "n_cancer": 2284,
+   "n_lung": 35,
+   "n_lung_blood": 8,
+   "top_lung_pmids": [
+    "38779820",
+    "24621612",
+    "31524168"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "Translation": {
+   "term": "Translation",
+   "query": "(\"mRNA translation\"[tiab] OR \"protein synthesis\"[tiab] OR \"translation initiation\"[tiab] OR \"translational control\"[tiab])",
+   "n_total": 109058,
+   "n_cancer": 17688,
+   "n_lung": 736,
+   "n_lung_blood": 53,
+   "top_lung_pmids": [
+    "33277855",
+    "18056456",
+    "26227824"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "Vpu mediated degradation of CD4": {
+   "term": "Vpu mediated degradation of CD4",
+   "query": "\"Vpu\"[tiab]",
+   "n_total": 1150,
+   "n_cancer": 23,
+   "n_lung": 0,
+   "n_lung_blood": 0,
+   "top_lung_pmids": [],
+   "tier": "no lung cancer papers"
+  },
+  "ceramide": {
+   "term": "ceramide",
+   "query": "\"ceramide\"[tiab]",
+   "n_total": 17560,
+   "n_cancer": 4195,
+   "n_lung": 216,
+   "n_lung_blood": 40,
+   "top_lung_pmids": [
+    "40923969",
+    "25347576",
+    "28042036"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "dATP": {
+   "term": "dATP",
+   "query": "\"dATP\"[tiab]",
+   "n_total": 2533,
+   "n_cancer": 437,
+   "n_lung": 19,
+   "n_lung_blood": 3,
+   "top_lung_pmids": [
+    "15126288",
+    "23268450",
+    "11408937"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "diacylglycerol": {
+   "term": "diacylglycerol",
+   "query": "\"diacylglycerol\"[tiab]",
+   "n_total": 15660,
+   "n_cancer": 1861,
+   "n_lung": 56,
+   "n_lung_blood": 13,
+   "top_lung_pmids": [
+    "21747132",
+    "35847486",
+    "33593821"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "eicosanoid": {
+   "term": "eicosanoid",
+   "query": "\"eicosanoid\"[tiab]",
+   "n_total": 6341,
+   "n_cancer": 966,
+   "n_lung": 64,
+   "n_lung_blood": 8,
+   "top_lung_pmids": [
+    "39923569",
+    "7681268",
+    "9062364"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "galactosyldiacylglycerol": {
+   "term": "galactosyldiacylglycerol",
+   "query": "\"galactosyldiacylglycerol\"[tiab]",
+   "n_total": 26,
+   "n_cancer": 0,
+   "n_lung": 0,
+   "n_lung_blood": 0,
+   "top_lung_pmids": [],
+   "tier": "no lung cancer papers"
+  },
+  "globotriaosylceramide": {
+   "term": "globotriaosylceramide",
+   "query": "\"globotriaosylceramide\"[tiab]",
+   "n_total": 1519,
+   "n_cancer": 172,
+   "n_lung": 3,
+   "n_lung_blood": 2,
+   "top_lung_pmids": [
+    "3345524",
+    "26004871",
+    "7624357"
+   ],
+   "tier": "few lung cancer papers"
+  },
+  "glycosylceramide": {
+   "term": "glycosylceramide",
+   "query": "\"glycosylceramide\"[tiab]",
+   "n_total": 84,
+   "n_cancer": 19,
+   "n_lung": 1,
+   "n_lung_blood": 1,
+   "top_lung_pmids": [
+    "42132990"
+   ],
+   "tier": "few lung cancer papers"
+  },
+  "hydroxyproline": {
+   "term": "hydroxyproline",
+   "query": "\"hydroxyproline\"[tiab]",
+   "n_total": 15779,
+   "n_cancer": 1507,
+   "n_lung": 101,
+   "n_lung_blood": 45,
+   "top_lung_pmids": [
+    "33953686",
+    "21905822",
+    "30810263"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "monoacylglycerol": {
+   "term": "monoacylglycerol",
+   "query": "\"monoacylglycerol\"[tiab]",
+   "n_total": 2331,
+   "n_cancer": 241,
+   "n_lung": 12,
+   "n_lung_blood": 1,
+   "top_lung_pmids": [
+    "11802812",
+    "32143183",
+    "29540562"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "ornithine": {
+   "term": "ornithine",
+   "query": "\"ornithine\"[tiab]",
+   "n_total": 19900,
+   "n_cancer": 3807,
+   "n_lung": 123,
+   "n_lung_blood": 20,
+   "top_lung_pmids": [
+    "15542977",
+    "32911426",
+    "29163826"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "phosphatidic acid": {
+   "term": "phosphatidic acid",
+   "query": "\"phosphatidic acid\"[tiab]",
+   "n_total": 8024,
+   "n_cancer": 784,
+   "n_lung": 31,
+   "n_lung_blood": 8,
+   "top_lung_pmids": [
+    "34589397",
+    "33593821",
+    "27120792"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "phosphatidylcholine": {
+   "term": "phosphatidylcholine",
+   "query": "\"phosphatidylcholine\"[tiab]",
+   "n_total": 37121,
+   "n_cancer": 3182,
+   "n_lung": 169,
+   "n_lung_blood": 50,
+   "top_lung_pmids": [
+    "39208806",
+    "29396267",
+    "25772421"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "phosphatidylethanolamine": {
+   "term": "phosphatidylethanolamine",
+   "query": "\"phosphatidylethanolamine\"[tiab]",
+   "n_total": 21167,
+   "n_cancer": 1580,
+   "n_lung": 102,
+   "n_lung_blood": 32,
+   "top_lung_pmids": [
+    "39208806",
+    "39710370",
+    "30967175"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "phosphatidylglycerol": {
+   "term": "phosphatidylglycerol",
+   "query": "\"phosphatidylglycerol\"[tiab]",
+   "n_total": 10649,
+   "n_cancer": 250,
+   "n_lung": 35,
+   "n_lung_blood": 6,
+   "top_lung_pmids": [
+    "37258473",
+    "35019443",
+    "25483673"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "phosphatidylserine": {
+   "term": "phosphatidylserine",
+   "query": "\"phosphatidylserine\"[tiab]",
+   "n_total": 18975,
+   "n_cancer": 3323,
+   "n_lung": 173,
+   "n_lung_blood": 43,
+   "top_lung_pmids": [
+    "34589397",
+    "23035304",
+    "40408405"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "phosphohydroxypyruvic acid": {
+   "term": "phosphohydroxypyruvic acid",
+   "query": "\"phosphohydroxypyruvic acid\"[tiab]",
+   "n_total": 5,
+   "n_cancer": 1,
+   "n_lung": 0,
+   "n_lung_blood": 0,
+   "top_lung_pmids": [],
+   "tier": "no lung cancer papers"
+  },
+  "phosphoinositide": {
+   "term": "phosphoinositide",
+   "query": "(\"phosphoinositide\"[tiab] NOT (\"phosphoinositide 3-kinase\"[tiab] OR \"phosphoinositide-3-kinase\"[tiab] OR \"phosphoinositide 3 kinase\"[tiab] OR PI3K[tiab]))",
+   "n_total": 10590,
+   "n_cancer": 1603,
+   "n_lung": 51,
+   "n_lung_blood": 6,
+   "top_lung_pmids": [
+    "21387259",
+    "40143438",
+    "9581826"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "sarcosine": {
+   "term": "sarcosine",
+   "query": "\"sarcosine\"[tiab]",
+   "n_total": 2382,
+   "n_cancer": 367,
+   "n_lung": 14,
+   "n_lung_blood": 3,
+   "top_lung_pmids": [
+    "39405736",
+    "27485601",
+    "30040921"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "spermine": {
+   "term": "spermine",
+   "query": "\"spermine\"[tiab]",
+   "n_total": 10648,
+   "n_cancer": 2079,
+   "n_lung": 115,
+   "n_lung_blood": 10,
+   "top_lung_pmids": [
+    "40485050",
+    "35458639",
+    "27039150"
+   ],
+   "tier": "well studied in lung cancer"
+  },
+  "sphingomyelin": {
+   "term": "sphingomyelin",
+   "query": "\"sphingomyelin\"[tiab]",
+   "n_total": 12313,
+   "n_cancer": 1652,
+   "n_lung": 74,
+   "n_lung_blood": 28,
+   "top_lung_pmids": [
+    "34589397",
+    "15648956",
+    "27660431"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "triacylglycerol": {
+   "term": "triacylglycerol",
+   "query": "\"triacylglycerol\"[tiab]",
+   "n_total": 15465,
+   "n_cancer": 734,
+   "n_lung": 17,
+   "n_lung_blood": 1,
+   "top_lung_pmids": [
+    "41259048",
+    "28465236",
+    "29457907"
+   ],
+   "tier": "studied in lung cancer"
+  },
+  "tyrosine": {
+   "term": "tyrosine",
+   "query": "(\"tyrosine\"[tiab] NOT (\"tyrosine kinase\"[tiab] OR \"tyrosine kinases\"[tiab] OR \"tyrosine phosphorylation\"[tiab] OR \"tyrosine phosphatase\"[tiab]))",
+   "n_total": 84044,
+   "n_cancer": 10057,
+   "n_lung": 467,
+   "n_lung_blood": 68,
+   "top_lung_pmids": [
+    "42592642",
+    "31428570",
+    "16505275"
+   ],
+   "tier": "well studied in lung cancer"
+  }
+ },
+ "markers": {
+  "SLM:000390556": {
+   "term": "ceramide",
+   "level": "lipid class"
+  },
+  "SLM:000058914": {
+   "term": "phosphatidylserine",
+   "level": "lipid class"
+  },
+  "SLM:000000695": {
+   "term": "phosphatidylcholine",
+   "level": "lipid class"
+  },
+  "SLM:000000880": {
+   "term": "glycosylceramide",
+   "level": "lipid class"
+  },
+  "SLM:000597927": {
+   "term": "eicosanoid",
+   "level": "lipid class"
+  },
+  "pubchem:802": {
+   "term": "Indole-3-Acetic Acid",
+   "level": "compound"
+  },
+  "SLM:000098426": {
+   "term": "phosphatidylethanolamine",
+   "level": "lipid class"
+  },
+  "SLM:000057824": {
+   "term": "phosphatidylglycerol",
+   "level": "lipid class"
+  },
+  "pubchem:15993": {
+   "term": "dATP",
+   "level": "compound"
+  },
+  "SLM:000089306": {
+   "term": "phosphatidylcholine",
+   "level": "lipid class"
+  },
+  "pubchem:105": {
+   "term": "phosphohydroxypyruvic acid",
+   "level": "compound"
+  },
+  "SLM:000000347": {
+   "term": "phosphoinositide",
+   "level": "lipid class"
+  },
+  "SLM:000308863": {
+   "term": "diacylglycerol",
+   "level": "lipid class"
+  },
+  "SLM:000597901": {
+   "term": "eicosanoid",
+   "level": "lipid class"
+  },
+  "SLM:000043242": {
+   "term": "phosphatidic acid",
+   "level": "lipid class"
+  },
+  "SLM:000391234": {
+   "term": "ceramide",
+   "level": "lipid class"
+  },
+  "SLM:000056501": {
+   "term": "phosphatidylcholine",
+   "level": "lipid class"
+  },
+  "pubchem:1103": {
+   "term": "spermine",
+   "level": "compound"
+  },
+  "SLM:000394560": {
+   "term": "sphingomyelin",
+   "level": "lipid class"
+  },
+  "SLM:000308984": {
+   "term": "diacylglycerol",
+   "level": "lipid class"
+  },
+  "pubchem:5810": {
+   "term": "hydroxyproline",
+   "level": "compound"
+  },
+  "SLM:000392289": {
+   "term": "ceramide",
+   "level": "lipid class"
+  },
+  "pubchem:72": {
+   "term": "Protocatechuic Acid",
+   "level": "compound"
+  },
+  "SLM:000000341": {
+   "term": "monoacylglycerol",
+   "level": "lipid class"
+  },
+  "SLM:000501141": {
+   "term": "galactosyldiacylglycerol",
+   "level": "lipid class"
+  },
+  "SLM:000099770": {
+   "term": "phosphatidylethanolamine",
+   "level": "lipid class"
+  },
+  "SLM:000389532": {
+   "term": "1-arachidonoylglycerol",
+   "level": "lipid"
+  },
+  "SLM:000308279": {
+   "term": "triacylglycerol",
+   "level": "lipid class"
+  },
+  "SLM:000393373": {
+   "term": "ceramide",
+   "level": "lipid class"
+  },
+  "SLM:000099410": {
+   "term": "phosphatidylethanolamine",
+   "level": "lipid class"
+  },
+  "pubchem:6262": {
+   "term": "ornithine",
+   "level": "compound"
+  },
+  "pubchem:1088": {
+   "term": "sarcosine",
+   "level": "compound"
+  },
+  "SLM:000000928": {
+   "term": "eicosanoid",
+   "level": "lipid class"
+  },
+  "SLM:000117148": {
+   "term": "triacylglycerol",
+   "level": "lipid class"
+  },
+  "pubchem:6057": {
+   "term": "tyrosine",
+   "level": "compound"
+  },
+  "SLM:000485803": {
+   "term": "globotriaosylceramide",
+   "level": "lipid class"
+  }
+ },
+ "modules": {
+  "M1": [
+   {
+    "term": "Processing of Intronless Pre-mRNAs",
+    "kind": "pathway",
+    "query": "(\"mRNA processing\"[tiab] OR \"pre-mRNA processing\"[tiab] OR \"intronless\"[tiab])",
+    "fdr": 8.8e-10,
+    "fold": 11.61,
+    "merged": [
+     "Processing of Capped Intronless Pre-mRNA"
+    ]
+   },
+   {
+    "term": "RNA Polymerase II Transcription Termination",
+    "kind": "pathway",
+    "query": "(\"transcription termination\"[tiab] OR \"mRNA 3' end processing\"[tiab] OR \"polyadenylation\"[tiab])",
+    "fdr": 2.47e-07,
+    "fold": 7.88,
+    "merged": []
+   }
+  ],
+  "M2": [
+   {
+    "term": "Proteasome assembly",
+    "kind": "pathway",
+    "query": "(\"proteasome\"[tiab] OR \"proteasomes\"[tiab])",
+    "fdr": 6.58e-55,
+    "fold": 15.44,
+    "merged": []
+   },
+   {
+    "term": "Cross-presentation of soluble exogenous antigens (endosomes)",
+    "kind": "pathway",
+    "query": "(\"cross-presentation\"[tiab] OR \"antigen cross-presentation\"[tiab])",
+    "fdr": 1.85e-36,
+    "fold": 14.11,
+    "merged": []
+   },
+   {
+    "term": "Vpu mediated degradation of CD4",
+    "kind": "pathway",
+    "query": "\"Vpu\"[tiab]",
+    "fdr": 3.03e-33,
+    "fold": 13.96,
+    "merged": []
+   }
+  ],
+  "M3": [
+   {
+    "term": "Aerobic respiration and respiratory electron transport",
+    "kind": "pathway",
+    "query": "(\"electron transport chain\"[tiab] OR \"oxidative phosphorylation\"[tiab] OR \"mitochondrial respiration\"[tiab])",
+    "fdr": 2.41e-88,
+    "fold": 6.41,
+    "merged": [
+     "Respiratory electron transport"
+    ]
+   },
+   {
+    "term": "Complex I biogenesis",
+    "kind": "pathway",
+    "query": "(\"mitochondrial complex I\"[tiab] OR \"respiratory complex I\"[tiab] OR \"NADH dehydrogenase\"[tiab])",
+    "fdr": 4.43e-43,
+    "fold": 8.68,
+    "merged": []
+   }
+  ],
+  "M4": [
+   {
+    "term": "Extracellular matrix organization",
+    "kind": "pathway",
+    "query": "\"extracellular matrix\"[tiab]",
+    "fdr": 2.41e-33,
+    "fold": 4.04,
+    "merged": []
+   },
+   {
+    "term": "ECM proteoglycans",
+    "kind": "pathway",
+    "query": "(\"proteoglycan\"[tiab] OR \"proteoglycans\"[tiab])",
+    "fdr": 1.94e-18,
+    "fold": 6.06,
+    "merged": []
+   },
+   {
+    "term": "Degradation of the extracellular matrix",
+    "kind": "pathway",
+    "query": "(\"matrix degradation\"[tiab] OR \"matrix metalloproteinase\"[tiab] OR \"matrix metalloproteinases\"[tiab])",
+    "fdr": 1.48e-16,
+    "fold": 4.41,
+    "merged": []
+   }
+  ],
+  "M5": [
+   {
+    "term": "RNA Polymerase II Pre-transcription Events",
+    "kind": "pathway",
+    "query": "(\"transcription initiation\"[tiab] OR \"RNA polymerase II\"[tiab])",
+    "fdr": 1.67e-10,
+    "fold": 4.75,
+    "merged": []
+   },
+   {
+    "term": "RUNX1 interacts with co-factors whose precise effect on RUNX1 targets is not known",
+    "kind": "pathway",
+    "query": "\"RUNX1\"[tiab]",
+    "fdr": 4.83e-08,
+    "fold": 6.17,
+    "merged": []
+   },
+   {
+    "term": "Formation of RNA Pol II elongation complex",
+    "kind": "pathway",
+    "query": "(\"transcription elongation\"[tiab] OR \"transcriptional elongation\"[tiab])",
+    "fdr": 4.83e-08,
+    "fold": 4.86,
+    "merged": []
+   }
+  ],
+  "M6": [
+   {
+    "term": "Chromatin organization",
+    "kind": "pathway",
+    "query": "(\"chromatin remodeling\"[tiab] OR \"chromatin remodelling\"[tiab] OR \"chromatin organization\"[tiab])",
+    "fdr": 6.66e-56,
+    "fold": 5.84,
+    "merged": []
+   },
+   {
+    "term": "Chromatin modifying enzymes",
+    "kind": "pathway",
+    "query": "(\"histone modification\"[tiab] OR \"histone modifications\"[tiab] OR \"histone methyltransferase\"[tiab] OR \"histone deacetylase\"[tiab] OR \"histone acetyltransferase\"[tiab])",
+    "fdr": 1.27e-46,
+    "fold": 6.47,
+    "merged": []
+   },
+   {
+    "term": "CHD3, CHD4, CHD5 subfamily",
+    "kind": "pathway",
+    "query": "(\"CHD4\"[tiab] OR \"CHD3\"[tiab] OR \"CHD5\"[tiab] OR \"NuRD\"[tiab])",
+    "fdr": 8.59e-43,
+    "fold": 12.37,
+    "merged": []
+   }
+  ],
+  "M7": [
+   {
+    "term": "Mitochondrial ribosome-associated quality control",
+    "kind": "pathway",
+    "query": "(\"mitochondrial translation\"[tiab] OR \"mitochondrial ribosome\"[tiab] OR \"mitoribosome\"[tiab])",
+    "fdr": 2.38e-37,
+    "fold": 9.68,
+    "merged": [
+     "Mitochondrial translation initiation",
+     "Mitochondrial translation elongation"
+    ]
+   }
+  ],
+  "M8": [
+   {
+    "term": "RHO GTPase cycle",
+    "kind": "pathway",
+    "query": "(\"Rho GTPase\"[tiab] OR \"Rho GTPases\"[tiab])",
+    "fdr": 1.95e-16,
+    "fold": 2.94,
+    "merged": []
+   },
+   {
+    "term": "CDC42 GTPase cycle",
+    "kind": "pathway",
+    "query": "\"Cdc42\"[tiab]",
+    "fdr": 7.16e-09,
+    "fold": 3.62,
+    "merged": []
+   },
+   {
+    "term": "RHOA GTPase cycle",
+    "kind": "pathway",
+    "query": "\"RhoA\"[tiab]",
+    "fdr": 1.2e-07,
+    "fold": 3.46,
+    "merged": []
+   }
+  ],
+  "M9": [
+   {
+    "term": "Transcriptional regulation of white adipocyte differentiation",
+    "kind": "pathway",
+    "query": "(\"adipocyte differentiation\"[tiab] OR \"adipogenesis\"[tiab])",
+    "fdr": 3.29e-13,
+    "fold": 4.87,
+    "merged": [
+     "Adipogenesis"
+    ]
+   },
+   {
+    "term": "RSV-host interactions",
+    "kind": "pathway",
+    "query": "\"respiratory syncytial virus\"[tiab]",
+    "fdr": 6.85e-11,
+    "fold": 4.21,
+    "merged": []
+   }
+  ],
+  "M10": [
+   {
+    "term": "Signaling by Interleukins",
+    "kind": "pathway",
+    "query": "(\"interleukin\"[tiab] OR \"interleukins\"[tiab])",
+    "fdr": 5.05e-41,
+    "fold": 3.02,
+    "merged": []
+   },
+   {
+    "term": "Negative regulation of the PI3K/AKT network",
+    "kind": "pathway",
+    "query": "(\"PI3K/AKT\"[tiab] OR \"PI3K-AKT\"[tiab] OR \"PI3K/Akt signaling\"[tiab])",
+    "fdr": 7.6e-31,
+    "fold": 4.99,
+    "merged": []
+   },
+   {
+    "term": "Interleukin-3, Interleukin-5 and GM-CSF signaling",
+    "kind": "pathway",
+    "query": "(\"interleukin-3\"[tiab] OR \"interleukin-5\"[tiab] OR \"GM-CSF\"[tiab])",
+    "fdr": 1.82e-30,
+    "fold": 7.07,
+    "merged": []
+   }
+  ],
+  "M11": [
+   {
+    "term": "Major pathway of rRNA processing in the nucleolus and cytosol",
+    "kind": "pathway",
+    "query": "(\"rRNA processing\"[tiab] OR \"ribosome biogenesis\"[tiab] OR \"ribosomal RNA processing\"[tiab])",
+    "fdr": 2.03e-58,
+    "fold": 4.67,
+    "merged": [
+     "rRNA processing in the nucleus and cytosol",
+     "rRNA processing"
+    ]
+   }
+  ],
+  "M12": [
+   {
+    "term": "Translation",
+    "kind": "pathway",
+    "query": "(\"mRNA translation\"[tiab] OR \"protein synthesis\"[tiab] OR \"translation initiation\"[tiab] OR \"translational control\"[tiab])",
+    "fdr": 9.05e-16,
+    "fold": 2.81,
+    "merged": []
+   },
+   {
+    "term": "Clathrin-mediated endocytosis",
+    "kind": "pathway",
+    "query": "(\"clathrin-mediated endocytosis\"[tiab] OR \"clathrin\"[tiab])",
+    "fdr": 7.65e-15,
+    "fold": 3.9,
+    "merged": []
+   },
+   {
+    "term": "Cytosolic tRNA aminoacylation",
+    "kind": "pathway",
+    "query": "(\"aminoacyl-tRNA synthetase\"[tiab] OR \"aminoacyl-tRNA synthetases\"[tiab] OR \"tRNA aminoacylation\"[tiab])",
+    "fdr": 3.49e-14,
+    "fold": 9.13,
+    "merged": []
+   }
+  ]
+ },
+ "papers": {
+  "11408937": {
+   "title": "Interference of gemcitabine triphosphate with the measurements of deoxynucleotides using an optimized DNA polymerase elongation assay.",
+   "year": "2001",
+   "journal": "Int J Oncol"
+  },
+  "11802812": {
+   "title": "Anti-tumor effect of chemically synthesized sulfolipids based on sea urchin's natural sulfonoquinovosylmonoacylglycerols.",
+   "year": "2002",
+   "journal": "Jpn J Cancer Res"
+  },
+  "15126288": {
+   "title": "Biological significance of the defense mechanisms against oxidative damage in nucleic acids caused by reactive oxygen species: from mitochondria to nuclei.",
+   "year": "2004",
+   "journal": "Ann N Y Acad Sci"
+  },
+  "15165144": {
+   "title": "Phelligridins C-F: cytotoxic pyrano[4,3-c][2]benzopyran-1,6-dione and furo[3,2-c]pyran-4-one derivatives from the fungus Phellinus igniarius.",
+   "year": "2004",
+   "journal": "J Nat Prod"
+  },
+  "15542977": {
+   "title": "Meningioma: an update.",
+   "year": "2004",
+   "journal": "Curr Opin Neurol"
+  },
+  "15648956": {
+   "title": "MS-209 Schering.",
+   "year": "2004",
+   "journal": "Curr Opin Investig Drugs"
+  },
+  "16505275": {
+   "title": "High predictive value of epidermal growth factor receptor phosphorylation but not of EGFRvIII mutation in resected stage I non-small cell lung cancer (NSCLC).",
+   "year": "2006",
+   "journal": "J Clin Pathol"
+  },
+  "16741955": {
+   "title": "Cdk9 phosphorylates p53 on serine 392 independently of CKII.",
+   "year": "2006",
+   "journal": "J Cell Physiol"
+  },
+  "18056456": {
+   "title": "Targeting protein translation in human non small cell lung cancer via combined MEK and mammalian target of rapamycin suppression.",
+   "year": "2007",
+   "journal": "Cancer Res"
+  },
+  "19179890": {
+   "title": "Histone deacetylase inhibitor romidepsin enhances anti-tumor effect of erlotinib in non-small cell lung cancer (NSCLC) cell lines.",
+   "year": "2009",
+   "journal": "J Thorac Oncol"
+  },
+  "19505916": {
+   "title": "Cytokine and cytokine receptor single-nucleotide polymorphisms predict risk for non-small cell lung cancer among women.",
+   "year": "2009",
+   "journal": "Cancer Epidemiol Biomarkers Prev"
+  },
+  "20682643": {
+   "title": "Combinations of DNA methyltransferase and histone deacetylase inhibitors induce DNA damage in small cell lung cancer cells: correlation of resistance with IFN-stimulated gene expression.",
+   "year": "2010",
+   "journal": "Mol Cancer Ther"
+  },
+  "21387259": {
+   "title": "Activation of mammalian target of rapamycin pathway confers adverse outcome in nonsmall cell lung carcinoma.",
+   "year": "2011",
+   "journal": "Cancer"
+  },
+  "21747132": {
+   "title": "[Editorial introduction: from the structure and functions of the neuromuscular junction to the diseases].",
+   "year": "2011",
+   "journal": "Brain Nerve"
+  },
+  "21905822": {
+   "title": "Thujone inhibits lung metastasis induced by B16F-10 melanoma cells in C57BL/6 mice.",
+   "year": "2011",
+   "journal": "Can J Physiol Pharmacol"
+  },
+  "22186629": {
+   "title": "CHD5, a tumor suppressor that is epigenetically silenced in lung cancer.",
+   "year": "2012",
+   "journal": "Lung Cancer"
+  },
+  "22777349": {
+   "title": "PGC-1\u03b2 mediates adaptive chemoresistance associated with mitochondrial DNA mutations.",
+   "year": "2013",
+   "journal": "Oncogene"
+  },
+  "22915586": {
+   "title": "Clathrin pit-mediated endocytosis of neutrophil elastase and cathepsin G by cancer cells.",
+   "year": "2012",
+   "journal": "J Biol Chem"
+  },
+  "23035304": {
+   "title": "2-(5-[(18)F]Fluoro-pentyl)-2-methyl-malonic acid (ML-10).",
+   "year": "2004",
+   "journal": ""
+  },
+  "23148235": {
+   "title": "Cdc42 promotes transendothelial migration of cancer cells through \u03b21 integrin.",
+   "year": "2012",
+   "journal": "J Cell Biol"
+  },
+  "23268450": {
+   "title": "Replication of a carcinogenic nitropyrene DNA lesion by human Y-family DNA polymerase.",
+   "year": "2013",
+   "journal": "Nucleic Acids Res"
+  },
+  "24621612": {
+   "title": "DLK1 promotes lung cancer cell invasion through upregulation of MMP9 expression depending on Notch signaling.",
+   "year": "2014",
+   "journal": "PLoS One"
+  },
+  "24930590": {
+   "title": "Nanoassembly of probucol enables novel therapeutic efficacy in the suppression of lung metastasis of breast cancer.",
+   "year": "2014",
+   "journal": "Small"
+  },
+  "25093697": {
+   "title": "The role of GPC5 in lung metastasis of salivary adenoid cystic carcinoma.",
+   "year": "2014",
+   "journal": "Arch Oral Biol"
+  },
+  "25131192": {
+   "title": "NEK9-dependent proliferation of cancer cells lacking functional p53.",
+   "year": "2014",
+   "journal": "Sci Rep"
+  },
+  "25347576": {
+   "title": "Src regulates cigarette smoke-induced ceramide generation via neutral sphingomyelinase 2 in the airway epithelium.",
+   "year": "2015",
+   "journal": "Am J Respir Cell Mol Biol"
+  },
+  "25356681": {
+   "title": "Protocatechuic acid inhibits lung cancer cells by modulating FAK, MAPK, and NF-\u03baB pathways.",
+   "year": "2014",
+   "journal": "Nutr Cancer"
+  },
+  "25483673": {
+   "title": "Tecemotide: an antigen-specific cancer immunotherapy.",
+   "year": "2014",
+   "journal": "Hum Vaccin Immunother"
+  },
+  "25619475": {
+   "title": "Overexpression of CUGBP1 is associated with the progression of non-small cell lung cancer.",
+   "year": "2015",
+   "journal": "Tumour Biol"
+  },
+  "25772421": {
+   "title": "Lecithin/TPGS-based spray-dried self-microemulsifying drug delivery systems: In vitro pulmonary deposition and cytotoxicity.",
+   "year": "2015",
+   "journal": "Int J Pharm"
+  },
+  "26004871": {
+   "title": "Targeting glucosylceramide synthase induction of cell surface globotriaosylceramide (Gb3) in acquired cisplatin-resistance of lung cancer and malignant pleural mesothelioma cells.",
+   "year": "2015",
+   "journal": "Exp Cell Res"
+  },
+  "26227824": {
+   "title": "Antisense oligonucleotide targeting eukaryotic translation initiation factor 4E reduces growth and enhances chemosensitivity of non-small-cell lung cancer cells.",
+   "year": "2015",
+   "journal": "Cancer Gene Ther"
+  },
+  "26819185": {
+   "title": "Absence of human rhinovirus and respiratory syncytial virus from bronchoalveolar lavage and bronchial biopsies of selected patients with stable chronic obstructive pulmonary disease.",
+   "year": "2016",
+   "journal": "Respir Res"
+  },
+  "27039150": {
+   "title": "Highly stable polyglutamate derivatives/siRNA polyplex efficiently down-relegate survivin expression and augment the efficacy of cisplatin.",
+   "year": "2016",
+   "journal": "Int J Pharm"
+  },
+  "27120792": {
+   "title": "Identification of lipid-phosphatidylserine (PS) as the target of unbiasedly selected cancer specific peptide-peptoid hybrid PPS1.",
+   "year": "2016",
+   "journal": "Oncotarget"
+  },
+  "27384481": {
+   "title": "Aldehyde dehydrogenase inhibition combined with phenformin treatment reversed NSCLC through ATP depletion.",
+   "year": "2016",
+   "journal": "Oncotarget"
+  },
+  "27485601": {
+   "title": "Identification of the minimum pharmacophore of lipid-phosphatidylserine (PS) binding peptide-peptoid hybrid PPS1D1.",
+   "year": "2016",
+   "journal": "Bioorg Med Chem"
+  },
+  "27524420": {
+   "title": "Twist1 promotes breast cancer invasion and metastasis by silencing Foxa1 expression.",
+   "year": "2017",
+   "journal": "Oncogene"
+  },
+  "27660431": {
+   "title": "Neutral sphingomyelinase-2, acid sphingomyelinase, and ceramide levels in COPD patients compared to controls.",
+   "year": "2016",
+   "journal": "Int J Chron Obstruct Pulmon Dis"
+  },
+  "28042036": {
+   "title": "Pharmacological characterization of synthetic serine palmitoyltransferase inhibitors by biochemical and cellular analyses.",
+   "year": "2018",
+   "journal": "Biochem Biophys Res Commun"
+  },
+  "28465236": {
+   "title": "Human alpha beta hydrolase domain containing protein 11 and its yeast homolog are lipid hydrolases.",
+   "year": "2017",
+   "journal": "Biochem Biophys Res Commun"
+  },
+  "28657426": {
+   "title": "Oncogenic Ect2 signaling regulates rRNA synthesis in NSCLC.",
+   "year": "2019",
+   "journal": "Small GTPases"
+  },
+  "28816646": {
+   "title": "Chronic Cigarette Smoke Mediated Global Changes in Lung Mucoepidermoid Cells: A Phosphoproteomic Analysis.",
+   "year": "2017",
+   "journal": "OMICS"
+  },
+  "28901900": {
+   "title": "Persistence of RSV promotes proliferation and epithelial-mesenchymal transition of bronchial epithelial cells through Nodal signaling.",
+   "year": "2017",
+   "journal": "J Med Microbiol"
+  },
+  "29053471": {
+   "title": "PEGylated anticancer-carbon nanotubes complex targeting mitochondria of lung cancer cells.",
+   "year": "2017",
+   "journal": "Nanotechnology"
+  },
+  "29163826": {
+   "title": "HDAC inhibitors enhance neratinib activity and when combined enhance the actions of an anti-PD-1 immunomodulatory antibody in vivo.",
+   "year": "2017",
+   "journal": "Oncotarget"
+  },
+  "29224995": {
+   "title": "Evaluation of alkylating pyrrole-imidazole polyamide conjugates by a novel method for high-throughput sequencer.",
+   "year": "2018",
+   "journal": "Bioorg Med Chem"
+  },
+  "29277754": {
+   "title": "Histone Deacetylase Inhibitors as a Novel Targeted Therapy Against Non-small Cell Lung Cancer: Where Are We Now and What Should We Expect?",
+   "year": "2018",
+   "journal": "Anticancer Res"
+  },
+  "29366947": {
+   "title": "Quantification of DNA damage products by gas chromatography tandem mass spectrometry in lung cell lines and prevention effect of thyme antioxidants on oxidative induced DNA damage.",
+   "year": "2018",
+   "journal": "Mutat Res"
+  },
+  "29396267": {
+   "title": "A New Role for the Mitochondrial Pro-apoptotic Protein SMAC/Diablo in Phospholipid Synthesis Associated with Tumorigenesis.",
+   "year": "2018",
+   "journal": "Mol Ther"
+  },
+  "29457907": {
+   "title": "Deletion of Adipose Triglyceride Lipase Links Triacylglycerol Accumulation to a More-Aggressive Phenotype in A549 Lung Carcinoma Cells.",
+   "year": "2018",
+   "journal": "J Proteome Res"
+  },
+  "29540562": {
+   "title": "Monoacylglycerol Lipase Inhibitors Reverse Paclitaxel-Induced Nociceptive Behavior and Proinflammatory Markers in a Mouse Model of Chemotherapy-Induced Neuropathy.",
+   "year": "2018",
+   "journal": "J Pharmacol Exp Ther"
+  },
+  "30008631": {
+   "title": "Radon Exposure-induced Genetic Variations in Lung Cancers among Never Smokers.",
+   "year": "2018",
+   "journal": "J Korean Med Sci"
+  },
+  "30040921": {
+   "title": "Elevated creatinine in a patient on IVIG-therapy.",
+   "year": "2018",
+   "journal": "Clin Chim Acta"
+  },
+  "30077122": {
+   "title": "Influence of eukaryotic translation initiation factor 6 on non-small cell lung cancer development and progression.",
+   "year": "2018",
+   "journal": "Eur J Cancer"
+  },
+  "30136914": {
+   "title": "Ginsenoside Rg3 Inhibition of Thyroid Cancer Metastasis Is Associated with Alternation of Actin Skeleton.",
+   "year": "2018",
+   "journal": "J Med Food"
+  },
+  "30409083": {
+   "title": "Therapeutic targeting of transcriptional cyclin-dependent kinases.",
+   "year": "2019",
+   "journal": "Transcription"
+  },
+  "30562054": {
+   "title": "Lung Adenocarcinoma Syndecan-2 Potentiates Cell Invasiveness.",
+   "year": "2019",
+   "journal": "Am J Respir Cell Mol Biol"
+  },
+  "30643021": {
+   "title": "Long-term expanding human airway organoids for disease modeling.",
+   "year": "2019",
+   "journal": "EMBO J"
+  },
+  "30810263": {
+   "title": "TGF-\u03b21 mediated MAPK signaling pathway promotes collagen formation induced by Nano NiO in A549 cells.",
+   "year": "2019",
+   "journal": "Environ Toxicol"
+  },
+  "30967175": {
+   "title": "Plasma lipid profile comparison of five different cancers by nanoflow ultrahigh performance liquid chromatography-tandem mass spectrometry.",
+   "year": "2019",
+   "journal": "Anal Chim Acta"
+  },
+  "31090223": {
+   "title": "Histone deacetylase 9 downregulation decreases tumor growth and promotes apoptosis in non-small cell lung cancer after melatonin treatment.",
+   "year": "2019",
+   "journal": "J Pineal Res"
+  },
+  "31298335": {
+   "title": "ARHGAP15 regulates lung cancer cell proliferation and metastasis via the STAT3 pathway.",
+   "year": "2019",
+   "journal": "Eur Rev Med Pharmacol Sci"
+  },
+  "31301362": {
+   "title": "Cleavage and polyadenylation specific factor 4 promotes colon cancer progression by transcriptionally activating hTERT.",
+   "year": "2019",
+   "journal": "Biochim Biophys Acta Mol Cell Res"
+  },
+  "31321645": {
+   "title": "Downregulation of TCEAL7 expression induces CCND1 expression in non-small cell lung cancer.",
+   "year": "2019",
+   "journal": "Mol Biol Rep"
+  },
+  "31428570": {
+   "title": "SRC and MEK Co-inhibition Synergistically Enhances the Anti-tumor Effect in Both Non-small-cell Lung Cancer (NSCLC) and Erlotinib-Resistant NSCLC.",
+   "year": "2019",
+   "journal": "Front Oncol"
+  },
+  "31524168": {
+   "title": "A New Discovery of MicroRNA-455-3p in Alzheimer's Disease.",
+   "year": "2019",
+   "journal": "J Alzheimers Dis"
+  },
+  "31980169": {
+   "title": "Endothelial cell sprouting driven by RhoJ directly activated by a membrane-anchored Intersectin 1 (ITSN1) RhoGEF module.",
+   "year": "2020",
+   "journal": "Biochem Biophys Res Commun"
+  },
+  "32143183": {
+   "title": "Enhanced monoacylglycerol lipolysis by ABHD6 promotes NSCLC pathogenesis.",
+   "year": "2020",
+   "journal": "EBioMedicine"
+  },
+  "32483387": {
+   "title": "Chromosomal translocation-derived aberrant Rab22a drives metastasis of osteosarcoma.",
+   "year": "2020",
+   "journal": "Nat Cell Biol"
+  },
+  "32549310": {
+   "title": "Anticancer Activity of Pyrimethamine via Ubiquitin Mediated Degradation of AIMP2-DX2.",
+   "year": "2020",
+   "journal": "Molecules"
+  },
+  "32894005": {
+   "title": "Interleukin-5-producing malignant pleural mesothelioma with eosinophilic pleural effusion.",
+   "year": "2020",
+   "journal": "Thorac Cancer"
+  },
+  "32911426": {
+   "title": "Targeting polyamine as a novel therapy in xenograft models of malignant pleural mesothelioma.",
+   "year": "2020",
+   "journal": "Lung Cancer"
+  },
+  "33065148": {
+   "title": "Carbon ion combined with tigecycline inhibits lung cancer cell proliferation by inducing mitochondrial dysfunction.",
+   "year": "2020",
+   "journal": "Life Sci"
+  },
+  "33079728": {
+   "title": "Guanosine triphosphate links MYC-dependent metabolic and ribosome programs in small-cell lung cancer.",
+   "year": "2021",
+   "journal": "J Clin Invest"
+  },
+  "33202495": {
+   "title": "[Clinical analysis of 12 cases of acute myeloid leukemia complicated with synchronous primary solid tumor].",
+   "year": "2020",
+   "journal": "Zhonghua Yi Xue Za Zhi"
+  },
+  "33277855": {
+   "title": "The expression of eukaryotic translation initiation factor 3B and its correlation with tumor characteristics as well as prognosis in non-small cell lung cancer patients: a retrospective study.",
+   "year": "2020",
+   "journal": "J BUON"
+  },
+  "33330488": {
+   "title": "Roles of Aminoacyl-tRNA Synthetases in Cancer.",
+   "year": "2020",
+   "journal": "Front Cell Dev Biol"
+  },
+  "3345524": {
+   "title": "Detection of patients with cancer by monoclonal antibody directed to lactoneotetraosylceramide (paragloboside).",
+   "year": "1988",
+   "journal": "Cancer Res"
+  },
+  "33593821": {
+   "title": "Therapeutic Targeting of DGKA-Mediated Macropinocytosis Leads to Phospholipid Reprogramming in Tuberous Sclerosis Complex.",
+   "year": "2021",
+   "journal": "Cancer Res"
+  },
+  "33953686": {
+   "title": "Effects of Nervilia fordii Extract on Pulmonary Fibrosis Through TGF-\u03b2/Smad Signaling Pathway.",
+   "year": "2021",
+   "journal": "Front Pharmacol"
+  },
+  "34290408": {
+   "title": "Transcriptional programs of neoantigen-specific TIL in anti-PD-1-treated lung cancers.",
+   "year": "2021",
+   "journal": "Nature"
+  },
+  "34559989": {
+   "title": "Tumor-derived exosomes drive immunosuppressive macrophages in a pre-metastatic niche through glycolytic dominant metabolic reprogramming.",
+   "year": "2021",
+   "journal": "Cell Metab"
+  },
+  "34589397": {
+   "title": "The biology, function, and applications of exosomes in cancer.",
+   "year": "2021",
+   "journal": "Acta Pharm Sin B"
+  },
+  "35019443": {
+   "title": "Radiofrequency and Near-Infrared Responsive Core-Shell Nanostructures Using Layersome Templates for Cancer Treatment.",
+   "year": "2020",
+   "journal": "ACS Appl Bio Mater"
+  },
+  "35458639": {
+   "title": "Self-Assembled Alkylated Polyamine Analogs as Supramolecular Anticancer Agents.",
+   "year": "2022",
+   "journal": "Molecules"
+  },
+  "35546148": {
+   "title": "AIMP2-DX2 provides therapeutic interface to control KRAS-driven tumorigenesis.",
+   "year": "2022",
+   "journal": "Nat Commun"
+  },
+  "35847486": {
+   "title": "The regulatory and modulatory roles of TRP family channels in malignant tumors and relevant therapeutic strategies.",
+   "year": "2022",
+   "journal": "Acta Pharm Sin B"
+  },
+  "36018829": {
+   "title": "Full-length recombinant antibodies from Escherichia coli: production, characterization, effector function (Fc) engineering, and clinical evaluation.",
+   "year": "2022",
+   "journal": "MAbs"
+  },
+  "36323783": {
+   "title": "Extracellular fluid viscosity enhances cell migration and cancer dissemination.",
+   "year": "2022",
+   "journal": "Nature"
+  },
+  "36450331": {
+   "title": "SMARCA4: Current status and future perspectives in non-small-cell lung cancer.",
+   "year": "2023",
+   "journal": "Cancer Lett"
+  },
+  "36594471": {
+   "title": "Canagliflozin primes antitumor immunity by triggering PD-L1 degradation in endocytic recycling.",
+   "year": "2023",
+   "journal": "J Clin Invest"
+  },
+  "36709426": {
+   "title": "Elevated PAF1-RAD52 axis confers chemoresistance to human cancers.",
+   "year": "2023",
+   "journal": "Cell Rep"
+  },
+  "36774778": {
+   "title": "MARS2 drives metabolic switch of non-small-cell lung cancer cells via interaction with MCU.",
+   "year": "2023",
+   "journal": "Redox Biol"
+  },
+  "37045997": {
+   "title": "Body composition and lung cancer-associated cachexia in TRACERx.",
+   "year": "2023",
+   "journal": "Nat Med"
+  },
+  "37258473": {
+   "title": "Upregulation of LPGAT1 Enhances Lung Adenocarcinoma Proliferation.",
+   "year": "2023",
+   "journal": "Front Biosci (Landmark Ed)"
+  },
+  "37323822": {
+   "title": "MRPL51 is a downstream target of FOXM1 in promoting the malignant behaviors of lung adenocarcinoma.",
+   "year": "2023",
+   "journal": "Oncol Lett"
+  },
+  "37541244": {
+   "title": "Mammalian SWI/SNF chromatin remodeling complexes promote tyrosine kinase inhibitor resistance in EGFR-mutant lung cancer.",
+   "year": "2023",
+   "journal": "Cancer Cell"
+  },
+  "37729426": {
+   "title": "Genome-Wide CRISPR Screens Identify Multiple Synthetic Lethal Targets That Enhance KRASG12C Inhibitor Efficacy.",
+   "year": "2023",
+   "journal": "Cancer Res"
+  },
+  "37903990": {
+   "title": "YTHDC1 as a tumor progression suppressor through modulating FSP1-dependent ferroptosis suppression in lung cancer.",
+   "year": "2023",
+   "journal": "Cell Death Differ"
+  },
+  "37967345": {
+   "title": "Hematopoietic Transcription Factor RUNX1 is Essential for Promoting Macrophage-Myofibroblast Transition in Non-Small-Cell Lung Carcinoma.",
+   "year": "2024",
+   "journal": "Adv Sci (Weinh)"
+  },
+  "37978273": {
+   "title": "TRIM3 facilitates ferroptosis in non-small cell lung cancer through promoting SLC7A11/xCT K11-linked ubiquitination and degradation.",
+   "year": "2024",
+   "journal": "Cell Death Differ"
+  },
+  "38115703": {
+   "title": "Single-cell and spatial transcriptomics reveal POSTN(+) cancer-associated fibroblasts correlated with immune suppression and tumour progression in non-small cell lung cancer.",
+   "year": "2023",
+   "journal": "Clin Transl Med"
+  },
+  "38270915": {
+   "title": "Human Tumor-Associated Macrophages and Neutrophils Regulate Antitumor Antibody Efficacy through Lethal and Sublethal Trogocytosis.",
+   "year": "2024",
+   "journal": "Cancer Res"
+  },
+  "38355937": {
+   "title": "Oncoprotein SET-associated transcription factor ZBTB11 triggers lung cancer metastasis.",
+   "year": "2024",
+   "journal": "Nat Commun"
+  },
+  "38461173": {
+   "title": "Tet methylcytosine dioxygenase 2 (TET2) deficiency elicits EGFR-TKI (tyrosine kinase inhibitors) resistance in non-small cell lung cancer.",
+   "year": "2024",
+   "journal": "Signal Transduct Target Ther"
+  },
+  "38779820": {
+   "title": "Restoring adiponectin via rosiglitazone ameliorates tissue wasting in mice with lung cancer.",
+   "year": "2024",
+   "journal": "Acta Physiol (Oxf)"
+  },
+  "38876105": {
+   "title": "Electron transport chain inhibition increases cellular dependence on purine transport and salvage.",
+   "year": "2024",
+   "journal": "Cell Metab"
+  },
+  "39003419": {
+   "title": "Integrating apaQTL and eQTL analysis identifies a potential causal variant associated with lung adenocarcinoma risk in the Chinese population.",
+   "year": "2024",
+   "journal": "Commun Biol"
+  },
+  "39075464": {
+   "title": "Identification of TEFM as a potential therapeutic target for LUAD treatment.",
+   "year": "2024",
+   "journal": "J Transl Med"
+  },
+  "39083319": {
+   "title": "Extracellular Matrix Sulfation in the Tumor Microenvironment Stimulates Cancer Stemness and Invasiveness.",
+   "year": "2024",
+   "journal": "Adv Sci (Weinh)"
+  },
+  "39208806": {
+   "title": "PD-1 signaling limits expression of phospholipid phosphatase 1 and promotes intratumoral CD8(+) T cell ferroptosis.",
+   "year": "2024",
+   "journal": "Immunity"
+  },
+  "39243762": {
+   "title": "TGF-\u03b2 and RAS jointly unmask primed enhancers to drive metastasis.",
+   "year": "2024",
+   "journal": "Cell"
+  },
+  "39369217": {
+   "title": "SPP1 induces idiopathic pulmonary fibrosis and NSCLC progression via the PI3K/Akt/mTOR pathway.",
+   "year": "2024",
+   "journal": "Respir Res"
+  },
+  "39395838": {
+   "title": "Targeted inhibition of the IL5 axis for immune checkpoint inhibitors eosinophilic-induced adverse events.",
+   "year": "2024",
+   "journal": "J Immunother Cancer"
+  },
+  "39405736": {
+   "title": "Comprehensive metabolomic analysis identifies key biomarkers and modulators of immunotherapy response in NSCLC patients.",
+   "year": "2024",
+   "journal": "Drug Resist Updat"
+  },
+  "39515330": {
+   "title": "A subset of neutrophils activates anti-tumor immunity and inhibits non-small-cell lung cancer progression.",
+   "year": "2025",
+   "journal": "Dev Cell"
+  },
+  "39580524": {
+   "title": "Proteogenomic analysis reveals non-small cell lung cancer subtypes predicting chromosome instability, and tumor microenvironment.",
+   "year": "2024",
+   "journal": "Nat Commun"
+  },
+  "39710370": {
+   "title": "Baicalein tethers CD274/PD-L1 for autophagic degradation to boost antitumor immunity.",
+   "year": "2025",
+   "journal": "Autophagy"
+  },
+  "39923569": {
+   "title": "Nrf2/cyclooxygenase 2 signaling in Cr(VI)-induced carcinogenesis.",
+   "year": "2025",
+   "journal": "Ecotoxicol Environ Saf"
+  },
+  "39939778": {
+   "title": "Intrinsic electrical activity drives small-cell lung cancer progression.",
+   "year": "2025",
+   "journal": "Nature"
+  },
+  "40143438": {
+   "title": "RHOD mediates ATG9A trafficking to promote autophagosome formation during autophagy in cancer.",
+   "year": "2025",
+   "journal": "Autophagy"
+  },
+  "40205583": {
+   "title": "Single-cell and spatial transcriptomic analyses revealing tumor microenvironment remodeling after neoadjuvant chemoimmunotherapy in non-small cell lung cancer.",
+   "year": "2025",
+   "journal": "Mol Cancer"
+  },
+  "40316986": {
+   "title": "Exploring ribosome biogenesis in lung adenocarcinoma to advance prognostic methods and immunotherapy strategies.",
+   "year": "2025",
+   "journal": "J Transl Med"
+  },
+  "40402927": {
+   "title": "Lung Cryoablation: Patient Selection, Techniques, and Postablation Imaging.",
+   "year": "2025",
+   "journal": "Radiographics"
+  },
+  "40408405": {
+   "title": "Autophagy-mediated downregulation of AXL and TIM-1 promotes sustained Zika virus infection.",
+   "year": "2025",
+   "journal": "Proc Natl Acad Sci U S A"
+  },
+  "40485050": {
+   "title": "Dauricine Overcomes Osimertinib Resistance in Lung Cancer by Inducing Ferroptosis via Stabilizing SAT1.",
+   "year": "2025",
+   "journal": "Cancer Sci"
+  },
+  "40788065": {
+   "title": "Tumor Extracellular Vesicles Aggravate Mitochondrial Damage in Myocardial Ischemia/Reperfusion Injury.",
+   "year": "2025",
+   "journal": "Adv Sci (Weinh)"
+  },
+  "40802513": {
+   "title": "Bifidobacterium animalis suppresses non-small cell lung cancer progression and modulates tumor immunity through indole-3-acetic acid.",
+   "year": "2025",
+   "journal": "Cell Rep"
+  },
+  "40904209": {
+   "title": "Inhalable Nanovaccine Based on Bioengineered Bacteria-Derived Membrane Vesicles Against Lung Metastasis.",
+   "year": "2026",
+   "journal": "Adv Mater"
+  },
+  "40923969": {
+   "title": "Enhanced Versus Standard Dermatologic Management With Amivantamab-Lazertinib in EGFR-Mutated Advanced NSCLC: The COCOON Global Randomized Controlled Trial.",
+   "year": "2025",
+   "journal": "J Thorac Oncol"
+  },
+  "41150710": {
+   "title": "ZDHHC11-mediated AXL palmitoylation promotes osimertinib resistance in non-small-cell lung cancer.",
+   "year": "2025",
+   "journal": "Proc Natl Acad Sci U S A"
+  },
+  "41259048": {
+   "title": "Tumor cell-specific loss of GPX4 reprograms triacylglycerol metabolism to escape ferroptosis and impair antitumor immunity in non-small cell lung cancer.",
+   "year": "2026",
+   "journal": "Protein Cell"
+  },
+  "41861784": {
+   "title": "LncRNA-splicing factor condensates regulate hypoxia-responsive pre-mRNA processing near nuclear speckles.",
+   "year": "2026",
+   "journal": "Mol Cell"
+  },
+  "42132990": {
+   "title": "The lipidomic atlas for cellular organelles to reveal the central role of mitochondria in organelle communication.",
+   "year": "2026",
+   "journal": "Sci China Life Sci"
+  },
+  "42592642": {
+   "title": "Regulatory Perspectives in Precision Oncology: Challenges and Opportunities for Tyrosine Receptor Kinase (NTRK) Inhibitors in Non-small Cell Lung Cancer (NSCLC).",
+   "year": "2026",
+   "journal": "Cureus"
+  },
+  "42630717": {
+   "title": "Engineered indoleamine 2,3-dioxygenase variant: Oxidative activation of prodrug indole-3-acetic acid against cancer cells for targeted therapy.",
+   "year": "2026",
+   "journal": "Mol Ther Oncol"
+  },
+  "43087043": {
+   "title": "Pharmacological inhibition of Alistipes putredinis-derived indole-3-acetic acid by baicalin suppresses stress-driven breast cancer metastasis.",
+   "year": "2026",
+   "journal": "Microbiome"
+  },
+  "7624357": {
+   "title": "The bacterial colicin active against tumor cells in vitro and in vivo is verotoxin 1.",
+   "year": "1995",
+   "journal": "Proc Natl Acad Sci U S A"
+  },
+  "7681268": {
+   "title": "Modulation of eicosanoid and histamine release from human dispersed lung cells by terfenadine.",
+   "year": "1993",
+   "journal": "Allergy"
+  },
+  "9062364": {
+   "title": "Interferon gamma induces prostaglandin G/H synthase-2 through an autocrine loop via the epidermal growth factor receptor in human bronchial epithelial cells.",
+   "year": "1997",
+   "journal": "J Clin Invest"
+  },
+  "9581826": {
+   "title": "Expression of all known vasopressin receptor subtypes by small cell tumors implies a multifaceted role for this neuropeptide.",
+   "year": "1998",
+   "journal": "Cancer Res"
+  }
+ },
+ "built": "2026-12-15",
+ "note": "PubMed title/abstract co-mention counts (NCBI E-utilities): papers mentioning the term, and of those, papers about cancer, lung cancer, and lung cancer with blood/serum/plasma. Counts show how much a term has been studied with lung cancer, not validated biomarker status."
+}

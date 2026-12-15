@@ -1,0 +1,91 @@
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from hyperonco.network.loader import NetworkTables
+from hyperonco.network.propagation import PropagationKernel
+from hyperonco.text.notes import extract, redact
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_propagation_matches_hand_calculation():
+    d = pd.DataFrame([[1.0, 2.0, 5.0], [3.0, 3.0, 3.0]], index=["SLM:1", "SLM:2"], columns=["P1", "P2", "P3"])
+    k = PropagationKernel.build(NetworkTables({("lipid", "protein"): d}), k=2, tau=1.0)
+    z = pd.DataFrame([[1.0, -1.0, 9.0]], index=["pt"], columns=["P1", "P2", "P3"])
+    act, cov = k.propagate(z)
+    w = np.array([1.0, np.exp(-1.0)])
+    assert act.loc["pt", "SLM:1"] == pytest.approx((w[0] * 1 + w[1] * -1) / w.sum())   # P3 is not among the 2 nearest
+    assert act.loc["pt", "SLM:2"] == pytest.approx(0.0)                                   # ties: P1, P2 equal weight
+    z.loc["pt", "P2"] = np.nan                                                            # missing protein is skipped
+    act, cov = k.propagate(z)
+    assert act.loc["pt", "SLM:1"] == pytest.approx(1.0) and cov.loc["pt", "SLM:1"] == pytest.approx(1 / w.sum())
+
+
+def test_leakage_guard_and_extraction():
+    note = "Never smoker. CT: 18 mm spiculated nodule. Biopsy confirms adenocarcinoma. Stage IIB disease. Cough."
+    clean, removed = redact(note)
+    assert "adenocarcinoma" not in clean.lower() and "stage" not in clean.lower() and len(removed) == 2
+    f = extract(clean)
+    assert f["pack_years"] == 0 and f["nodule_mm"] == 18 and f["spiculated"] == 1 and f["cough"] == 1
+    assert extract("2.4 cm mass in the right upper lobe")["nodule_mm"] == 24
+
+
+@pytest.fixture(scope="module")
+def state():
+    if not (ROOT / "data/network/model/network_meta.json").exists():
+        pytest.skip("run notebook 01 or scripts/fit_network.py first")
+    from hyperonco.preview.state import build_state
+    return build_state(ROOT)
+
+
+def test_fusion_contributions_add_up(state):
+    from scipy.special import expit
+    pid = state.cohort.clinical.index[0]
+    r = state.results[pid]
+    logit = r["baseline_logit"] + sum(r["contributions"].values())
+    assert expit(logit) == pytest.approx(r["probability"], rel=1e-6)
+    assert r["score"] == round(100 * r["probability"])
+    assert state.model.metrics["test_auroc_fused"] >= max(
+        v for k, v in state.model.metrics.items() if k.startswith("test_auroc_") and k != "test_auroc_fused") - 0.02
+
+
+def test_api_and_assistant(state):
+    from fastapi.testclient import TestClient
+    from hyperonco.preview.server import create_app
+    c = TestClient(create_app(state))
+    for path in ["/", "/api/overview", "/api/patients", "/api/network", "/api/monitoring"]:
+        assert c.get(path).status_code == 200
+    pid = c.get("/api/patients").json()[0]["id"]
+    assert c.get(f"/api/patient/{pid}").status_code == 200
+    assert c.get("/api/patient/NOPE").status_code == 404
+    a = c.post("/api/chat", json={"question": "Should we operate?", "patient_id": pid}).json()
+    assert a["intent"] == "treatment" and "can't recommend treatment" in a["answer"]
+    a = c.post("/api/chat", json={"question": "Which proteins drive it?", "patient_id": pid}).json()
+    assert [t["tool"] for t in a["trace"]][:2] == ["get_score", "get_network_drivers"]
+    assert c.get("/api/monitoring").json()["audit"][0]["question"] == "Which proteins drive it?"
+
+
+def test_intake_scores_new_patient_and_validates(state):
+    from fastapi.testclient import TestClient
+    from hyperonco.preview.server import create_app
+    c = TestClient(create_app(state))
+    ex = c.get("/api/example", params={"kind": "tumour"}).json()
+    r = c.post("/api/intake", json=ex)
+    assert r.status_code == 200
+    pid = r.json()["patient_id"]
+    p = c.get(f"/api/patient/{pid}").json()
+    assert p["summary"]["new"] and set(p["result"]["streams_used"]) == {"network", "histology", "notes", "clinical"}
+    assert p["note"]["removed"] or "carcinoma" not in p["note"]["original"].lower()   # leakage guard ran
+    # note-only patient: score uses just the streams provided
+    r = c.post("/api/intake", json={"age": 60, "sex": "M", "note": "Never smoker. CT: 6 mm smooth nodule."})
+    assert c.get(f"/api/patient/{r.json()['patient_id']}").json()["result"]["streams_used"] == ["notes", "clinical"]
+    # bad inputs give readable 422 errors
+    assert c.post("/api/intake", json={"age": 60, "sex": "M", "proteomics_csv": "protein,log2\nFOO,1\nBAR,2"}).status_code == 422
+    assert c.post("/api/intake", json={"age": 60, "sex": "X"}).status_code == 422
+    assert c.post("/api/intake", json={"age": 60, "sex": "M", "patient_id": pid}).status_code == 422
+    # confirmed diagnosis flows to monitoring
+    c.post(f"/api/patient/{pid}/outcome", json={"outcome": "tumour"})
+    assert c.get("/api/monitoring").json()["confirmed"][0]["patient_id"] == pid

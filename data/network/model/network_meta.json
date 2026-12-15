@@ -1,0 +1,53 @@
+{
+  "fit": {
+    "source": "given coordinates",
+    "file": "nodes_multi_omics_category2.csv",
+    "n_nodes": {
+      "protein": 15412,
+      "lipid": 940,
+      "metabolite": 273
+    },
+    "k": 12,
+    "biology_check": [
+      {
+        "links": "HIPPIE",
+        "kind": "protein-protein",
+        "n": 185793,
+        "median_angle_link_deg": 37.5803,
+        "median_angle_random_deg": 90.3428,
+        "auroc_short_distance": 0.8829,
+        "same_module_share": 0.3683
+      },
+      {
+        "links": "PheWeb",
+        "kind": "protein-lipid",
+        "n": 652,
+        "median_angle_link_deg": 0.0203,
+        "median_angle_random_deg": 94.1529,
+        "auroc_short_distance": 0.9618,
+        "same_module_share": 0.7822
+      },
+      {
+        "links": "PubChem",
+        "kind": "protein-metabolite",
+        "n": 1471,
+        "median_angle_link_deg": 18.4302,
+        "median_angle_random_deg": 92.0313,
+        "auroc_short_distance": 0.7901,
+        "same_module_share": 0.4813
+      },
+      {
+        "links": "SwissLipids",
+        "kind": "protein-lipid",
+        "n": 967,
+        "median_angle_link_deg": 0.0731,
+        "median_angle_random_deg": 91.0043,
+        "auroc_short_distance": 0.898,
+        "same_module_share": 0.6525
+      }
+    ]
+  },
+  "blocks": "from_coordinates",
+  "edges": "edges.pkl",
+  "tissue": "tissue.pkl"
+}

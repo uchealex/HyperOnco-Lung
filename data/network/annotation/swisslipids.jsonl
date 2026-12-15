@@ -1,0 +1,940 @@
+{"id": "SLM:000000413", "name": "Ceramide (d18:1(4E))", "abbreviation": "Cer(d18:1(4E))", "swisslipids_class": "Ceramide", "level": "Class"}
+{"id": "SLM:000000285", "name": "Ceramide (d18:0)", "abbreviation": "Cer(d18:0)", "swisslipids_class": "Ceramide", "level": "Class"}
+{"id": "SLM:000000261", "name": "1,2-diacyl-sn-glycero-3-phosphocholine", "abbreviation": "PC", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000000239", "name": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Class"}
+{"id": "SLM:000000470", "name": "Cholesterol esters", "abbreviation": null, "swisslipids_class": "Sterol esters", "level": "Class"}
+{"id": "SLM:000000353", "name": "triacyl-sn-glycerol", "abbreviation": "TAG", "swisslipids_class": "Triacylglycerol", "level": "Class"}
+{"id": "SLM:000000904", "name": "1-O-(1Z-alkenyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "LPE(P-)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphoethanolamine", "level": "Class"}
+{"id": "SLM:000001000", "name": "Sphingomyelin", "abbreviation": "SM", "swisslipids_class": "Ceramides and derivatives", "level": "Class"}
+{"id": "SLM:000000287", "name": "cholesterol", "abbreviation": null, "swisslipids_class": "Cholestane sterols", "level": "Isomeric subspecies"}
+{"id": "SLM:000000324", "name": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Class"}
+{"id": "SLM:000000240", "name": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG", "swisslipids_class": "1,2-diacylglycero-3-phospho-(1'-glycerol)", "level": "Class"}
+{"id": "SLM:000049329", "name": "1-O-(1Z-alkenyl)-sn-glycero-3-phosphocholine", "abbreviation": "LPC(P-)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000000336", "name": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "abbreviation": "PS", "swisslipids_class": "1,2-diacylglycero-3-phospho-L-serine", "level": "Class"}
+{"id": "SLM:000501063", "name": "Globoside Gb3Cer", "abbreviation": null, "swisslipids_class": "Globoside", "level": "Class"}
+{"id": "SLM:000000562", "name": "N-(hexadecanoyl)-sphinganine", "abbreviation": "Cer(d18:0/16:0)", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000448", "name": "1-O-alkyl-sn-glycero-3-phosphocholine", "abbreviation": "LPC(O-)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000000401", "name": "Diacylglycerol", "abbreviation": "DAG", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000809", "name": "1,2-dihexadecanoyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000063944", "name": "Phosphatidylcholine (18:0_20:4)", "abbreviation": "PC(18:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000391333", "name": "Ceramide (d41:1)", "abbreviation": "Cer(d41:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391358", "name": "Ceramide (d43:2)", "abbreviation": "Cer(d43:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063738", "name": "Phosphatidylcholine (16:0_20:4)", "abbreviation": "PC(16:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000391360", "name": "Ceramide (d43:1)", "abbreviation": "Cer(d43:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063894", "name": "Phosphatidylcholine (17:0_20:4)", "abbreviation": "PC(17:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000087702", "name": "Phosphatidylcholine (0:0/20:4)", "abbreviation": "PC(0:0/20:4)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099595", "name": "Phosphatidylethanolamine (P-18:0/20:3)", "abbreviation": "PE(P-18:0/20:3)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000391304", "name": "Ceramide (d39:1)", "abbreviation": "Cer(d39:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392285", "name": "Ceramide (d20:1/24:1)", "abbreviation": "Cer(d20:1/24:1)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000063684", "name": "Phosphatidylcholine (15:0_20:4)", "abbreviation": "PC(15:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000056542", "name": "Phosphatidylcholine (38:5)", "abbreviation": "PC(38:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500355", "name": "Sterol ester (27:1/20:4)", "abbreviation": "SE(27:1/20:4)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000099465", "name": "Phosphatidylethanolamine (P-16:0/20:3)", "abbreviation": "PE(P-16:0/20:3)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000093487", "name": "Phosphatidylcholine (P-20:0/20:4)", "abbreviation": "PC(P-20:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000392277", "name": "Ceramide (d20:1/22:0)", "abbreviation": "Cer(d20:1/22:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000099660", "name": "Phosphatidylethanolamine (P-18:1/20:3)", "abbreviation": "PE(P-18:1/20:3)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000064223", "name": "Phosphatidylcholine (20:0_20:4)", "abbreviation": "PC(20:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000392284", "name": "Ceramide (d20:1/24:0)", "abbreviation": "Cer(d20:1/24:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000074015", "name": "Phosphatidylinositol (18:0_20:3)", "abbreviation": "PI(18:0_20:3)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000390836", "name": "Sphingomyelin (d43:2)", "abbreviation": "SM(d43:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391275", "name": "Ceramide (d37:1)", "abbreviation": "Cer(d37:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308352", "name": "Triacylglycerol (56:6)", "abbreviation": "TG(56:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391383", "name": "Ceramide (d45:1)", "abbreviation": "Cer(d45:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000074014", "name": "Phosphatidylinositol (18:0_20:2)", "abbreviation": "PI(18:0_20:2)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000390024", "name": "O-(9Z-octadecenoyl)-(R)-carnitine", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acyl-carnitines", "level": "Isomeric subspecies"}
+{"id": "SLM:000093162", "name": "Phosphatidylcholine (P-16:0/20:4)", "abbreviation": "PC(P-16:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000309021", "name": "Diacylglycerol (18:1_20:4)", "abbreviation": "DG(18:1_20:4)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000390811", "name": "Sphingomyelin (d41:1)", "abbreviation": "SM(d41:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308354", "name": "Triacylglycerol (56:8)", "abbreviation": "TG(56:8)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000001044", "name": "O-hexadecanoyl-(R)-carnitine", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-carnitines", "level": "Isomeric subspecies"}
+{"id": "SLM:000089046", "name": "Phosphatidylcholine (20:4/0:0)", "abbreviation": "PC(20:4/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000500354", "name": "Sterol ester (27:1/20:5)", "abbreviation": "SE(27:1/20:5)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000093292", "name": "Phosphatidylcholine (P-18:0/20:4)", "abbreviation": "PC(P-18:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087703", "name": "Phosphatidylcholine (0:0/20:5)", "abbreviation": "PC(0:0/20:5)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000067949", "name": "Phosphatidylethanolamine (18:1_18:2)", "abbreviation": "PE(18:1_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000067850", "name": "Phosphatidylethanolamine (17:0_18:2)", "abbreviation": "PE(17:0_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000089111", "name": "Phosphatidylcholine (20:5/0:0)", "abbreviation": "PC(20:5/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000092121", "name": "Phosphatidylcholine (O-16:0/20:3)", "abbreviation": "PC(O-16:0/20:3)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063739", "name": "Phosphatidylcholine (16:0_20:5)", "abbreviation": "PC(16:0_20:5)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000093227", "name": "Phosphatidylcholine (P-17:0/20:4)", "abbreviation": "PC(P-17:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063992", "name": "Phosphatidylcholine (18:1_20:3)", "abbreviation": "PC(18:1_20:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000391901", "name": "Ceramide (d16:1/24:1)", "abbreviation": "Cer(d16:1/24:1)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000092122", "name": "Phosphatidylcholine (O-16:0/20:4)", "abbreviation": "PC(O-16:0/20:4)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000073809", "name": "Phosphatidylinositol (16:0_20:3)", "abbreviation": "PI(16:0_20:3)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000309020", "name": "Diacylglycerol (18:1_20:3)", "abbreviation": "DG(18:1_20:3)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000390019", "name": "O-octadecanoyl-(R)-carnitine", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-carnitines", "level": "Isomeric subspecies"}
+{"id": "SLM:000390018", "name": "O-tetradecanoyl-(R)-carnitine", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-carnitines", "level": "Isomeric subspecies"}
+{"id": "SLM:000067900", "name": "Phosphatidylethanolamine (18:0_18:2)", "abbreviation": "PE(18:0_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000067701", "name": "Phosphatidylethanolamine (16:0_20:3)", "abbreviation": "PE(16:0_20:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000391886", "name": "Ceramide (d16:1/20:0)", "abbreviation": "Cer(d16:1/20:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000500363", "name": "Sterol ester (27:1/22:4)", "abbreviation": "SE(27:1/22:4)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000391893", "name": "Ceramide (d16:1/22:0)", "abbreviation": "Cer(d16:1/22:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000067858", "name": "Phosphatidylethanolamine (17:0_20:4)", "abbreviation": "PE(17:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000056519", "name": "Phosphatidylcholine (35:5)", "abbreviation": "PC(35:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392021", "name": "Ceramide (d17:1/22:0)", "abbreviation": "Cer(d17:1/22:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000393685", "name": "Hexosyl ceramide (d16:1/22:0)", "abbreviation": "HexCer(d16:1/22:0)", "swisslipids_class": "Hexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000067702", "name": "Phosphatidylethanolamine (16:0_20:4)", "abbreviation": "PE(16:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000057200", "name": "Phosphatidylethanolamine (38:5)", "abbreviation": "PE(38:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000094440", "name": "Phosphatidylethanolamine (16:0/0:0)", "abbreviation": "PE(16:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000067711", "name": "Phosphatidylethanolamine (16:0_22:6)", "abbreviation": "PE(16:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000056888", "name": "Phosphatidylcholine (O-38:5)", "abbreviation": "PC(O-38:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392029", "name": "Ceramide (d17:1/24:1)", "abbreviation": "Cer(d17:1/24:1)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000067908", "name": "Phosphatidylethanolamine (18:0_20:4)", "abbreviation": "PE(18:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000308871", "name": "Diacylglycerol (16:0_20:4)", "abbreviation": "DG(16:0_20:4)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000067694", "name": "Phosphatidylethanolamine (16:0_18:2)", "abbreviation": "PE(16:0_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000093992", "name": "Phosphatidylethanolamine (0:0/16:0)", "abbreviation": "PE(0:0/16:0)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000067747", "name": "Phosphatidylethanolamine (16:1_18:2)", "abbreviation": "PE(16:1_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000309048", "name": "Diacylglycerol (18:2_20:4)", "abbreviation": "DG(18:2_20:4)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000094700", "name": "Phosphatidylethanolamine (18:0/0:0)", "abbreviation": "PE(18:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000099791", "name": "Phosphatidylethanolamine (P-20:0/20:4)", "abbreviation": "PE(P-20:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000391875", "name": "Ceramide (d16:1/16:0)", "abbreviation": "Cer(d16:1/16:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000391900", "name": "Ceramide (d16:1/24:0)", "abbreviation": "Cer(d16:1/24:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000392028", "name": "Ceramide (d17:1/24:0)", "abbreviation": "Cer(d17:1/24:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000092252", "name": "Phosphatidylcholine (O-18:0/20:4)", "abbreviation": "PC(O-18:0/20:4)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087701", "name": "Phosphatidylcholine (0:0/20:3)", "abbreviation": "PC(0:0/20:3)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000094830", "name": "Phosphatidylethanolamine (18:2/0:0)", "abbreviation": "PE(18:2/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000093998", "name": "Phosphatidylethanolamine (0:0/18:2)", "abbreviation": "PE(0:0/18:2)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000394560", "name": "Sphingomyelin (d18:1/14:0)", "abbreviation": "SM(d18:1/14:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000093996", "name": "Phosphatidylethanolamine (0:0/18:0)", "abbreviation": "PE(0:0/18:0)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000393373", "name": "Dihexosyl ceramide (d18:1/24:1)", "abbreviation": "Hex2Cer(d18:1/24:1)", "swisslipids_class": "Dihexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000020026", "name": "1-octadecanoyl-2-(7Z,10Z,13Z,16Z,19Z-docosapentaenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(18:0/22:5(7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000056543", "name": "Phosphatidylcholine (38:6)", "abbreviation": "PC(38:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000089501", "name": "Phosphatidylcholine (22:4/0:0)", "abbreviation": "PC(22:4/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000105176", "name": "Phosphatidylinositol (17:0/18:2)", "abbreviation": "PI(17:0/18:2)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000393692", "name": "Hexosyl ceramide (d16:1/24:0)", "abbreviation": "HexCer(d16:1/24:0)", "swisslipids_class": "Hexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000055202", "name": "Monoacylglycero-3-phosphoethanolamine", "abbreviation": "LPE", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000393365", "name": "Dihexosyl ceramide (d18:1/22:0)", "abbreviation": "Hex2Cer(d18:1/22:0)", "swisslipids_class": "Dihexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000394333", "name": "Sphingomyelin (d16:1/24:1)", "abbreviation": "SM(d16:1/24:1)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000500346", "name": "Sterol ester (27:1/16:0)", "abbreviation": "SE(27:1/16:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000308993", "name": "Diacylglycerol (18:0_20:4)", "abbreviation": "DG(18:0_20:4)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000056552", "name": "Phosphatidylcholine (39:5)", "abbreviation": "PC(39:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000067695", "name": "Phosphatidylethanolamine (16:0_18:3)", "abbreviation": "PE(16:0_18:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000067867", "name": "Phosphatidylethanolamine (17:0_22:6)", "abbreviation": "PE(17:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000088981", "name": "Phosphatidylcholine (20:3/0:0)", "abbreviation": "PC(20:3/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063731", "name": "Phosphatidylcholine (16:0_18:3)", "abbreviation": "PC(16:0_18:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000067703", "name": "Phosphatidylethanolamine (16:0_20:5)", "abbreviation": "PE(16:0_20:5)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000063951", "name": "Phosphatidylcholine (18:0_22:4)", "abbreviation": "PC(18:0_22:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000067907", "name": "Phosphatidylethanolamine (18:0_20:3)", "abbreviation": "PE(18:0_20:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000063683", "name": "Phosphatidylcholine (15:0_20:3)", "abbreviation": "PC(15:0_20:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000063791", "name": "Phosphatidylcholine (16:1_20:4)", "abbreviation": "PC(16:1_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000390551", "name": "Dihexosyl ceramide (d32:1)", "abbreviation": "Hex2Cer(d32:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000067693", "name": "Phosphatidylethanolamine (16:0_18:1)", "abbreviation": "PE(16:0_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000393358", "name": "Dihexosyl ceramide (d18:1/20:0)", "abbreviation": "Hex2Cer(d18:1/20:0)", "swisslipids_class": "Dihexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000095350", "name": "Phosphatidylethanolamine (20:4/0:0)", "abbreviation": "PE(20:4/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000500288", "name": "(7Z,10Z,13Z,16Z,19Z-docosapentaenoyl)-cholesterol", "abbreviation": "CE(22:5(7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "Cholesterol esters", "level": "Isomeric subspecies"}
+{"id": "SLM:000393678", "name": "Hexosyl ceramide (d16:1/20:0)", "abbreviation": "HexCer(d16:1/20:0)", "swisslipids_class": "Hexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000035988", "name": "1-octadecanoyl-2-(7Z,10Z,13Z,16Z,19Z-docosapentaenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(18:0/22:5(7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000067917", "name": "Phosphatidylethanolamine (18:0_22:6)", "abbreviation": "PE(18:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000500350", "name": "Sterol ester (27:1/18:2)", "abbreviation": "SE(27:1/18:2)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000067849", "name": "Phosphatidylethanolamine (17:0_18:1)", "abbreviation": "PE(17:0_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000393372", "name": "Dihexosyl ceramide (d18:1/24:0)", "abbreviation": "Hex2Cer(d18:1/24:0)", "swisslipids_class": "Dihexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000067966", "name": "Phosphatidylethanolamine (18:1_22:6)", "abbreviation": "PE(18:1_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000074016", "name": "Phosphatidylinositol (18:0_20:4)", "abbreviation": "PI(18:0_20:4)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000063730", "name": "Phosphatidylcholine (16:0_18:2)", "abbreviation": "PC(16:0_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000013556", "name": "1-octadecanoyl-2-(7Z,10Z,13Z,16Z,19Z-docosapentaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/22:5(7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000508861", "name": "Fatty acyl-carnitines", "abbreviation": null, "swisslipids_class": "Fatty acyls and derivatives", "level": ""}
+{"id": "SLM:000093300", "name": "Phosphatidylcholine (P-18:0/22:5)", "abbreviation": "PC(P-18:0/22:5)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000074025", "name": "Phosphatidylinositol (18:0_22:6)", "abbreviation": "PI(18:0_22:6)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000063737", "name": "Phosphatidylcholine (16:0_20:3)", "abbreviation": "PC(16:0_20:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000391248", "name": "Ceramide (d35:1)", "abbreviation": "Cer(d35:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000390838", "name": "Sphingomyelin (d43:1)", "abbreviation": "SM(d43:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000056905", "name": "Phosphatidylcholine (O-40:5)", "abbreviation": "PC(O-40:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063783", "name": "Phosphatidylcholine (16:1_18:2)", "abbreviation": "PC(16:1_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000058219", "name": "Phosphatidylinositol (36:2)", "abbreviation": "PI(36:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000395139", "name": "Sulfohexosyl ceramide (d18:1/16:0)", "abbreviation": "SulfoHexCer(d18:1/16:0)", "swisslipids_class": "Sulfohexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000391879", "name": "Ceramide (d16:1/18:0)", "abbreviation": "Cer(d16:1/18:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000055340", "name": "Lysophosphatidylcholine (22:5)", "abbreviation": "LPC(22:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093466", "name": "Phosphatidylcholine (P-20:0/0:0)", "abbreviation": "PC(P-20:0/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063985", "name": "Phosphatidylcholine (18:1_18:2)", "abbreviation": "PC(18:1_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000393870", "name": "Hexosyl ceramide (d18:1/20:0)", "abbreviation": "HexCer(d18:1/20:0)", "swisslipids_class": "Hexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000092243", "name": "Phosphatidylcholine (O-18:0/18:1)", "abbreviation": "PC(O-18:0/18:1)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000067755", "name": "Phosphatidylethanolamine (16:1_20:4)", "abbreviation": "PE(16:1_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000488909", "name": "Sphingomyelin (d16:1/23:0)", "abbreviation": "SM(d16:1/23:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000058894", "name": "Phosphatidylserine (38:3)", "abbreviation": "PS(38:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000393671", "name": "Hexosyl ceramide (d16:1/18:0)", "abbreviation": "HexCer(d16:1/18:0)", "swisslipids_class": "Hexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000087709", "name": "Phosphatidylcholine (0:0/22:4)", "abbreviation": "PC(0:0/22:4)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000067899", "name": "Phosphatidylethanolamine (18:0_18:1)", "abbreviation": "PE(18:0_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000063573", "name": "Phosphatidylcholine (14:0_20:4)", "abbreviation": "PC(14:0_20:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000500356", "name": "Sterol ester (27:1/20:3)", "abbreviation": "SE(27:1/20:3)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000393351", "name": "Dihexosyl ceramide (d18:1/18:0)", "abbreviation": "Hex2Cer(d18:1/18:0)", "swisslipids_class": "Dihexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000067948", "name": "Phosphatidylethanolamine (18:1_18:1)", "abbreviation": "PE(18:1_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000064033", "name": "Phosphatidylcholine (18:2_18:2)", "abbreviation": "PC(18:2_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000087700", "name": "Phosphatidylcholine (0:0/20:2)", "abbreviation": "PC(0:0/20:2)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099653", "name": "Phosphatidylethanolamine (P-18:1/18:2)", "abbreviation": "PE(P-18:1/18:2)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000485793", "name": "Globoside Gb3 (d18:1(4E)/22:0)", "abbreviation": "Gb3(d18:1(4E)/22:0)", "swisslipids_class": "Globoside Gb3Cer (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000105175", "name": "Phosphatidylinositol (17:0/18:1)", "abbreviation": "PI(17:0/18:1)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000094765", "name": "Phosphatidylethanolamine (18:1/0:0)", "abbreviation": "PE(18:1/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000392014", "name": "Ceramide (d17:1/20:0)", "abbreviation": "Cer(d17:1/20:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000395165", "name": "Sulfohexosyl ceramide (d18:1/24:1)", "abbreviation": "SulfoHexCer(d18:1/24:1)", "swisslipids_class": "Sulfohexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000394435", "name": "Sphingomyelin (d17:1/16:0)", "abbreviation": "SM(d17:1/16:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000088916", "name": "Phosphatidylcholine (20:2/0:0)", "abbreviation": "PC(20:2/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000392131", "name": "Ceramide (d18:1/16:0)", "abbreviation": "Cer(d18:1/16:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000500370", "name": "Sterol ester (27:1/24:5)", "abbreviation": "SE(27:1/24:5)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000392157", "name": "Ceramide (d18:1/24:1)", "abbreviation": "Cer(d18:1/24:1)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000485803", "name": "Globoside Gb3 (d18:1(4E)/18:0)", "abbreviation": "Gb3(d18:1(4E)/18:0)", "swisslipids_class": "Globoside Gb3Cer (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000058204", "name": "Phosphatidylinositol (34:1)", "abbreviation": "PI(34:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500351", "name": "Sterol ester (27:1/18:1)", "abbreviation": "SE(27:1/18:1)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000056527", "name": "Phosphatidylcholine (36:6)", "abbreviation": "PC(36:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063943", "name": "Phosphatidylcholine (18:0_20:3)", "abbreviation": "PC(18:0_20:3)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000500357", "name": "Sterol ester (27:1/20:2)", "abbreviation": "SE(27:1/20:2)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000035979", "name": "1-octadecanoyl-2-(4Z,7Z,10Z,13Z,16Z-docosapentaenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(18:0/22:5(4Z,7Z,10Z,13Z,16Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000105358", "name": "Phosphatidylinositol (18:2/0:0)", "abbreviation": "PI(18:2/0:0)", "swisslipids_class": "1-acylglycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000394581", "name": "Sphingomyelin (d18:1/22:0)", "abbreviation": "SM(d18:1/22:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000014176", "name": "2-(4Z,7Z,10Z,13Z,16Z-docosapentaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/22:5(4Z,7Z,10Z,13Z,16Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000105878", "name": "Phosphatidylinositol (20:4/0:0)", "abbreviation": "PI(20:4/0:0)", "swisslipids_class": "1-acylglycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000394588", "name": "Sphingomyelin (d18:1/24:0)", "abbreviation": "SM(d18:1/24:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000500371", "name": "Sterol ester (27:1/24:4)", "abbreviation": "SE(27:1/24:4)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000390583", "name": "Dihexosyl ceramide (d40:2)", "abbreviation": "Hex2Cer(d40:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000058239", "name": "Phosphatidylinositol (38:6)", "abbreviation": "PI(38:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500361", "name": "Sterol ester (27:1/22:6)", "abbreviation": "SE(27:1/22:6)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000056539", "name": "Phosphatidylcholine (38:2)", "abbreviation": "PC(38:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000013547", "name": "1-octadecanoyl-2-(4Z,7Z,10Z,13Z,16Z-docosapentaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/22:5(4Z,7Z,10Z,13Z,16Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000057824", "name": "Phosphatidylglycerol (34:1)", "abbreviation": "PG(34:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000067915", "name": "Phosphatidylethanolamine (18:0_22:4)", "abbreviation": "PE(18:0_22:4)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000093997", "name": "Phosphatidylethanolamine (0:0/18:1)", "abbreviation": "PE(0:0/18:1)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000093141", "name": "Phosphatidylcholine (P-16:0/0:0)", "abbreviation": "PC(P-16:0/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000094006", "name": "Phosphatidylethanolamine (0:0/20:4)", "abbreviation": "PE(0:0/20:4)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000392149", "name": "Ceramide (d18:1/22:0)", "abbreviation": "Cer(d18:1/22:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000488109", "name": "Ganglioside GM3 (d18:1/22:0)", "abbreviation": "GM3(d18:1/22:0)", "swisslipids_class": "Ganglioside GM3", "level": "Molecular subspecies"}
+{"id": "SLM:000067688", "name": "Phosphatidylethanolamine (16:0_16:0)", "abbreviation": "PE(16:0_16:0)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000056512", "name": "Phosphatidylcholine (34:5)", "abbreviation": "PC(34:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093995", "name": "Phosphatidylethanolamine (0:0/17:0)", "abbreviation": "PE(0:0/17:0)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000399872", "name": "desmosterol", "abbreviation": null, "swisslipids_class": "Cholestane sterols", "level": "Isomeric subspecies"}
+{"id": "SLM:000099782", "name": "Phosphatidylethanolamine (P-20:0/18:1)", "abbreviation": "PE(P-20:0/18:1)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000394316", "name": "Sphingomyelin (d16:1/19:0)", "abbreviation": "SM(d16:1/19:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000488919", "name": "Sphingomyelin (d18:1/23:0)", "abbreviation": "SM(d18:1/23:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000063984", "name": "Phosphatidylcholine (18:1_18:1)", "abbreviation": "PC(18:1_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000093271", "name": "Phosphatidylcholine (P-18:0/0:0)", "abbreviation": "PC(P-18:0/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000104526", "name": "Phosphatidylinositol (0:0/18:2)", "abbreviation": "PI(0:0/18:2)", "swisslipids_class": "2-acylglycero-3-phosphoinositol", "level": "Structural subspecies"}
+{"id": "SLM:000099596", "name": "Phosphatidylethanolamine (P-18:0/20:4)", "abbreviation": "PE(P-18:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000067689", "name": "Phosphatidylethanolamine (16:0_16:1)", "abbreviation": "PE(16:0_16:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphoethanolamine", "level": "Molecular subspecies"}
+{"id": "SLM:000087689", "name": "Phosphatidylcholine (0:0/16:1)", "abbreviation": "PC(0:0/16:1)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063728", "name": "Phosphatidylcholine (16:0_18:0)", "abbreviation": "PC(16:0_18:0)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000394574", "name": "Sphingomyelin (d18:1/20:0)", "abbreviation": "SM(d18:1/20:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000099458", "name": "Phosphatidylethanolamine (P-16:0/18:2)", "abbreviation": "PE(P-16:0/18:2)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000099531", "name": "Phosphatidylethanolamine (P-17:0/20:4)", "abbreviation": "PE(P-17:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000500369", "name": "Sterol ester (27:1/24:6)", "abbreviation": "SE(27:1/24:6)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000063953", "name": "Phosphatidylcholine (18:0_22:6)", "abbreviation": "PC(18:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000092309", "name": "Phosphatidylcholine (O-18:1/18:2)", "abbreviation": "PC(O-18:1/18:2)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000489935", "name": "Ganglioside GM3", "abbreviation": "GM3", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000063886", "name": "Phosphatidylcholine (17:0_18:2)", "abbreviation": "PC(17:0_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000488106", "name": "Ganglioside GM3 (d18:1/16:0)", "abbreviation": "GM3(d18:1/16:0)", "swisslipids_class": "Ganglioside GM3", "level": "Molecular subspecies"}
+{"id": "SLM:000073797", "name": "Phosphatidylinositol (16:0_16:1)", "abbreviation": "PI(16:0_16:1)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000104534", "name": "Phosphatidylinositol (0:0/20:4)", "abbreviation": "PI(0:0/20:4)", "swisslipids_class": "2-acylglycero-3-phosphoinositol", "level": "Structural subspecies"}
+{"id": "SLM:000099783", "name": "Phosphatidylethanolamine (P-20:0/18:2)", "abbreviation": "PE(P-20:0/18:2)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000000491", "name": "N-(tetracosanoyl)-sphinganine", "abbreviation": "Cer(d18:0/24:0)", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000500349", "name": "Sterol ester (27:1/18:3)", "abbreviation": "SE(27:1/18:3)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000390823", "name": "Sphingomyelin (d42:2)", "abbreviation": "SM(d42:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000394499", "name": "Sphingomyelin (d18:0/16:0)", "abbreviation": "SM(d18:0/16:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000088396", "name": "Phosphatidylcholine (18:0/0:0)", "abbreviation": "PC(18:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000390795", "name": "Sphingomyelin (d40:2)", "abbreviation": "SM(d40:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391317", "name": "Ceramide (d40:2)", "abbreviation": "Cer(d40:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000390765", "name": "Sphingomyelin (d38:2)", "abbreviation": "SM(d38:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000098425", "name": "Phosphatidylethanolamine (O-16:0/20:3)", "abbreviation": "PE(O-16:0/20:3)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000391234", "name": "Ceramide (d34:2)", "abbreviation": "Cer(d34:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000057825", "name": "Phosphatidylglycerol (34:2)", "abbreviation": "PG(34:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392156", "name": "Ceramide (d18:1/24:0)", "abbreviation": "Cer(d18:1/24:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000390356", "name": "Hexosyl ceramide (d38:2)", "abbreviation": "HexCer(d38:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392003", "name": "Ceramide (d17:1/16:0)", "abbreviation": "Cer(d17:1/16:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000056563", "name": "Phosphatidylcholine (40:8)", "abbreviation": "PC(40:8)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000074057", "name": "Phosphatidylinositol (18:1_18:2)", "abbreviation": "PI(18:1_18:2)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000390724", "name": "Sphingomyelin (d35:2)", "abbreviation": "SM(d35:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392142", "name": "Ceramide (d18:1/20:0)", "abbreviation": "Cer(d18:1/20:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000391287", "name": "Ceramide (d38:2)", "abbreviation": "Cer(d38:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000598068", "name": "ubiquinone-10", "abbreviation": null, "swisslipids_class": "ubiquinone ", "level": ""}
+{"id": "SLM:000485807", "name": "Globoside Gb3 (d18:1(4E)/24:0)", "abbreviation": "Gb3(d18:1(4E)/24:0)", "swisslipids_class": "Globoside Gb3Cer (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000088201", "name": "Phosphatidylcholine (16:1/0:0)", "abbreviation": "PC(16:1/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087692", "name": "Phosphatidylcholine (0:0/18:0)", "abbreviation": "PC(0:0/18:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000488110", "name": "Ganglioside GM3 (d18:1/24:0)", "abbreviation": "GM3(d18:1/24:0)", "swisslipids_class": "Ganglioside GM3", "level": "Molecular subspecies"}
+{"id": "SLM:000488107", "name": "Ganglioside GM3 (d18:1/18:0)", "abbreviation": "GM3(d18:1/18:0)", "swisslipids_class": "Ganglioside GM3", "level": "Molecular subspecies"}
+{"id": "SLM:000014184", "name": "2-(7Z,10Z,13Z,16Z,19Z-docosapentaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/22:5(7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000390592", "name": "Dihexosyl ceramide (d42:3)", "abbreviation": "Hex2Cer(d42:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391344", "name": "Ceramide (d42:3)", "abbreviation": "Cer(d42:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093097", "name": "Phosphatidylcholine (P-15:0/20:4)", "abbreviation": "PC(P-15:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099588", "name": "Phosphatidylethanolamine (P-18:0/18:2)", "abbreviation": "PE(P-18:0/18:2)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000394563", "name": "Sphingomyelin (d18:1/16:0)", "abbreviation": "SM(d18:1/16:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000390712", "name": "Sphingomyelin (d34:2)", "abbreviation": "SM(d34:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392007", "name": "Ceramide (d17:1/18:0)", "abbreviation": "Cer(d17:1/18:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000105184", "name": "Phosphatidylinositol (17:0/20:4)", "abbreviation": "PI(17:0/20:4)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000087711", "name": "Phosphatidylcholine (0:0/22:6)", "abbreviation": "PC(0:0/22:6)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000090021", "name": "Phosphatidylcholine (26:0/0:0)", "abbreviation": "PC(26:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000392093", "name": "Ceramide (d18:0/24:1)", "abbreviation": "Cer(d18:0/24:1)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000058249", "name": "Phosphatidylinositol (39:6)", "abbreviation": "PI(39:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000394567", "name": "Sphingomyelin (d18:1/18:0)", "abbreviation": "SM(d18:1/18:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000394432", "name": "Sphingomyelin (d17:1/14:0)", "abbreviation": "SM(d17:1/14:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000093336", "name": "Phosphatidylcholine (P-18:1/0:0)", "abbreviation": "PC(P-18:1/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000093163", "name": "Phosphatidylcholine (P-16:0/20:5)", "abbreviation": "PC(P-16:0/20:5)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000488108", "name": "Ganglioside GM3 (d18:1/20:0)", "abbreviation": "GM3(d18:1/20:0)", "swisslipids_class": "Ganglioside GM3", "level": "Molecular subspecies"}
+{"id": "SLM:000092101", "name": "Phosphatidylcholine (O-16:0/0:0)", "abbreviation": "PC(O-16:0/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000093171", "name": "Phosphatidylcholine (P-16:0/22:6)", "abbreviation": "PC(P-16:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000391259", "name": "Ceramide (d36:2)", "abbreviation": "Cer(d36:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063724", "name": "Phosphatidylcholine (16:0_16:0)", "abbreviation": "PC(16:0_16:0)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000485795", "name": "Globoside Gb3 (d18:1(4E)/20:0)", "abbreviation": "Gb3(d18:1(4E)/20:0)", "swisslipids_class": "Globoside Gb3Cer (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000063903", "name": "Phosphatidylcholine (17:0_22:6)", "abbreviation": "PC(17:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000087695", "name": "Phosphatidylcholine (0:0/18:3)", "abbreviation": "PC(0:0/18:3)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000047888", "name": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(P-O)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000056495", "name": "Phosphatidylcholine (32:2)", "abbreviation": "PC(32:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000393347", "name": "Dihexosyl ceramide (d18:1/16:0)", "abbreviation": "Hex2Cer(d18:1/16:0)", "swisslipids_class": "Dihexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000099466", "name": "Phosphatidylethanolamine (P-16:0/20:4)", "abbreviation": "PE(P-16:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000394589", "name": "Sphingomyelin (d18:1/24:1)", "abbreviation": "SM(d18:1/24:1)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000395164", "name": "Sulfohexosyl ceramide (d18:1/24:0)", "abbreviation": "SulfoHexCer(d18:1/24:0)", "swisslipids_class": "Sulfohexosyl ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000500372", "name": "Sterol ester (27:1/24:1)", "abbreviation": "SE(27:1/24:1)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000073810", "name": "Phosphatidylinositol (16:0_20:4)", "abbreviation": "PI(16:0_20:4)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000092556", "name": "Phosphatidylcholine (O-22:0/0:0)", "abbreviation": "PC(O-22:0/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000390809", "name": "Sphingomyelin (d41:2)", "abbreviation": "SM(d41:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000389983", "name": "O-dodecanoyl-(R)-carnitine", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-carnitines", "level": "Isomeric subspecies"}
+{"id": "SLM:000056562", "name": "Phosphatidylcholine (40:7)", "abbreviation": "PC(40:7)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000000595", "name": "N-(docosanoyl)-sphinganine", "abbreviation": "Cer(d18:0/22:0)", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000074023", "name": "Phosphatidylinositol (18:0_22:4)", "abbreviation": "PI(18:0_22:4)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000485799", "name": "Globoside Gb3 (d18:1(4E)/16:0)", "abbreviation": "Gb3(d18:1(4E)/16:0)", "swisslipids_class": "Globoside Gb3Cer (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000574", "name": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000099661", "name": "Phosphatidylethanolamine (P-18:1/20:4)", "abbreviation": "PE(P-18:1/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000098556", "name": "Phosphatidylethanolamine (O-18:0/20:4)", "abbreviation": "PE(O-18:0/20:4)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308879", "name": "Diacylglycerol (16:0_22:5)", "abbreviation": "DG(16:0_22:5)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000390737", "name": "Sphingomyelin (d36:2)", "abbreviation": "SM(d36:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099459", "name": "Phosphatidylethanolamine (P-16:0/18:3)", "abbreviation": "PE(P-16:0/18:3)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000488154", "name": "Ganglioside GM3 (d18:1/24:1)", "abbreviation": "GM3(d18:1/24:1)", "swisslipids_class": "Ganglioside GM3", "level": "Molecular subspecies"}
+{"id": "SLM:000056500", "name": "Phosphatidylcholine (33:0)", "abbreviation": "PC(33:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308277", "name": "Triacylglycerol (50:2)", "abbreviation": "TG(50:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000399708", "name": "Dihexosyl ceramide", "abbreviation": "Hex2Cer", "swisslipids_class": "Ceramides and derivatives", "level": "Class"}
+{"id": "SLM:000089696", "name": "Phosphatidylcholine (24:0/0:0)", "abbreviation": "PC(24:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087717", "name": "Phosphatidylcholine (0:0/26:0)", "abbreviation": "PC(0:0/26:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000092426", "name": "Phosphatidylcholine (O-20:0/0:0)", "abbreviation": "PC(O-20:0/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000056502", "name": "Phosphatidylcholine (33:2)", "abbreviation": "PC(33:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063936", "name": "Phosphatidylcholine (18:0_18:2)", "abbreviation": "PC(18:0_18:2)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000098613", "name": "Phosphatidylethanolamine (O-18:1/18:2)", "abbreviation": "PE(O-18:1/18:2)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000050521", "name": "1-O-(1Z-octadecenyl)-2-(4Z,7Z,10Z,13Z,16Z-docosapentaenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(P-18:0/22:5(4Z,7Z,10Z,13Z,16Z))", "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000488236", "name": "Ganglioside GM1 (d18:1/16:0)", "abbreviation": "GM1(d18:1/16:0)", "swisslipids_class": "Ganglioside GM1", "level": "Molecular subspecies"}
+{"id": "SLM:000489933", "name": "Ganglioside GM1", "abbreviation": "GM1", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000057838", "name": "Phosphatidylglycerol (36:1)", "abbreviation": "PG(36:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308276", "name": "Triacylglycerol (50:1)", "abbreviation": "TG(50:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063747", "name": "Phosphatidylcholine (16:0_22:6)", "abbreviation": "PC(16:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000500344", "name": "Sterol ester (27:1/16:2)", "abbreviation": "SE(27:1/16:2)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000092686", "name": "Phosphatidylcholine (O-24:0/0:0)", "abbreviation": "PC(O-24:0/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000500366", "name": "Sterol ester (27:1/22:1)", "abbreviation": "SE(27:1/22:1)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000092231", "name": "Phosphatidylcholine (O-18:0/0:0)", "abbreviation": "PC(O-18:0/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000020018", "name": "1-octadecanoyl-2-(4Z,7Z,10Z,13Z,16Z-docosapentaenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(18:0/22:5(4Z,7Z,10Z,13Z,16Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000399709", "name": "Sulfohexosyl ceramide", "abbreviation": "SulfoHexCer", "swisslipids_class": "Ceramides and derivatives", "level": "Class"}
+{"id": "SLM:000056541", "name": "Phosphatidylcholine (38:4)", "abbreviation": "PC(38:4)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000392135", "name": "Ceramide (d18:1/18:0)", "abbreviation": "Cer(d18:1/18:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000089631", "name": "Phosphatidylcholine (22:6/0:0)", "abbreviation": "PC(22:6/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000093301", "name": "Phosphatidylcholine (P-18:0/22:6)", "abbreviation": "PC(P-18:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000309013", "name": "Diacylglycerol (18:1_18:2)", "abbreviation": "DG(18:1_18:2)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000074295", "name": "Phosphatidylinositol (20:0_20:4)", "abbreviation": "PI(20:0_20:4)", "swisslipids_class": "1,2-diacyl-glycero-3-phospho-1-inositol", "level": "Molecular subspecies"}
+{"id": "SLM:000000597", "name": "N-(eicosanoyl)-sphinganine", "abbreviation": "Cer(d18:0/20:0)", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000055205", "name": "Monoacylglycero-3-phosphoinositol", "abbreviation": "LPI", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000308322", "name": "Triacylglycerol (54:2)", "abbreviation": "TG(54:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000092491", "name": "Phosphatidylcholine (O-20:1/0:0)", "abbreviation": "PC(O-20:1/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000092244", "name": "Phosphatidylcholine (O-18:0/18:2)", "abbreviation": "PC(O-18:0/18:2)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000394461", "name": "Sphingomyelin (d17:1/24:1)", "abbreviation": "SM(d17:1/24:1)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000308323", "name": "Triacylglycerol (54:3)", "abbreviation": "TG(54:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000057839", "name": "Phosphatidylglycerol (36:2)", "abbreviation": "PG(36:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000056853", "name": "Phosphatidylcholine (O-34:1)", "abbreviation": "PC(O-34:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500359", "name": "Sterol ester (27:1/20:0)", "abbreviation": "SE(27:1/20:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000055397", "name": "Lysophosphatidylcholine (O-24:1)", "abbreviation": "LPC(O-24:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000094635", "name": "Phosphatidylethanolamine (17:0/0:0)", "abbreviation": "PE(17:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000064042", "name": "Phosphatidylcholine (18:2_20:5)", "abbreviation": "PC(18:2_20:5)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000092621", "name": "Phosphatidylcholine (O-22:1/0:0)", "abbreviation": "PC(O-22:1/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000391345", "name": "Ceramide (d42:2)", "abbreviation": "Cer(d42:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500345", "name": "Sterol ester (27:1/16:1)", "abbreviation": "SE(27:1/16:1)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000308259", "name": "Triacylglycerol (48:2)", "abbreviation": "TG(48:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000058232", "name": "Phosphatidylinositol (37:6)", "abbreviation": "PI(37:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308324", "name": "Triacylglycerol (54:4)", "abbreviation": "TG(54:4)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000390694", "name": "Sphingomyelin (d32:2)", "abbreviation": "SM(d32:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000307649", "name": "Monoalkyldiacylglycerol (O-50:1)", "abbreviation": "TG(O-50:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500367", "name": "Sterol ester (27:1/22:0)", "abbreviation": "SE(27:1/22:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000500358", "name": "Sterol ester (27:1/20:1)", "abbreviation": "SE(27:1/20:1)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000087712", "name": "Phosphatidylcholine (0:0/24:0)", "abbreviation": "PC(0:0/24:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308325", "name": "Triacylglycerol (54:5)", "abbreviation": "TG(54:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308755", "name": "Diacylglycerol (14:0_16:0)", "abbreviation": "DG(14:0_16:0)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000088331", "name": "Phosphatidylcholine (17:0/0:0)", "abbreviation": "PC(17:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308300", "name": "Triacylglycerol (52:4)", "abbreviation": "TG(52:4)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000092296", "name": "Phosphatidylcholine (O-18:1/0:0)", "abbreviation": "PC(O-18:1/0:0)", "swisslipids_class": "1-O-alkylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099770", "name": "Phosphatidylethanolamine (P-20:0/0:0)", "abbreviation": "PE(P-20:0/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308299", "name": "Triacylglycerol (52:3)", "abbreviation": "TG(52:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093154", "name": "Phosphatidylcholine (P-16:0/18:2)", "abbreviation": "PC(P-16:0/18:2)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000094015", "name": "Phosphatidylethanolamine (0:0/22:6)", "abbreviation": "PE(0:0/22:6)", "swisslipids_class": "2-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000309014", "name": "Diacylglycerol (18:1_18:3)", "abbreviation": "DG(18:1_18:3)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000307669", "name": "Monoalkyldiacylglycerol (O-52:2)", "abbreviation": "TG(O-52:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308309", "name": "Triacylglycerol (53:2)", "abbreviation": "TG(53:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000056840", "name": "Phosphatidylcholine (O-32:1)", "abbreviation": "PC(O-32:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000058238", "name": "Phosphatidylinositol (38:5)", "abbreviation": "PI(38:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000500343", "name": "Sterol ester (27:1/15:0)", "abbreviation": "SE(27:1/15:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000500373", "name": "Sterol ester (27:1/24:0)", "abbreviation": "SE(27:1/24:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000098418", "name": "Phosphatidylethanolamine (O-16:0/18:2)", "abbreviation": "PE(O-16:0/18:2)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308858", "name": "Diacylglycerol (16:0_16:1)", "abbreviation": "DG(16:0_16:1)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000308287", "name": "Triacylglycerol (51:2)", "abbreviation": "TG(51:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000394496", "name": "Sphingomyelin (d18:0/14:0)", "abbreviation": "SM(d18:0/14:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000099410", "name": "Phosphatidylethanolamine (P-15:0/22:6)", "abbreviation": "PE(P-15:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000392128", "name": "Ceramide (d18:1/14:0)", "abbreviation": "Cer(d18:1/14:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000105228", "name": "Phosphatidylinositol (18:0/0:0)", "abbreviation": "PI(18:0/0:0)", "swisslipids_class": "1-acylglycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000392161", "name": "Ceramide (d18:1/26:0)", "abbreviation": "Cer(d18:1/26:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000390711", "name": "Sphingomyelin (d34:3)", "abbreviation": "SM(d34:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000117148", "name": "1-O-alkyl-2,3-diacyl-sn-glycerol", "abbreviation": "TAG(O-)", "swisslipids_class": "1-O-alkyl-2,3-diacylglycerol", "level": "Class"}
+{"id": "SLM:000104524", "name": "Phosphatidylinositol (0:0/18:0)", "abbreviation": "PI(0:0/18:0)", "swisslipids_class": "2-acylglycero-3-phosphoinositol", "level": "Structural subspecies"}
+{"id": "SLM:000056854", "name": "Phosphatidylcholine (O-34:2)", "abbreviation": "PC(O-34:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000309012", "name": "Diacylglycerol (18:1_18:1)", "abbreviation": "DG(18:1_18:1)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000099589", "name": "Phosphatidylethanolamine (P-18:0/18:3)", "abbreviation": "PE(P-18:0/18:3)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000391216", "name": "Ceramide (d32:2)", "abbreviation": "Cer(d32:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308258", "name": "Triacylglycerol (48:1)", "abbreviation": "TG(48:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000063693", "name": "Phosphatidylcholine (15:0_22:6)", "abbreviation": "PC(15:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000500347", "name": "Sterol ester (27:1/17:0)", "abbreviation": "SE(27:1/17:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000308286", "name": "Triacylglycerol (51:1)", "abbreviation": "TG(51:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000390814", "name": "Sphingomyelin (d41:0)", "abbreviation": "SM(d41:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000064002", "name": "Phosphatidylcholine (18:1_22:6)", "abbreviation": "PC(18:1_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000000596", "name": "N-(octadecanoyl)-sphinganine", "abbreviation": "Cer(d18:0/18:0)", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000092308", "name": "Phosphatidylcholine (O-18:1/18:1)", "abbreviation": "PC(O-18:1/18:1)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000394517", "name": "Sphingomyelin (d18:0/22:0)", "abbreviation": "SM(d18:0/22:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000089306", "name": "Phosphatidylcholine (22:1/0:0)", "abbreviation": "PC(22:1/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000056544", "name": "Phosphatidylcholine (38:7)", "abbreviation": "PC(38:7)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093153", "name": "Phosphatidylcholine (P-16:0/18:1)", "abbreviation": "PC(P-16:0/18:1)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308278", "name": "Triacylglycerol (50:3)", "abbreviation": "TG(50:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099652", "name": "Phosphatidylethanolamine (P-18:1/18:1)", "abbreviation": "PE(P-18:1/18:1)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000056521", "name": "Phosphatidylcholine (36:0)", "abbreviation": "PC(36:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099669", "name": "Phosphatidylethanolamine (P-18:1/22:5)", "abbreviation": "PE(P-18:1/22:5)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000095935", "name": "Phosphatidylethanolamine (22:6/0:0)", "abbreviation": "PE(22:6/0:0)", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308894", "name": "Diacylglycerol (16:1_18:1)", "abbreviation": "DG(16:1_18:1)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000089241", "name": "Phosphatidylcholine (22:0/0:0)", "abbreviation": "PC(22:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063582", "name": "Phosphatidylcholine (14:0_22:6)", "abbreviation": "PC(14:0_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000500352", "name": "Sterol ester (27:1/18:0)", "abbreviation": "SE(27:1/18:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000309040", "name": "Diacylglycerol (18:2_18:2)", "abbreviation": "DG(18:2_18:2)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000394566", "name": "Sphingomyelin (d18:1/17:0)", "abbreviation": "SM(d18:1/17:0)", "swisslipids_class": "Sphingomyelin", "level": "Molecular subspecies"}
+{"id": "SLM:000058915", "name": "Phosphatidylserine (40:6)", "abbreviation": "PS(40:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308279", "name": "Triacylglycerol (50:4)", "abbreviation": "TG(50:4)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000092131", "name": "Phosphatidylcholine (O-16:0/22:6)", "abbreviation": "PC(O-16:0/22:6)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308268", "name": "Triacylglycerol (49:2)", "abbreviation": "TG(49:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093366", "name": "Phosphatidylcholine (P-18:1/22:6)", "abbreviation": "PC(P-18:1/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308260", "name": "Triacylglycerol (48:3)", "abbreviation": "TG(48:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099800", "name": "Phosphatidylethanolamine (P-20:0/22:6)", "abbreviation": "PE(P-20:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000390751", "name": "Sphingomyelin (d37:2)", "abbreviation": "SM(d37:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000000700", "name": "1-O-hexadecyl-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-16:0/16:0)", "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000308761", "name": "Diacylglycerol (14:0_18:2)", "abbreviation": "DG(14:0_18:2)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000088721", "name": "Phosphatidylcholine (19:0/0:0)", "abbreviation": "PC(19:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000056856", "name": "Phosphatidylcholine (O-34:4)", "abbreviation": "PC(O-34:4)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308326", "name": "Triacylglycerol (54:6)", "abbreviation": "TG(54:6)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308985", "name": "Diacylglycerol (18:0_18:2)", "abbreviation": "DG(18:0_18:2)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000390556", "name": "Dihexosyl ceramide (d34:2)", "abbreviation": "Hex2Cer(d34:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099475", "name": "Phosphatidylethanolamine (P-16:0/22:6)", "abbreviation": "PE(P-16:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000099856", "name": "Phosphatidylethanolamine (P-20:1/20:4)", "abbreviation": "PE(P-20:1/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308296", "name": "Triacylglycerol (52:1)", "abbreviation": "TG(52:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000092261", "name": "Phosphatidylcholine (O-18:0/22:6)", "abbreviation": "PC(O-18:0/22:6)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308285", "name": "Triacylglycerol (51:0)", "abbreviation": "TG(51:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000055321", "name": "Lysophosphatidylcholine (17:0)", "abbreviation": "LPC(17:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000088591", "name": "Phosphatidylcholine (18:3/0:0)", "abbreviation": "PC(18:3/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000308298", "name": "Triacylglycerol (52:2)", "abbreviation": "TG(52:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099445", "name": "Phosphatidylethanolamine (P-16:0/0:0)", "abbreviation": "PE(P-16:0/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308984", "name": "Diacylglycerol (18:0_18:1)", "abbreviation": "DG(18:0_18:1)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000063729", "name": "Phosphatidylcholine (16:0_18:1)", "abbreviation": "PC(16:0_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000093155", "name": "Phosphatidylcholine (P-16:0/18:3)", "abbreviation": "PC(P-16:0/18:3)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099654", "name": "Phosphatidylethanolamine (P-18:1/18:3)", "abbreviation": "PE(P-18:1/18:3)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308275", "name": "Triacylglycerol (50:0)", "abbreviation": "TG(50:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099597", "name": "Phosphatidylethanolamine (P-18:0/20:5)", "abbreviation": "PE(P-18:0/20:5)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000308269", "name": "Triacylglycerol (49:3)", "abbreviation": "TG(49:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000056486", "name": "Phosphatidylcholine (31:0)", "abbreviation": "PC(31:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308267", "name": "Triacylglycerol (49:1)", "abbreviation": "TG(49:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000057179", "name": "Phosphatidylethanolamine (36:0)", "abbreviation": "PE(36:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308857", "name": "Diacylglycerol (16:0_16:0)", "abbreviation": "DG(16:0_16:0)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000308863", "name": "Diacylglycerol (16:0_18:2)", "abbreviation": "DG(16:0_18:2)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000063800", "name": "Phosphatidylcholine (16:1_22:6)", "abbreviation": "PC(16:1_22:6)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000087705", "name": "Phosphatidylcholine (0:0/22:0)", "abbreviation": "PC(0:0/22:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000088851", "name": "Phosphatidylcholine (20:1/0:0)", "abbreviation": "PC(20:1/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087699", "name": "Phosphatidylcholine (0:0/20:1)", "abbreviation": "PC(0:0/20:1)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000058895", "name": "Phosphatidylserine (38:4)", "abbreviation": "PS(38:4)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099670", "name": "Phosphatidylethanolamine (P-18:1/22:6)", "abbreviation": "PE(P-18:1/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000088786", "name": "Phosphatidylcholine (20:0/0:0)", "abbreviation": "PC(20:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087694", "name": "Phosphatidylcholine (0:0/18:2)", "abbreviation": "PC(0:0/18:2)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000500342", "name": "Sterol ester (27:1/14:0)", "abbreviation": "SE(27:1/14:0)", "swisslipids_class": "Sterol esters", "level": "Molecular subspecies"}
+{"id": "SLM:000087706", "name": "Phosphatidylcholine (0:0/22:1)", "abbreviation": "PC(0:0/22:1)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000307667", "name": "Monoalkyldiacylglycerol (O-52:0)", "abbreviation": "TG(O-52:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000048920", "name": "1-O-(1Z-hexadecenyl)-2-octadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(P-16:0/18:0)", "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000055200", "name": "Monoacylglycero-3-phosphocholine", "abbreviation": "LPC", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000087698", "name": "Phosphatidylcholine (0:0/20:0)", "abbreviation": "PC(0:0/20:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000098433", "name": "Phosphatidylethanolamine (O-16:0/22:4)", "abbreviation": "PE(O-16:0/22:4)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000058896", "name": "Phosphatidylserine (38:5)", "abbreviation": "PS(38:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000057546", "name": "Phosphatidylethanolamine (O-38:5)", "abbreviation": "PE(O-38:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000087688", "name": "Phosphatidylcholine (0:0/16:0)", "abbreviation": "PC(0:0/16:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000063559", "name": "Phosphatidylcholine (14:0_16:0)", "abbreviation": "PC(14:0_16:0)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000308880", "name": "Diacylglycerol (16:0_22:6)", "abbreviation": "DG(16:0_22:6)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000000456", "name": "1-O-alkyl-2-acyl-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(O-)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Class"}
+{"id": "SLM:000308257", "name": "Triacylglycerol (48:0)", "abbreviation": "TG(48:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391371", "name": "Ceramide (d44:2)", "abbreviation": "Cer(d44:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000056872", "name": "Phosphatidylcholine (O-36:5)", "abbreviation": "PC(O-36:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099605", "name": "Phosphatidylethanolamine (P-18:0/22:6)", "abbreviation": "PE(P-18:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000099401", "name": "Phosphatidylethanolamine (P-15:0/20:4)", "abbreviation": "PE(P-15:0/20:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000099575", "name": "Phosphatidylethanolamine (P-18:0/0:0)", "abbreviation": "PE(P-18:0/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000050361", "name": "1-O-(1Z-hexadecenyl)-2-(4Z,7Z,10Z,13Z,16Z-docosapentaenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(P-16:0/22:5(4Z,7Z,10Z,13Z,16Z))", "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000063935", "name": "Phosphatidylcholine (18:0_18:1)", "abbreviation": "PC(18:0_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000098630", "name": "Phosphatidylethanolamine (O-18:1/22:6)", "abbreviation": "PE(O-18:1/22:6)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000056867", "name": "Phosphatidylcholine (O-36:0)", "abbreviation": "PC(O-36:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000058877", "name": "Phosphatidylserine (36:2)", "abbreviation": "PS(36:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000088136", "name": "Phosphatidylcholine (16:0/0:0)", "abbreviation": "PC(16:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000088526", "name": "Phosphatidylcholine (18:2/0:0)", "abbreviation": "PC(18:2/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000105293", "name": "Phosphatidylinositol (18:1/0:0)", "abbreviation": "PI(18:1/0:0)", "swisslipids_class": "1-acylglycero-3-phospho-1-inositol", "level": "Structural subspecies"}
+{"id": "SLM:000098426", "name": "Phosphatidylethanolamine (O-16:0/20:4)", "abbreviation": "PE(O-16:0/20:4)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000087697", "name": "Phosphatidylcholine (0:0/19:0)", "abbreviation": "PC(0:0/19:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000098564", "name": "Phosphatidylethanolamine (O-18:0/22:5)", "abbreviation": "PE(O-18:0/22:5)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000049366", "name": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(P-)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Class"}
+{"id": "SLM:000057530", "name": "Phosphatidylethanolamine (O-36:5)", "abbreviation": "PE(O-36:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099540", "name": "Phosphatidylethanolamine (P-17:0/22:6)", "abbreviation": "PE(P-17:0/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000087941", "name": "Phosphatidylcholine (14:0/0:0)", "abbreviation": "PC(14:0/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099603", "name": "Phosphatidylethanolamine (P-18:0/22:4)", "abbreviation": "PE(P-18:0/22:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000058914", "name": "Phosphatidylserine (40:5)", "abbreviation": "PS(40:5)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000390735", "name": "Sphingomyelin (d36:3)", "abbreviation": "SM(d36:3)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000093348", "name": "Phosphatidylcholine (P-18:1/18:1)", "abbreviation": "PC(P-18:1/18:1)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000087685", "name": "Phosphatidylcholine (0:0/14:0)", "abbreviation": "PC(0:0/14:0)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000056907", "name": "Phosphatidylcholine (O-40:7)", "abbreviation": "PC(O-40:7)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099640", "name": "Phosphatidylethanolamine (P-18:1/0:0)", "abbreviation": "PE(P-18:1/0:0)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000056501", "name": "Phosphatidylcholine (33:1)", "abbreviation": "PC(33:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308318", "name": "Triacylglycerol (54:1)", "abbreviation": "TG(54:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000098435", "name": "Phosphatidylethanolamine (O-16:0/22:6)", "abbreviation": "PE(O-16:0/22:6)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000063885", "name": "Phosphatidylcholine (17:0_18:1)", "abbreviation": "PC(17:0_18:1)", "swisslipids_class": "1,2-diacylglycero-3-phosphocholine", "level": "Molecular subspecies"}
+{"id": "SLM:000056841", "name": "Phosphatidylcholine (O-32:2)", "abbreviation": "PC(O-32:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000058876", "name": "Phosphatidylserine (36:1)", "abbreviation": "PS(36:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000391246", "name": "Ceramide (d35:2)", "abbreviation": "Cer(d35:2)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000056494", "name": "Phosphatidylcholine (32:1)", "abbreviation": "PC(32:1)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000308382", "name": "Triacylglycerol (58:8)", "abbreviation": "TG(58:8)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000099668", "name": "Phosphatidylethanolamine (P-18:1/22:4)", "abbreviation": "PE(P-18:1/22:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000099662", "name": "Phosphatidylethanolamine (P-18:1/20:5)", "abbreviation": "PE(P-18:1/20:5)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000087693", "name": "Phosphatidylcholine (0:0/18:1)", "abbreviation": "PC(0:0/18:1)", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000099473", "name": "Phosphatidylethanolamine (P-16:0/22:4)", "abbreviation": "PE(P-16:0/22:4)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000093284", "name": "Phosphatidylcholine (P-18:0/18:2)", "abbreviation": "PC(P-18:0/18:2)", "swisslipids_class": "1-O-(alk-1-enyl)-2-acyl-glycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000392289", "name": "Ceramide (d20:1/26:0)", "abbreviation": "Cer(d20:1/26:0)", "swisslipids_class": "Ceramide", "level": "Molecular subspecies"}
+{"id": "SLM:000308862", "name": "Diacylglycerol (16:0_18:1)", "abbreviation": "DG(16:0_18:1)", "swisslipids_class": "Diacylglycerol", "level": "Molecular subspecies"}
+{"id": "SLM:000099865", "name": "Phosphatidylethanolamine (P-20:1/22:6)", "abbreviation": "PE(P-20:1/22:6)", "swisslipids_class": "1-O-(alk-1-enyl)-acyl-sn-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000098565", "name": "Phosphatidylethanolamine (O-18:0/22:6)", "abbreviation": "PE(O-18:0/22:6)", "swisslipids_class": "1-O-alkyl-2-acyl-glycero-3-phosphoethanolamine", "level": "Structural subspecies"}
+{"id": "SLM:000056466", "name": "Phosphatidylcholine (28:0)", "abbreviation": "PC(28:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000088461", "name": "Phosphatidylcholine (18:1/0:0)", "abbreviation": "PC(18:1/0:0)", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Structural subspecies"}
+{"id": "SLM:000058203", "name": "Phosphatidylinositol (34:0)", "abbreviation": "PI(34:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000000347", "name": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol-4,5-bisphosphate", "abbreviation": "PIP2[4,5]", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000505", "name": "1,2-dihexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000795", "name": "1-hexadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(16:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000034898", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(18:1(9Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000014208", "name": "2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/16:0)", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389187", "name": "N-(15Z-tetracosenoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/24:1(15Z))", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000389557", "name": "N-(eicosanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/20:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000555", "name": "N-(octadecanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/18:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000554", "name": "N-(hexadecanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/16:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000975", "name": "N-(tetradecanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/14:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000389558", "name": "N-(dodecanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/12:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000634", "name": "N-(tetracosanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/24:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000389559", "name": "N-(hexanoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/6:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000389560", "name": "N-(9Z-octadecenoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/18:1(9Z))", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000001013", "name": "Neolactotetraosylceramide (d18:1(4E))", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000000880", "name": "Lactosyl ceramide (d18:1(4E))", "abbreviation": "LacCer(d18:1(4E))", "swisslipids_class": "Lactosylceramide", "level": "Class"}
+{"id": "SLM:000000567", "name": "Sphingomyelin (d18:1(4E))", "abbreviation": "SM(d18:1(4E))", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000556", "name": "1-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000793", "name": "1-hexadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000028143", "name": "1-O-hexadecyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-16:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000686", "name": "1-hexadecanoyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(16:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000651", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000806", "name": "1-hexadecanoyl-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(16:0/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000597871", "name": "1-hexanoyl-2-acyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000419", "name": "(9Z)-octadecenoyl-CoA", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000728", "name": "(5Z,8Z,11Z,14Z)-eicosatetraenoyl-CoA", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000354", "name": "1-acyl-sn-glycero-3-phosphoethanolamine", "abbreviation": "LPE", "swisslipids_class": "1-acylglycero-3-phosphoethanolamine", "level": "Class"}
+{"id": "SLM:000020738", "name": "1-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(20:4(5Z,8Z,11Z,14Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000893", "name": "2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389835", "name": "Cardiolipin (18:1(9Z)/18:1(9Z)/18:1(9Z)/18:1(9Z))", "abbreviation": "CL (18:1(9Z)/18:1(9Z)/18:1(9Z)/18:1(9Z))", "swisslipids_class": "Cardiolipin", "level": "Isomeric subspecies"}
+{"id": "SLM:000389836", "name": "Monolysocardiolipin (18:1(9Z)/18:1(9Z)/18:1(9Z)/0:0)", "abbreviation": "MLCL (18:1(9Z)/18:1(9Z)/18:1(9Z)/0:0)", "swisslipids_class": "Monolysocardiolipins", "level": "Isomeric subspecies"}
+{"id": "SLM:000389473", "name": "1-O-palmitoyl-2-O-(5-oxovaleryl)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000501344", "name": "1-hexadecanoyl-2-[9-hydroperoxy-(10E-octadecenoyl)]-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized glycerophosphocholine", "level": ""}
+{"id": "SLM:000389541", "name": "1-palmitoyl-2-(10-hydroperoxy-8E-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389543", "name": "1-hexadecanoyl-2-glutaroyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389546", "name": "1-hexadecanoyl-2-(9-oxononanoyl)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000694", "name": "1-O-octadecyl-2-acetyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000695", "name": "1-hexadecanoyl-2-acetyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/2:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000013271", "name": "1-hexadecanoyl-2-propionyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/3:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000013262", "name": "1-hexadecanoyl-2-butanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/4:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389551", "name": "1-hexadecanoyl-2-pentanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000390119", "name": "1-O-alkyl-2-acetyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000028481", "name": "1-O-tetradecyl-2-acetyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-14:0/2:0)", "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389577", "name": "1-O-dodecyl-2-acetyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389579", "name": "1-O-decyl-2-O-acetyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000395219", "name": "N-(15Z-tetracosenoyl)-sphing-4-enine-1-phosphocholine", "abbreviation": "SM(d18:1(4E)/24:1(15Z))", "swisslipids_class": "Sphingomyelin (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000395271", "name": "N-(tetracosanoyl)-sphing-4-enine-1-phosphocholine", "abbreviation": "SM(d18:1(4E)/24:0)", "swisslipids_class": "Sphingomyelin (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000693", "name": "1-O-octadecyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-18:0/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000390096", "name": "sphingosylphosphocholine", "abbreviation": null, "swisslipids_class": "Sphingoid bases and derivatives", "level": ""}
+{"id": "SLM:000000323", "name": "Ceramide (t18:0)", "abbreviation": "Cer(t18:0)", "swisslipids_class": "Ceramide", "level": "Class"}
+{"id": "SLM:000390101", "name": "N-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000390103", "name": "N-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sphinganine", "abbreviation": "Cer(d18:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000390104", "name": "N-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-4-hydroxysphinganine", "abbreviation": "Cer(t18:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "Ceramide (t18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000390176", "name": "N-(11Z-eicosenoyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/20:1(11Z))", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000390177", "name": "N-(11Z-eicosenoyl)-sphinganine", "abbreviation": "Cer(d18:0/20:1(11Z))", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000390178", "name": "N-(11Z-eicosenoyl)-4-hydroxysphinganine", "abbreviation": "Cer(t18:0/20:1(11Z))", "swisslipids_class": "Ceramide (t18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000599", "name": "N-(9Z-octadecenoyl)-sphinganine", "abbreviation": "Cer(d18:0/18:1(9Z))", "swisslipids_class": "Ceramide (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000390102", "name": "N-(9Z-octadecenoyl)-4-hydroxysphinganine", "abbreviation": "Cer(t18:0/18:1(9Z))", "swisslipids_class": "Ceramide (t18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000501251", "name": "7beta-hydroxycholesterol", "abbreviation": null, "swisslipids_class": "Cholestane sterols", "level": ""}
+{"id": "SLM:000000926", "name": "Galactosyl ceramide (d18:1(4E))", "abbreviation": "GalCer(d18:1(4E))", "swisslipids_class": "Beta-D-galactosylceramide", "level": "Class"}
+{"id": "SLM:000389960", "name": "1,2-diacyl-3-beta-D-galactosyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "Monohexosyldiacylglycerol", "level": ""}
+{"id": "SLM:000389684", "name": "1-O-alkyl-2-acyl-3-O-(beta-D-galactosyl)-sn-glycerol", "abbreviation": null, "swisslipids_class": "alkyl,acyl-3-O-b-D-galactosyl-sn-glycerol", "level": ""}
+{"id": "SLM:000389698", "name": "Beta-D-galactosylceramide", "abbreviation": null, "swisslipids_class": "Hexosyl ceramide", "level": ""}
+{"id": "SLM:000399814", "name": "Ceramide", "abbreviation": "Cer", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000798", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:1(9Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000001066", "name": "N-(acetyl)-sphing-4-enine", "abbreviation": "Cer(d18:1(4E)/2:0)", "swisslipids_class": "Ceramide (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000671", "name": "1-octadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000012332", "name": "1-(9Z-octadecenoyl)-2-octadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:1(9Z)/18:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000657", "name": "1-(9Z-octadecenoyl)-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:1(9Z)/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000792", "name": "1-hexadecanoyl-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000013549", "name": "1-octadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000805", "name": "1-hexadecanoyl-2-(4Z,7Z,10Z,13Z,16Z,19Z-docosahexaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000006174", "name": "1-octadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000690", "name": "1-octadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(18:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000389239", "name": "1-(9Z)-octadecenoylglycerol", "abbreviation": null, "swisslipids_class": "1(3)-acylglycerol", "level": ""}
+{"id": "SLM:000389240", "name": "1,2-dioleoylglycerol", "abbreviation": null, "swisslipids_class": "Diacylglycerol (18:1/18:1/0:0)", "level": ""}
+{"id": "SLM:000120736", "name": "1,3-di-(9Z-octadecenoyl)-sn-glycerol", "abbreviation": "DG(18:1(9Z)/0:0/18:1(9Z))", "swisslipids_class": "1,3-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000418", "name": "(9Z)-octadecenoate", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000174538", "name": "1,2,3-tri-(9Z-octadecenoyl)-sn-glycerol", "abbreviation": "TG(18:1(9Z)/18:1(9Z)/18:1(9Z))", "swisslipids_class": "triacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000509", "name": "All-trans-retinyl hexadecanoate", "abbreviation": null, "swisslipids_class": "Retinoids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000400", "name": "Triacylglycerol", "abbreviation": "TAG", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000296", "name": "(5Z,8Z,11Z,14Z)-eicosatetraenoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000389777", "name": "Prostaglandin G2", "abbreviation": "PGG2", "swisslipids_class": "Prostaglandins", "level": "Isomeric subspecies"}
+{"id": "SLM:000000507", "name": "2-(5Z,8Z,11Z,14Z)-eicosatetraenoylglycerol", "abbreviation": "MG(0:0/20:4(5Z,8Z,11Z,14Z)/0:0)", "swisslipids_class": "2-acylglycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000390174", "name": "2-glyceryl-prostaglandin G2", "abbreviation": "2-glyceryl-PGG2", "swisslipids_class": "Prostaglandins", "level": "Isomeric subspecies"}
+{"id": "SLM:000501230", "name": "(5S)-hydroxy-(6E,8Z,11Z,14Z)-eicosatetraenoate", "abbreviation": "(5S)-H-(6E,8Z,11Z,14Z)-ETE | (5S)-HETE", "swisslipids_class": "Hydroxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000001084", "name": "(4Z,7Z,10Z,13Z,16Z,19Z)-docosahexaenoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000409", "name": "(5Z,8Z,11Z,14Z,17Z)-eicosapentaenoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000929", "name": "(7Z,10Z,13Z,16Z,19Z)-docosapentaenoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000935", "name": "(15S)-hydroperoxy-(5Z,8Z,11Z,13E)-eicosatetraenoate", "abbreviation": "(15S)-Hp-(5Z,8Z,11Z,13E)-ETE | (15S)-HpETE", "swisslipids_class": "Hydroperoxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000000928", "name": "(8Z,11Z,14Z)-eicosatrienoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000597632", "name": "prostaglandin G1", "abbreviation": null, "swisslipids_class": "Prostaglandins", "level": ""}
+{"id": "SLM:000000407", "name": "(9Z,12Z)-octadecadienoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000597927", "name": "2-(prostaglandin G2)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000043323", "name": "2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(0:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000597929", "name": "2-(prostaglandin G2)-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000395267", "name": "N-(octadecanoyl)-sphing-4-enine-1-phosphocholine", "abbreviation": "SM(d18:1(4E)/18:0)", "swisslipids_class": "Sphingomyelin (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000390131", "name": "1-(9Z-octadecenoyl)-2-acyl-sn-3-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Class"}
+{"id": "SLM:000000346", "name": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol-4-phosphate", "abbreviation": "PIP[4]", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000389790", "name": "(24S)-24-hydroxycholesterol", "abbreviation": null, "swisslipids_class": "Cholestane sterols", "level": "Isomeric subspecies"}
+{"id": "SLM:000013253", "name": "1-hexadecanoyl-2-(8Z,11Z,14Z-eicosatrienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/20:3(8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000597864", "name": "1-hexadecanoyl-2-(5Z,8Z,11Z-eicosatrienoyl)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000013245", "name": "1-hexadecanoyl-2-(6Z,9Z,12Z-octadecatrienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/18:3(6Z,9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000013257", "name": "1-hexadecanoyl-2-(9Z,12Z,15Z-octadecatrienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/18:3(9Z,12Z,15Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000335", "name": "1-acyl-sn-glycero-3-phospho-L-serine", "abbreviation": "LPS", "swisslipids_class": "1-acylglycero-3-phospho-L-serine", "level": "Class"}
+{"id": "SLM:000000493", "name": "(9Z,12Z)-octadecadienoyl-CoA", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000389159", "name": "(9Z)-hexadecenoyl-CoA", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000655", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000972", "name": "Glucosyl ceramide (d18:1(4E))", "abbreviation": "GlcCer(d18:1(4E))", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000758351", "name": "cholesteryl-beta-D-glucoside", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000389824", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:1(9Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000668", "name": "1-dodecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(12:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000670", "name": "1-octadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000691", "name": "1-tetradecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(14:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000117228", "name": "1-(9Z-octadecenoyl)-sn-glycerol", "abbreviation": "MG(18:1(9Z)/0:0/0:0)", "swisslipids_class": "1-acyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000120672", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycerol", "abbreviation": "DG(18:1(9Z)/18:1(9Z)/0:0)", "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000262", "name": "1,2-diacyl-sn-glycerol", "abbreviation": "1,2-sn-DAG", "swisslipids_class": "1,2-diacylglycerol", "level": "Class"}
+{"id": "SLM:000000341", "name": "1-acyl-sn-glycerol", "abbreviation": "MAG", "swisslipids_class": "1(3)-acylglycerol", "level": "Class"}
+{"id": "SLM:000117188", "name": "1-hexadecanoyl-sn-glycerol", "abbreviation": "MG(16:0/0:0/0:0)", "swisslipids_class": "1-acyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000329", "name": "1,2-diacyl-sn-glycero-3-phosphate", "abbreviation": "PA", "swisslipids_class": "1,2-diacylglycero-3-phosphate", "level": "Class"}
+{"id": "SLM:000389530", "name": "sphing-4-enine-phosphocholine", "abbreviation": null, "swisslipids_class": "sphingosylphosphocholine", "level": ""}
+{"id": "SLM:000020761", "name": "1-decanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(10:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000020756", "name": "1-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:2(9Z,12Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000569", "name": "1-O-hexadecyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-16:0/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000020767", "name": "1-hexanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(6:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000012490", "name": "1,2-dioctanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(8:0/8:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000012479", "name": "1,2-didecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(10:0/10:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000001356", "name": "1-O-(9Z-octadecenyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-18:1(9Z)/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000724", "name": "2-acyl-sn-glycero-3-phosphocholine", "abbreviation": "LPC", "swisslipids_class": "2-acylglycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000043367", "name": "2-acyl-sn-glycero-3-phospho-L-serine", "abbreviation": "LPS", "swisslipids_class": "2-acylglycero-3-phospho-L-serine", "level": "Class"}
+{"id": "SLM:000000635", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000389773", "name": "acetyl ester", "abbreviation": null, "swisslipids_class": "Fatty acid esters", "level": ""}
+{"id": "SLM:000389806", "name": "Hexadecanoyl-9-hydroxyoctadecanoate ester", "abbreviation": "9-PAHSA", "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": "Isomeric subspecies"}
+{"id": "SLM:000597731", "name": "9-(9Z-octadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000000084", "name": "CDP-1,2-diacyl-sn-glycerol", "abbreviation": "CDP-DAG", "swisslipids_class": "CDP-Glycerols", "level": "Class"}
+{"id": "SLM:000485716", "name": "butanoate ester", "abbreviation": null, "swisslipids_class": "Fatty acid esters", "level": ""}
+{"id": "SLM:000501080", "name": "hexadecanoate ester", "abbreviation": null, "swisslipids_class": "Fatty acid esters", "level": ""}
+{"id": "SLM:000389422", "name": "1,2-dioctanoyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000501223", "name": "1,2-didecanoyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": ""}
+{"id": "SLM:000119399", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycerol", "abbreviation": "DG(16:0/18:1(9Z)/0:0)", "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000121648", "name": "1-hexadecanoyl-2-(4Z,7Z,10Z,13Z,16Z,19Z-docosahexaenoyl)-sn-glycerol", "abbreviation": "DG(16:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z)/0:0)", "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000118352", "name": "1,2-di-(9Z-hexadecenoyl)-sn-glycerol", "abbreviation": "DG(16:1(9Z)/16:1(9Z)/0:0)", "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000389318", "name": "1-O-hexadecyl-2-acetyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000119708", "name": "1-O-hexadecyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycerol", "abbreviation": "DG(O-16:0/20:4(5Z,8Z,11Z,14Z)/0:0)", "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000872", "name": "1-octadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000012456", "name": "1,2-di-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(20:4(5Z,8Z,11Z,14Z)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000010751", "name": "1-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(20:4(5Z,8Z,11Z,14Z)/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000013565", "name": "1-octadecanoyl-2-(9Z,12Z,15Z-octadecatrienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/18:3(9Z,12Z,15Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000041293", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(18:1(9Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000389555", "name": "1-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-2-O-hexadecyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "Monoalkylmonoacylglycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597897", "name": "2-[(11R)-hydroxy-(5Z,8Z,12E,14Z)-eicosatetraenoyl]-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597900", "name": "2-(prostaglandin E2)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597898", "name": "2-[(15R)-hydroxy-(5Z,8Z,11Z,13E)-eicosatetraenoyl]-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597899", "name": "2-[(15S)-hydroxy-(5Z,8Z,11Z,13E)-eicosatetraenoyl]-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597901", "name": "2-(prostaglandin E2)-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000000784", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000422", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(16:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000662", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(16:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000005961", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(16:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000020735", "name": "1-(4Z,7Z,10Z,13Z,16Z,19Z-docosahexaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(22:6(4Z,7Z,10Z,13Z,16Z,19Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000333", "name": "1-acyl-sn-glycero-3-phosphate", "abbreviation": "LPA", "swisslipids_class": "1-acylglycero-3-phosphate", "level": "Class"}
+{"id": "SLM:000048885", "name": "1-O-(1Z-hexadecenyl)-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(P-16:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389211", "name": "1-acyl-2-(9Z,12Z)-octadecadienoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000000807", "name": "1-acyl-2-(9Z,12Z)-octadecadienoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000389210", "name": "1-acyl-2-(5Z,8Z,11Z,14Z)-eicosatetraenoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389207", "name": "1-acyl-2-(5Z,8Z,11Z,14Z)-eicosatetraenoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597667", "name": "(9Z)-octadecenoyl-sn-glycero-3-phosphate", "abbreviation": null, "swisslipids_class": "Monoacylglycero-3-phosphate", "level": ""}
+{"id": "SLM:000000903", "name": "Ceramide phosphate (d18:1(4E))", "abbreviation": "CerP(d18:1(4E))", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000808", "name": "1,2-dihexadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(16:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000438", "name": "sphingosine 1-phosphate", "abbreviation": null, "swisslipids_class": "1-phosphosphingoid base", "level": "Isomeric subspecies"}
+{"id": "SLM:000389471", "name": "1,2,3-tributanoylglycerol", "abbreviation": null, "swisslipids_class": "Triacylglycerol", "level": ""}
+{"id": "SLM:000389421", "name": "1,2,3-trioctanoylglycerol", "abbreviation": null, "swisslipids_class": "Triacylglycerol", "level": ""}
+{"id": "SLM:000500250", "name": "1,2-diacyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "Dihexosyldiacylglycerol", "level": ""}
+{"id": "SLM:000389294", "name": "(9Z)-octadecenoylglycerol", "abbreviation": null, "swisslipids_class": "Monoacylglycerol", "level": ""}
+{"id": "SLM:000389420", "name": "di-(9Z)-octadecenoylglycerol", "abbreviation": null, "swisslipids_class": "Diacylglycerol", "level": ""}
+{"id": "SLM:000501065", "name": "1,2,3-tripropanoylglycerol", "abbreviation": null, "swisslipids_class": "Triacylglycerol", "level": ""}
+{"id": "SLM:000501189", "name": "1,2-didodecanoyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "level": ""}
+{"id": "SLM:000501089", "name": "1-beta-D-galactosyl-2,3-didodecanoyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "Monohexosyldiacylglycerol", "level": ""}
+{"id": "SLM:000501091", "name": "1,2-didodecanoyl-3-beta-D-galactosyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-3-beta-D-galactosyl-sn-glycerol", "level": ""}
+{"id": "SLM:000501093", "name": "1,2-didecanoylglycerol", "abbreviation": null, "swisslipids_class": "1,2-diacylglycerol", "level": ""}
+{"id": "SLM:000501087", "name": "1,2-dioctanoyl-3-O-[beta-D-galactosyl-(1->6)-alpha-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "level": ""}
+{"id": "SLM:000501085", "name": "1,2-dioctanoyl-3-beta-D-galactosyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "medium-chain 1,2-diacyl-3-beta-D-galactosyl-sn-glycerol", "level": ""}
+{"id": "SLM:000501141", "name": "long chain 1,2-diacyl-3-O-beta-D-galactosyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-3-beta-D-galactosyl-sn-glycerol", "level": ""}
+{"id": "SLM:000501083", "name": "long chain 1,2-diacyl-3-O-[beta-D-galactosyl-(1->6)-alpha-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "level": ""}
+{"id": "SLM:000000498", "name": "1-octadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(18:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000389574", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phospho-N-hexadecanoyl-ethanolamine", "abbreviation": "NAPE (18:1(9Z)/18:1(9Z)/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-N-acylethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000597936", "name": "1,2-diheptanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000598074", "name": "2-heptanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000381", "name": "1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "LPG", "swisslipids_class": "1-acylglycero-3-phospho-(1'-glycerol)", "level": "Class"}
+{"id": "SLM:000000332", "name": "sn-glycerol 3-phosphate", "abbreviation": null, "swisslipids_class": "glycerol 1-phosphate", "level": ""}
+{"id": "SLM:000000955", "name": "Globoside Gb3Cer (d18:1(4E))", "abbreviation": "Gb3(d18:1(4E))", "swisslipids_class": "Globoside Gb3Cer", "level": "Class"}
+{"id": "SLM:000000334", "name": "1-acyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "LPI", "swisslipids_class": "1-acylglycero-3-phospho-1-inositol", "level": "Class"}
+{"id": "SLM:000000683", "name": "1-hexadecanoyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000390125", "name": "1-(9Z-octadecenoyl)-2-acyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000508", "name": "(9Z-octadecenoyl)-cholesterol", "abbreviation": "CE(18:1(9Z))", "swisslipids_class": "Cholesterol esters", "level": "Isomeric subspecies"}
+{"id": "SLM:000389780", "name": "(9Z,12Z-octadecadienoyl)-cholesterol", "abbreviation": "CE(18:2(9Z,12Z))", "swisslipids_class": "Cholesterol esters", "level": "Isomeric subspecies"}
+{"id": "SLM:000597732", "name": "12-hexadecanoyloxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597736", "name": "9-(9Z-hexadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597737", "name": "12-(9Z-hexadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597738", "name": "13-(9Z-hexadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597739", "name": "12-octadecanoyloxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597740", "name": "13-octadecanoyloxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597733", "name": "12-(9Z-octadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597734", "name": "13-(9Z-octadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597742", "name": "5-(9Z-hexadecenoyloxy)-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000597744", "name": "9-octadecanoyloxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Fatty acid hydroxy fatty acids (FAHFA)", "level": ""}
+{"id": "SLM:000000383", "name": "hexadecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000441", "name": "octadecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000707", "name": "octanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000689", "name": "1-octadecanoyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(18:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000352", "name": "1-acyl-sn-glycero-3-phosphocholine", "abbreviation": "LPC", "swisslipids_class": "1-acylglycero-3-phosphocholine", "level": "Class"}
+{"id": "SLM:000030084", "name": "1-hexadecanoyl-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(16:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000511", "name": "all-trans-retinol", "abbreviation": null, "swisslipids_class": "Retinoids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000553", "name": "N-(hexadecanoyl)-4-hydroxysphinganine", "abbreviation": "Cer(t18:0/16:0)", "swisslipids_class": "Ceramide (t18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000389480", "name": "1-hexadecanoyl-2-acyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000249", "name": "Fatty acyl-CoAs", "abbreviation": null, "swisslipids_class": "Fatty acyls and derivatives", "level": "Class"}
+{"id": "SLM:000000654", "name": "1-hexadecanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(16:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000649", "name": "dodecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000439", "name": "tetradecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000630", "name": "pentadecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000674", "name": "nonadecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000030158", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(18:1(9Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000043026", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(18:1(9Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000421", "name": "1-hexadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(16:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000638", "name": "1-heptadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(17:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000803", "name": "1-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(20:4(5Z,8Z,11Z,14Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000640", "name": "1-octadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000632", "name": "heptadecanoyl-CoA", "abbreviation": null, "swisslipids_class": "Saturated fatty acyl-CoAs", "level": "Isomeric subspecies"}
+{"id": "SLM:000000382", "name": "glycerol", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000000785", "name": "1-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:2(9Z,12Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000787", "name": "1-(9Z,12Z,15Z-octadecatrienoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:3(9Z,12Z,15Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000844", "name": "1-tetradecanoyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(14:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000847", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(18:1(9Z)/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000055318", "name": "Lysophosphatidylcholine (16:0)", "abbreviation": "LPC(16:0)", "swisslipids_class": null, "level": "Species"}
+{"id": "SLM:000000412", "name": "sphing-4-enine", "abbreviation": null, "swisslipids_class": "Sphingoid bases", "level": "Isomeric subspecies"}
+{"id": "SLM:000000035", "name": "sphinganine", "abbreviation": null, "swisslipids_class": "Sphingoid bases", "level": "Isomeric subspecies"}
+{"id": "SLM:000001014", "name": "N-acetyl-beta-D-glucosaminyl-(1->3)-beta-D-galactosyl-(1->4)-N-acetyl-beta-D-glucosaminyl-(1->3)-beta-D-galactosyl-(1->4)-beta-D-glucosyl-(11)-ceramide", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000001015", "name": "Lactotriaosylceramide (d18:1(4E))", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000000812", "name": "1,2-dihexadecanoyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(16:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000687", "name": "1-hexadecanoyl-2-octadecanoyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(16:0/18:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000014197", "name": "2-(9Z-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/18:1(9Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000043341", "name": "2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(0:0/18:2(9Z,12Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389956", "name": "1-(Z)-alk-1-enyl-2-oleoyl-sn-glycero-3-phosphoethanolamine zwitterion", "abbreviation": null, "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389213", "name": "1-O-(1Z)-alkenyl-2-(5Z,8Z,11Z,14Z)-eicosatetraenoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389225", "name": "1-O-(1Z)-alkenyl-2-hexadecanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389226", "name": "1-O-(1Z)-alkenyl-2-octadecanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389227", "name": "1-O-(1Z)-alkenyl-2-octanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1-O-(1Z-alkenyl)-2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389228", "name": "1-acyl-2-(9Z)-octadecenoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389229", "name": "1-acyl-2-hexadecanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389230", "name": "1-acyl-2-octadecanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000389231", "name": "1-acyl-2-octanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000042377", "name": "1-octadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(18:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000028163", "name": "1-O-hexadecyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-16:0/18:1(9Z))", "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000699", "name": "1-acyl-2-oleoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000910", "name": "choline alfoscerate", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000390182", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phospho-N-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-ethanolamine", "abbreviation": "NAPE (18:1(9Z)/18:1(9Z)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-N-acylethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000377", "name": "1,2-diacyl-sn-glycero-3-phospho-N-acylethanolamine", "abbreviation": null, "swisslipids_class": "Glycerophosphoethanolamine", "level": ""}
+{"id": "SLM:000001362", "name": "1-O-tetradecyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-14:0/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389578", "name": "1-O-dodecyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000389580", "name": "1-O-decyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000117206", "name": "1-O-octadecyl-sn-glycerol", "abbreviation": "MG(O-18:0/0:0/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000390097", "name": "Sphingoid bases", "abbreviation": null, "swisslipids_class": "Sphingoid bases and derivatives", "level": "Class"}
+{"id": "SLM:000000386", "name": "4-hydroxysphinganine", "abbreviation": null, "swisslipids_class": "Sphingoid bases", "level": "Isomeric subspecies"}
+{"id": "SLM:000000930", "name": "(11Z)-eicosenoate", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000984", "name": "Fatty acids", "abbreviation": "FA", "swisslipids_class": "Fatty acyls and derivatives", "level": "Class"}
+{"id": "SLM:000001005", "name": "Sulfogalactosyl ceramide (d18:1(4E))", "abbreviation": "SulfoGalCer(d18:1(4E))", "swisslipids_class": "1-(3-O-sulfo-beta-D-galactosyl)-ceramide", "level": "Class"}
+{"id": "SLM:000389681", "name": "Sulfolactosyl ceramide (d18:1(4E))", "abbreviation": "SulfoLacCer(d18:1(4E))", "swisslipids_class": "beta-D-3-sulfogalactosyl-(1->4)-beta-D-glucosyl-(1<->1')-ceramide", "level": "Class"}
+{"id": "SLM:000389685", "name": "1-O-alkyl-2-acyl-3-(beta-D-3-sulfogalactosyl)-sn-glycerol", "abbreviation": null, "swisslipids_class": "glycosyldiradylglycerols", "level": ""}
+{"id": "SLM:000501351", "name": "1-(3-O-sulfo-beta-D-galactosyl)-ceramide", "abbreviation": null, "swisslipids_class": "Sulfohexosyl ceramide", "level": ""}
+{"id": "SLM:000389332", "name": "1-(9Z)-octadecenoyl-N-(acetyl)-sphing-4-enine", "abbreviation": null, "swisslipids_class": "1-acyl-N-(acetyl)-sphing-4-enine", "level": ""}
+{"id": "SLM:000389826", "name": "1-(9Z,12Z)-octadecadienoyl-N-(acetyl)-sphing-4-enine", "abbreviation": null, "swisslipids_class": "1-acyl-N-(acetyl)-sphing-4-enine", "level": ""}
+{"id": "SLM:000389335", "name": "1-(5Z,8Z,11Z,14Z)-eicosatetraenoyl-N-(acetyl)-sphing-4-enine", "abbreviation": null, "swisslipids_class": "1-acyl-N-(acetyl)-sphing-4-enine", "level": ""}
+{"id": "SLM:000389333", "name": "1-hexadecanoyl-N-(acetyl)-sphing-4-enine", "abbreviation": null, "swisslipids_class": "1-acyl-N-(acetyl)-sphing-4-enine", "level": ""}
+{"id": "SLM:000389825", "name": "1-octadecanoyl-N-(acetyl)-sphing-4-enine", "abbreviation": null, "swisslipids_class": "1-acyl-N-(acetyl)-sphing-4-enine", "level": ""}
+{"id": "SLM:000389982", "name": "1-(4Z,7Z,10Z,13Z,16Z,19Z-docosahexaenoyl)-N-(acetyl)-sphing-4-enine", "abbreviation": null, "swisslipids_class": "1-acyl-N-(acetyl)-sphing-4-enine", "level": ""}
+{"id": "SLM:000389320", "name": "(9Z)-octadecenoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000344", "name": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol-3-phosphate", "abbreviation": "PIP[3]", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000389761", "name": "(11R)-hydroperoxy-(5Z,8Z,12E,14Z)-eicosatetraenoate", "abbreviation": "(11R)-Hp-(5Z,8Z,12E,14Z)-ETE | (11R)-HETE", "swisslipids_class": "Hydroperoxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000389762", "name": "(15R)-hydroperoxy-(5Z,8Z,11Z,13E)-eicosatetraenoate", "abbreviation": "(15R)-Hp-(5Z,8Z,11Z,13E)-ETE | (15R)-HpETE", "swisslipids_class": "Hydroperoxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000000426", "name": "Prostaglandin H2", "abbreviation": "PGH2", "swisslipids_class": "Prostaglandins", "level": "Isomeric subspecies"}
+{"id": "SLM:000390175", "name": "2-glyceryl-prostaglandin H2", "abbreviation": "2-glyceryl-PGH2", "swisslipids_class": "Prostaglandins", "level": "Isomeric subspecies"}
+{"id": "SLM:000501295", "name": "(5S,11R)-dihydroxy-(6E,8Z,12E,14Z)-eicosatetraenoate", "abbreviation": "(5S,11R)-DiH-(6E,8Z,12E,14Z)-ETE | (5S,11R)-DiHETE", "swisslipids_class": "Hydroxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000501296", "name": "(5S,15S)-dihydroxy-(6E,8Z,11Z,13E)-eicosatetraenoate", "abbreviation": "(5S,15S)-DiH-(6E,8Z,11Z,13E)-ETE | (5S,15S)-DiHETE", "swisslipids_class": "Hydroxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000000265", "name": "hydrogen donor", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000501298", "name": "(5S,15R)-dihydroxy-(6E,8Z,11Z,13E)-eicosatetraenoate", "abbreviation": "(5S,15R)-DiH-(6E,8Z,11Z,13E)-ETE | (5S,15R)-DiHETE", "swisslipids_class": "Hydroxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000597619", "name": "13-hydroxy-(4Z,7Z,10Z,14E,16Z,19Z)-docosahexaenoate", "abbreviation": null, "swisslipids_class": "Hydroxydocosahexaenoates", "level": ""}
+{"id": "SLM:000501299", "name": "(15R)-hydroxy-(5Z,8Z,11Z,13E,17Z)-eicosapentaenoate", "abbreviation": "(15R)-H-(5Z,8Z,11Z,13E,17Z)-EPE | (15R)-HEPE", "swisslipids_class": "Hydroxyeicosapentaenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000501300", "name": "(18R)-hydroxy-(5Z,8Z,11Z,14Z,16E)-eicosapentaenoate", "abbreviation": "(18R)-H-(5Z,8Z,11Z,14Z,16E)-EPE | (18R)-HEPE", "swisslipids_class": "Hydroxyeicosapentaenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000501301", "name": "(13R)-hydroxy-(7Z,10Z,14E,16Z,19Z)-docosapentaenoate", "abbreviation": "(13R)-H-(7Z,10Z,14E,16Z,19Z)-DPE | (13R)-HDPE", "swisslipids_class": "Hydroxydocosapentaenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000500469", "name": "(15S)-hydroxy-(5Z,8Z,11Z,13E)-eicosatetraenoate", "abbreviation": "(15S)-HETE", "swisslipids_class": "Hydroxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000501479", "name": "(15S)-hydroxy-(5Z,8Z,11Z,13E,17Z)-eicosapentaenoate", "abbreviation": "(15S)-H-(5Z,8Z,11Z,13E,17Z)-EPE | (15S)-HEPE", "swisslipids_class": "Hydroxyeicosapentaenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000501480", "name": "(18S)-hydroxy-(5Z,8Z,11Z,14Z,16E)-eicosapentaenoate", "abbreviation": "(18S)-H-(5Z,8Z,11Z,14Z,16E)-EPE | (18S)-HEPE", "swisslipids_class": "Hydroxyeicosapentaenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000501235", "name": "Prostaglandin H1", "abbreviation": "PGH1", "swisslipids_class": "Prostaglandins", "level": "Isomeric subspecies"}
+{"id": "SLM:000597577", "name": "prostaglandin G3", "abbreviation": null, "swisslipids_class": "Prostaglandins", "level": ""}
+{"id": "SLM:000597663", "name": "(11R)-hydroxy-(5Z,8Z,12E,14Z,17Z)-eicosapentaenoate", "abbreviation": null, "swisslipids_class": "Hydroxyeicosapentaenoates", "level": ""}
+{"id": "SLM:000501191", "name": "(11R)-hydroxy-(5Z,8Z,12E,14Z)-eicosatetraenoate", "abbreviation": "(11R)-hydroxy-(5Z,8Z,12E,14Z)-ETE", "swisslipids_class": "Hydroxyeicosatetraenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000597664", "name": "(15R)-hydroxy-(5Z,8Z,11Z,13E)-eicosatetraenoate", "abbreviation": null, "swisslipids_class": "Hydroxyeicosatetraenoates", "level": ""}
+{"id": "SLM:000597665", "name": "13-hydroxy-(9Z,11E)-octadecadienoate", "abbreviation": null, "swisslipids_class": "Hydroxyoctadecadienoates", "level": ""}
+{"id": "SLM:000597666", "name": "9-hydroxy-(10E,12Z)-octadecadienoate", "abbreviation": null, "swisslipids_class": "Hydroxyoctadecadienoates", "level": ""}
+{"id": "SLM:000597928", "name": "2-(prostaglandin H2)-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597930", "name": "2-(prostaglandin H2)-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "oxidized 2-acyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000118523", "name": "1,2-dihexadecanoyl-sn-glycerol", "abbreviation": "DG(16:0/16:0/0:0)", "swisslipids_class": "1,2-diacyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000389772", "name": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol-3,4-bisphosphate", "abbreviation": "PIP2[3,4]", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000000925", "name": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol-3,4,5-trisphosphate", "abbreviation": "PIP3[3,4,5]", "swisslipids_class": null, "level": "Class"}
+{"id": "SLM:000389856", "name": "(24S)-24-hydroxycholesterol ester", "abbreviation": null, "swisslipids_class": "Sterol esters", "level": ""}
+{"id": "SLM:000389791", "name": "(24S)-24-hydroxycholesterol 3-linoleoate", "abbreviation": null, "swisslipids_class": "Cholestane esters", "level": "Isomeric subspecies"}
+{"id": "SLM:000500280", "name": "(5Z,8Z,11Z,14Z-eicosatetraenoyl)-cholesterol", "abbreviation": "CE(20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "Cholesterol esters", "level": "Isomeric subspecies"}
+{"id": "SLM:000500282", "name": "(8Z,11Z,14Z-eicosatrienoyl)-cholesterol", "abbreviation": "CE(20:3(8Z,11Z,14Z))", "swisslipids_class": "Cholesterol esters", "level": "Isomeric subspecies"}
+{"id": "SLM:000000796", "name": "1-(9Z-octadecenoyl)-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000005321", "name": "1-(9Z-octadecenoyl)-2-(9Z-hexadecenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/16:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000005332", "name": "1-(9Z-octadecenoyl)-2-octadecanoyl-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/18:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000658", "name": "1,2-di-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000652", "name": "1-hexadecanoyl-2-(9Z-hexadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/16:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000797", "name": "1-(9Z-octadecenoyl)-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000799", "name": "1-(9Z-octadecenoyl)-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:1(9Z)/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000800", "name": "1-(9Z-octadecenoyl)-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:1(9Z)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000667", "name": "1-hexadecanoyl-2-dodecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/12:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000669", "name": "1-dodecanoyl-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(12:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000013578", "name": "1-octadecanoyl-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(18:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000005959", "name": "1-hexadecanoyl-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(16:0/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000005941", "name": "1-hexadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(16:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000389208", "name": "1-acyl-2-(5Z,8Z,11Z,14Z)-eicosatetraenoyl-sn-glycero-3-phosphoserine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": ""}
+{"id": "SLM:000389209", "name": "1-acyl-2-(9Z,12Z)-octadecadienoyl-sn-glycero-3-phosphoserine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": ""}
+{"id": "SLM:000000692", "name": "1-tetradecanoyl-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(14:0/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000557", "name": "1-hexadecanoyl-2-octadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:0/18:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000043242", "name": "2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(0:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000395786", "name": "N-(hexanoyl)-sphing-4-enine-1-phosphate", "abbreviation": "CerP(d18:1(4E)/6:0)", "swisslipids_class": "Ceramide phosphate (d18:1(4E))", "level": "Isomeric subspecies"}
+{"id": "SLM:000000650", "name": "1-dodecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(12:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000647", "name": "1-tetradecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(14:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000020670", "name": "1-decanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(10:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000020695", "name": "1-O-hexadecyl-sn-glycero-3-phosphate", "abbreviation": "PA(O-16:0/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000020674", "name": "1-hexanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(6:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000025493", "name": "1,2-dioctanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(8:0/8:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000025482", "name": "1,2-didecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(10:0/10:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000046428", "name": "1-O-(1Z-alkenyl)-sn-glycero-3-phosphate", "abbreviation": "LPA(P-)", "swisslipids_class": "1-O-(alk-1-enyl)-glycero-3-phosphate", "level": "Class"}
+{"id": "SLM:000020691", "name": "1-O-(9Z-octadecenyl)-sn-glycero-3-phosphate", "abbreviation": "PA(O-18:1(9Z)/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000043205", "name": "2-acyl-sn-glycero-3-phosphate", "abbreviation": "LPA", "swisslipids_class": "2-acylglycero-3-phosphate", "level": "Class"}
+{"id": "SLM:000000636", "name": "1-(9Z-octadecenoyl)-2-hexadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000789", "name": "1-(9Z-octadecenoyl)-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000802", "name": "1-(9Z-octadecenoyl)-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000449", "name": "acetate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000597730", "name": "9-hydroxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Hydroxy saturated fatty acids", "level": ""}
+{"id": "SLM:000598090", "name": "1,2-diacyl-sn-glycero-3-phosphoethanol", "abbreviation": null, "swisslipids_class": "glycerophosphoethanols", "level": ""}
+{"id": "SLM:000001195", "name": "butyrate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000510", "name": "hexadecanoate", "abbreviation": "FA(16:0)", "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000012475", "name": "1,2-di-(9Z-hexadecenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(16:1(9Z)/16:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000698", "name": "1-O-hexadecyl-2-acetyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(O-16:0/2:0)", "swisslipids_class": "1-O-alkyl-2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000643", "name": "1-(9Z-octadecenoyl)-2-tetradecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/14:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000644", "name": "1-(9Z-octadecenoyl)-2-pentadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/15:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000637", "name": "1-(9Z-octadecenoyl)-2-octadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/18:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000675", "name": "1-(9Z-octadecenoyl)-2-nonadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/19:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000018760", "name": "1-(9Z-octadecenoyl)-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(18:1(9Z)/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000639", "name": "1-heptadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(17:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000804", "name": "1-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(20:4(5Z,8Z,11Z,14Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000641", "name": "1-octadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000642", "name": "1-(9Z-octadecenoyl)-2-heptadecanoyl-sn-glycero-3-phosphate", "abbreviation": "PA(18:1(9Z)/17:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000372", "name": "sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "Glycerophosphoethanolamine", "level": ""}
+{"id": "SLM:000389260", "name": "1-alpha-linolenoylglycerol", "abbreviation": null, "swisslipids_class": "1(3)-acylglycerol", "level": ""}
+{"id": "SLM:000389532", "name": "1-arachidonoylglycerol", "abbreviation": null, "swisslipids_class": "1(3)-acylglycerol", "level": ""}
+{"id": "SLM:000001101", "name": "(9Z,12Z,15Z)-octadecatrienoate", "abbreviation": null, "swisslipids_class": "Polyunsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000043262", "name": "2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(0:0/18:1(9Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000043343", "name": "2-(9Z-octadecenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(0:0/18:1(9Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000001006", "name": "2-(9Z-octadecenoyl)-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(0:0/18:1(9Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000653", "name": "1-hexadecanoyl-2-(9Z-hexadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(16:0/16:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000005329", "name": "1-(9Z-octadecenoyl)-2-hexadecanoyl-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:1(9Z)/16:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000661", "name": "1-hexadecanoyl-2-(9Z-hexadecenoyl)-sn-glycero-3-phosphoethanolamine", "abbreviation": "PE(16:0/16:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000014175", "name": "2-(4Z,7Z,10Z,13Z,16Z,19Z-docosahexaenoyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/22:6(4Z,7Z,10Z,13Z,16Z,19Z))", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000001008", "name": "Ganglioside GM3 (d18:1(4E))", "abbreviation": "GM3(d18:1(4E))", "swisslipids_class": "Ganglioside GM3", "level": "Class"}
+{"id": "SLM:000000570", "name": "1-O-hexadecyl-sn-glycerol", "abbreviation": "MG(O-16:0/0:0/0:0)", "swisslipids_class": "1-O-alkyl-sn-glycerol", "level": "Isomeric subspecies"}
+{"id": "SLM:000501056", "name": "dioctanoylglycerol", "abbreviation": null, "swisslipids_class": "Diacylglycerol", "level": ""}
+{"id": "SLM:000501078", "name": "acyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "glycosylmonoacylglycerol  ", "level": ""}
+{"id": "SLM:000501066", "name": "dipropanoylglycerol", "abbreviation": null, "swisslipids_class": "Diacylglycerol", "level": ""}
+{"id": "SLM:000501049", "name": "acyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "Monoacylglycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000000719", "name": "dodecanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000501090", "name": "1-beta-D-galactosyl-dodecanoyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "glycosylmonoacylglycerol  ", "level": ""}
+{"id": "SLM:000000855", "name": "decanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000853", "name": "octanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000501140", "name": "3-(beta-D-galactosyl)monooctanoyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "an acyl-3-O-(beta-D-galactosyl)-sn-glycerol", "level": ""}
+{"id": "SLM:000597938", "name": "1-heptanoyl-2-hexanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597939", "name": "1-heptanoyl-2-hexadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000597942", "name": "1-heptanoyl-2-hexanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000597937", "name": "1-hexanoyl-2-heptanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000001131", "name": "(15Z)-tetracosenoate", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000501064", "name": "Lactosylceramide", "abbreviation": null, "swisslipids_class": "Dihexosyl ceramide", "level": ""}
+{"id": "SLM:000000786", "name": "1-(9Z,12Z-octadecadienoyl)-2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:2(9Z,12Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000788", "name": "1-(9Z,12Z,15Z-octadecatrienoyl)-2-(9Z-octadecenoyl)-sn-glycero-3-phosphate", "abbreviation": "PA(18:3(9Z,12Z,15Z)/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphate", "level": "Isomeric subspecies"}
+{"id": "SLM:000000681", "name": "1-acyl-2-oleoyl-sn-glycero-3-phosphatidylglycerol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": ""}
+{"id": "SLM:000000682", "name": "1-acyl-2-(9Z)-octadecenoyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": ""}
+{"id": "SLM:000019731", "name": "1-hexadecanoyl-2-dodecanoyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/12:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000684", "name": "1-hexadecanoyl-2-octadecanoyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/18:0)", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000685", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000810", "name": "1-hexadecanoyl-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000811", "name": "1-hexadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(16:0/20:4(5Z,8Z,11Z,14Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000000688", "name": "1-hexadecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(16:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000813", "name": "1-hexadecanoyl-2-(9Z,12Z-octadecadienoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(16:0/18:2(9Z,12Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000042790", "name": "1-tetradecanoyl-2-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": "PG(14:0/18:1(9Z))", "swisslipids_class": "1,2-diacyl-sn-glycero-3-phospho-(1'-sn-glycerol)", "level": "Isomeric subspecies"}
+{"id": "SLM:000000102", "name": "Cardiolipin", "abbreviation": "CL", "swisslipids_class": "Glycerophosphoglycerophosphoglycerols", "level": "Class"}
+{"id": "SLM:000390154", "name": "12-hydroxyoctadecanoate", "abbreviation": null, "swisslipids_class": "Hydroxy saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000000411", "name": "(9Z)-hexadecenoate", "abbreviation": null, "swisslipids_class": "Monounsaturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000597735", "name": "13-hydroxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Hydroxy saturated fatty acids", "level": ""}
+{"id": "SLM:000389419", "name": "All-trans-retinyl (9Z)-octadecenoate", "abbreviation": null, "swisslipids_class": "Retinoids", "level": "Isomeric subspecies"}
+{"id": "SLM:000389837", "name": "Dilysocardiolipin (18:1(9Z)/0:0/18:1(9Z)/0:0)", "abbreviation": "DLCL (18:1(9Z)/0:0/18:1(9Z)/0:0)", "swisslipids_class": "Dilysocardiolipins", "level": "Isomeric subspecies"}
+{"id": "SLM:000000897", "name": "5-oxopentanoate", "abbreviation": null, "swisslipids_class": "Omega-oxo-fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000501345", "name": "9-hydroperoxy-(10E)-octadecenoate", "abbreviation": null, "swisslipids_class": "Hydroperoxyoctadecenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000389542", "name": "10-hydroperoxy-(8E)-octadecenoate", "abbreviation": null, "swisslipids_class": "Hydroperoxyoctadecenoates", "level": "Isomeric subspecies"}
+{"id": "SLM:000389477", "name": "Glutarate", "abbreviation": null, "swisslipids_class": "Saturated dicarboxylic acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000389547", "name": "9-oxononanoate", "abbreviation": null, "swisslipids_class": "Omega-oxo-fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000001194", "name": "propionate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000389552", "name": "Pentanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000014212", "name": "2-octadecanoyl-sn-glycero-3-phosphocholine", "abbreviation": "PC(0:0/18:0)", "swisslipids_class": "2-acyl-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000030087", "name": "1-octadecanoyl-sn-glycero-3-phospho-L-serine", "abbreviation": "PS(18:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-L-serine", "level": "Isomeric subspecies"}
+{"id": "SLM:000758331", "name": "2-(9Z-octadecenoyl)-sn-glycero-3-phospho-(1'-sn-glycerol)", "abbreviation": null, "swisslipids_class": null, "level": ""}
+{"id": "SLM:000389319", "name": "1-O-hexadecyl-2-acetyl-3-(9Z)-octadecenoyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "1-O-alkyl-2,3-diacyl-sn-glycerol", "level": ""}
+{"id": "SLM:000396975", "name": "N-(hexadecanoyl)-4-hydroxysphinganine-1-phosphocholine", "abbreviation": "SM(t18:0/16:0)", "swisslipids_class": "Sphingomyelin (t18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000395865", "name": "N-(hexadecanoyl)-sphinganine-1-phosphocholine", "abbreviation": "SM(d18:0/16:0)", "swisslipids_class": "Sphingomyelin (d18:0)", "level": "Isomeric subspecies"}
+{"id": "SLM:000597865", "name": "cholesteryl (5Z,8Z,11Z)-eicosatrienoate", "abbreviation": null, "swisslipids_class": "Cholesterol esters", "level": ""}
+{"id": "SLM:000389556", "name": "2-hexadecyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "Monoalkylglycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000049341", "name": "1-O-(1Z-hexadecenyl)-sn-glycero-3-phosphocholine", "abbreviation": "PC(P-16:0/0:0)", "swisslipids_class": "1-O-(1Z-alkenyl)-sn-glycero-3-phosphocholine", "level": "Isomeric subspecies"}
+{"id": "SLM:000000826", "name": "octadecanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000389472", "name": "dibutanoylglycerol", "abbreviation": null, "swisslipids_class": "Diacylglycerol", "level": ""}
+{"id": "SLM:000501190", "name": "dodecanoyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "acyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "level": ""}
+{"id": "SLM:000501092", "name": "dodecanoyl-3-beta-D-galactosyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "an acyl-3-O-(beta-D-galactosyl)-sn-glycerol", "level": ""}
+{"id": "SLM:000501094", "name": "decanoylglycerol", "abbreviation": null, "swisslipids_class": "Monoacylglycerol", "level": ""}
+{"id": "SLM:000501139", "name": "octanoyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "acyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "level": ""}
+{"id": "SLM:000501142", "name": "long chain acyl-3-O-beta-D-galactosyl-sn-glycerol", "abbreviation": null, "swisslipids_class": "an acyl-3-O-(beta-D-galactosyl)-sn-glycerol", "level": ""}
+{"id": "SLM:000501143", "name": "long chain acyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "abbreviation": null, "swisslipids_class": "acyl-3-O-[alpha-D-galactosyl-(1->6)-beta-D-galactosyl]-sn-glycerol", "level": ""}
+{"id": "SLM:000043040", "name": "1-octadecanoyl-sn-glycero-3-phospho-1D-myo-inositol", "abbreviation": "PI(18:0/0:0)", "swisslipids_class": "1-acyl-sn-glycero-3-phospho-1D-myo-inositol", "level": "Isomeric subspecies"}
+{"id": "SLM:000390105", "name": "1-(9Z-octadecenoyl)-sn-glycero-3-phospho-N-hexadecanoyl-ethanolamine", "abbreviation": "NAPE (18:1(9Z)/0:0/16:0)", "swisslipids_class": "N-acyl-1-acyl-sn-glycero-3-phosphoethanolamine", "level": "Isomeric subspecies"}
+{"id": "SLM:000597940", "name": "1-hexadecanoyl-2-heptanoyl-sn-glycero-3-phosphocholine", "abbreviation": null, "swisslipids_class": "1,2-diacyl-sn-glycero-3-phosphocholine", "level": ""}
+{"id": "SLM:000001196", "name": "hexanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000598092", "name": "hexanoyl-sn-glycero-3-phosphoethanolamine", "abbreviation": null, "swisslipids_class": "Monoacylglycero-3-phosphoethanolamine", "level": ""}
+{"id": "SLM:000000414", "name": "tetracosanoate", "abbreviation": null, "swisslipids_class": "Saturated fatty acids", "level": "Isomeric subspecies"}
+{"id": "SLM:000597743", "name": "5-hydroxy-octadecanoate", "abbreviation": null, "swisslipids_class": "Hydroxy saturated fatty acids", "level": ""}

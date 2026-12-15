@@ -1,0 +1,17 @@
+# Real data + real models (notebooks 02-05), on top of requirements.txt
+cptac>=1.5            # CPTAC LUAD/LSCC proteomics (downloads data on first use)
+requests>=2.31        # UniProt and GDC APIs
+openslide-python>=1.3 # whole-slide images
+openslide-bin>=4.0    # OpenSlide binaries (Windows / macOS / Linux wheels)
+torch>=2.2            # image encoder + ABMIL
+torchvision>=0.17     # ResNet50 ImageNet encoder
+pypdf>=4.0            # text from pathology report PDFs
+joblib>=1.3
+tifffile>=2024.1    # only for the offline tests (writes synthetic slide files)
+# optional: pathology foundation-model encoders from Hugging Face
+# timm>=1.0
+# huggingface_hub>=0.23
+#
+# Local AI models are installed with Ollama (https://ollama.com), not pip:
+#   ollama pull llama3.1:8b
+#   ollama pull nomic-embed-text

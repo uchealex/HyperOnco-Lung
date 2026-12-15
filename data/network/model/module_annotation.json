@@ -1,0 +1,781 @@
+{
+  "M1": {
+    "title": "Processing of Intronless Pre-mRNAs \u00b7 ceramide",
+    "label": "Processing of Intronless Pre-mRNAs; RNA Polymerase II Transcription Termination",
+    "area": "Metabolism of RNA",
+    "areas": [
+      "Cell Cycle",
+      "Disease",
+      "Metabolism of proteins"
+    ],
+    "pathways": [
+      {
+        "name": "Processing of Intronless Pre-mRNAs",
+        "area": "Metabolism of RNA",
+        "k": 13,
+        "set_size": 19,
+        "fold": 11.61,
+        "fdr": 8.8e-10
+      },
+      {
+        "name": "RNA Polymerase II Transcription Termination",
+        "area": "Gene expression (Transcription)",
+        "k": 13,
+        "set_size": 28,
+        "fold": 7.88,
+        "fdr": 2.47e-07
+      },
+      {
+        "name": "Processing of Capped Intronless Pre-mRNA",
+        "area": "Metabolism of RNA",
+        "k": 13,
+        "set_size": 28,
+        "fold": 7.88,
+        "fdr": 2.47e-07
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "ceramide",
+        "k": 8,
+        "fold": 2.7,
+        "fdr": 0.0318
+      }
+    ],
+    "lipid_composition": {
+      "ceramide": 8,
+      "phosphatidylcholine": 4,
+      "other lipid": 4,
+      "phosphatidylinositol": 3
+    },
+    "example_metabolites": [
+      "Retinol",
+      "Alpha-D-Glucose",
+      "Methylglyoxal",
+      "Oxaloacetic Acid"
+    ],
+    "n_significant_pathways": 74
+  },
+  "M2": {
+    "title": "Proteasome assembly \u00b7 ganglioside",
+    "label": "Proteasome assembly; Cross-presentation of soluble exogenous antigens (endosomes)",
+    "area": "Metabolism of proteins",
+    "areas": [
+      "Cell Cycle",
+      "Signal Transduction",
+      "Immune System"
+    ],
+    "pathways": [
+      {
+        "name": "Proteasome assembly",
+        "area": "Metabolism of proteins",
+        "k": 49,
+        "set_size": 51,
+        "fold": 15.44,
+        "fdr": 6.58e-55
+      },
+      {
+        "name": "Cross-presentation of soluble exogenous antigens (endosomes)",
+        "area": "Immune System",
+        "k": 36,
+        "set_size": 41,
+        "fold": 14.11,
+        "fdr": 1.85e-36
+      },
+      {
+        "name": "Vpu mediated degradation of CD4",
+        "area": "Disease",
+        "k": 33,
+        "set_size": 38,
+        "fold": 13.96,
+        "fdr": 3.03e-33
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "ganglioside",
+        "k": 9,
+        "fold": 6.66,
+        "fdr": 9.3e-07
+      },
+      {
+        "name": "sterol",
+        "k": 15,
+        "fold": 3.47,
+        "fdr": 1.05e-05
+      },
+      {
+        "name": "sphingomyelin",
+        "k": 17,
+        "fold": 3.15,
+        "fdr": 1.05e-05
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylethanolamine": 30,
+      "sphingomyelin": 17,
+      "sterol": 15,
+      "fatty acid": 15
+    },
+    "example_metabolites": [
+      "5'-Cytidylic acid",
+      "5'-Thymidylic acid",
+      "Indole-3-acetaldehyde",
+      "5'-Xanthylic acid"
+    ],
+    "n_significant_pathways": 228
+  },
+  "M3": {
+    "title": "Aerobic respiration and respiratory electron transport \u00b7 sphingomyelin",
+    "label": "Aerobic respiration and respiratory electron transport; Respiratory electron transport",
+    "area": "Metabolism",
+    "areas": [
+      "Metabolism",
+      "Vesicle-mediated transport",
+      "Metabolism of proteins"
+    ],
+    "pathways": [
+      {
+        "name": "Aerobic respiration and respiratory electron transport",
+        "area": "Metabolism",
+        "k": 147,
+        "set_size": 236,
+        "fold": 6.41,
+        "fdr": 2.41e-88
+      },
+      {
+        "name": "Respiratory electron transport",
+        "area": "Metabolism",
+        "k": 107,
+        "set_size": 142,
+        "fold": 7.75,
+        "fdr": 3.2e-77
+      },
+      {
+        "name": "Complex I biogenesis",
+        "area": "Metabolism",
+        "k": 54,
+        "set_size": 64,
+        "fold": 8.68,
+        "fdr": 4.43e-43
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "sphingomyelin",
+        "k": 10,
+        "fold": 4.52,
+        "fdr": 0.000213
+      },
+      {
+        "name": "glycosylceramide",
+        "k": 5,
+        "fold": 9.04,
+        "fdr": 0.00035
+      },
+      {
+        "name": "monoacylglycerol",
+        "k": 3,
+        "fold": 6.03,
+        "fdr": 0.0212
+      }
+    ],
+    "lipid_composition": {
+      "ceramide": 11,
+      "sphingomyelin": 10,
+      "phosphatidylcholine": 6,
+      "glycosylceramide": 5
+    },
+    "example_metabolites": [
+      "Coenzyme A",
+      "Succinic Acid",
+      "Uridine 5'-triphosphate",
+      "5'-Ctp"
+    ],
+    "n_significant_pathways": 78
+  },
+  "M4": {
+    "title": "Extracellular matrix organization \u00b7 phosphatidylglycerol",
+    "label": "Extracellular matrix organization; ECM proteoglycans",
+    "area": "Extracellular matrix organization",
+    "areas": [
+      "Extracellular matrix organization",
+      "Signal Transduction",
+      "Disease"
+    ],
+    "pathways": [
+      {
+        "name": "Extracellular matrix organization",
+        "area": "Extracellular matrix organization",
+        "k": 98,
+        "set_size": 290,
+        "fold": 4.04,
+        "fdr": 2.41e-33
+      },
+      {
+        "name": "ECM proteoglycans",
+        "area": "Extracellular matrix organization",
+        "k": 36,
+        "set_size": 71,
+        "fold": 6.06,
+        "fdr": 1.94e-18
+      },
+      {
+        "name": "Degradation of the extracellular matrix",
+        "area": "Extracellular matrix organization",
+        "k": 45,
+        "set_size": 122,
+        "fold": 4.41,
+        "fdr": 1.48e-16
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "phosphatidylglycerol",
+        "k": 11,
+        "fold": 3.15,
+        "fdr": 0.00172
+      },
+      {
+        "name": "phosphatidylcholine",
+        "k": 54,
+        "fold": 1.37,
+        "fdr": 0.0185
+      },
+      {
+        "name": "phosphatidylethanolamine",
+        "k": 32,
+        "fold": 1.49,
+        "fdr": 0.0295
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylcholine": 54,
+      "phosphatidylethanolamine": 32,
+      "phosphatidylglycerol": 11,
+      "phosphatidylinositol": 10
+    },
+    "example_metabolites": [
+      "Menatetrenone",
+      "Dihydroxyacetone Phosphate",
+      "Homovanillic Acid",
+      "Adenosine 3',5'-diphosphate"
+    ],
+    "n_significant_pathways": 83
+  },
+  "M5": {
+    "title": "RNA Polymerase II Pre-transcription Events \u00b7 acylcarnitine",
+    "label": "RNA Polymerase II Pre-transcription Events; RUNX1 interacts with co-factors whose precise effect on RUNX1 targets is not known",
+    "area": "Gene expression (Transcription)",
+    "areas": [
+      "Gene expression (Transcription)",
+      "Disease",
+      "Metabolism"
+    ],
+    "pathways": [
+      {
+        "name": "RNA Polymerase II Pre-transcription Events",
+        "area": "Gene expression (Transcription)",
+        "k": 29,
+        "set_size": 82,
+        "fold": 4.75,
+        "fdr": 1.67e-10
+      },
+      {
+        "name": "RUNX1 interacts with co-factors whose precise effect on RUNX1 targets is not known",
+        "area": "Gene expression (Transcription)",
+        "k": 17,
+        "set_size": 37,
+        "fold": 6.17,
+        "fdr": 4.83e-08
+      },
+      {
+        "name": "Formation of RNA Pol II elongation complex ",
+        "area": "Gene expression (Transcription)",
+        "k": 21,
+        "set_size": 58,
+        "fold": 4.86,
+        "fdr": 4.83e-08
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "acylcarnitine",
+        "k": 5,
+        "fold": 17.03,
+        "fdr": 6.55e-06
+      },
+      {
+        "name": "acyl-CoA",
+        "k": 3,
+        "fold": 4.72,
+        "fdr": 0.0433
+      },
+      {
+        "name": "phosphatidylserine",
+        "k": 4,
+        "fold": 3.41,
+        "fdr": 0.0433
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylcholine": 15,
+      "phosphatidylethanolamine": 7,
+      "acylcarnitine": 5,
+      "phosphatidylserine": 4
+    },
+    "example_metabolites": [
+      "Adenosylhomocysteine",
+      "Udp-glucuronic acid",
+      "2-Methoxyestrone",
+      "S-Adenosylmethionine"
+    ],
+    "n_significant_pathways": 81
+  },
+  "M6": {
+    "title": "Chromatin organization \u00b7 ceramide",
+    "label": "Chromatin organization; Chromatin modifying enzymes",
+    "area": "Chromatin organization",
+    "areas": [
+      "Gene expression (Transcription)",
+      "DNA Repair",
+      "Chromatin organization"
+    ],
+    "pathways": [
+      {
+        "name": "Chromatin organization",
+        "area": "Chromatin organization",
+        "k": 113,
+        "set_size": 334,
+        "fold": 5.84,
+        "fdr": 6.66e-56
+      },
+      {
+        "name": "Chromatin modifying enzymes",
+        "area": "Chromatin organization",
+        "k": 87,
+        "set_size": 232,
+        "fold": 6.47,
+        "fdr": 1.27e-46
+      },
+      {
+        "name": "CHD3, CHD4, CHD5 subfamily",
+        "area": "Chromatin organization",
+        "k": 48,
+        "set_size": 67,
+        "fold": 12.37,
+        "fdr": 8.59e-43
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "ceramide",
+        "k": 53,
+        "fold": 2.15,
+        "fdr": 5.91e-10
+      },
+      {
+        "name": "fatty acid",
+        "k": 26,
+        "fold": 2.0,
+        "fdr": 0.000282
+      },
+      {
+        "name": "triacylglycerol",
+        "k": 17,
+        "fold": 1.69,
+        "fdr": 0.044
+      }
+    ],
+    "lipid_composition": {
+      "ceramide": 53,
+      "phosphatidylcholine": 52,
+      "fatty acid": 26,
+      "diacylglycerol": 18
+    },
+    "example_metabolites": [
+      "Adenine",
+      "Sphinganine",
+      "N-Acetyl-D-Glucosamine"
+    ],
+    "n_significant_pathways": 168
+  },
+  "M7": {
+    "title": "Mitochondrial ribosome-associated quality control \u00b7 phosphatidylinositol",
+    "label": "Mitochondrial ribosome-associated quality control; Mitochondrial translation initiation",
+    "area": "Metabolism of proteins",
+    "areas": [
+      "Neuronal System",
+      "Signal Transduction",
+      "Metabolism of proteins"
+    ],
+    "pathways": [
+      {
+        "name": "Mitochondrial ribosome-associated quality control",
+        "area": "Metabolism of proteins",
+        "k": 51,
+        "set_size": 88,
+        "fold": 9.68,
+        "fdr": 2.38e-37
+      },
+      {
+        "name": "Mitochondrial translation initiation",
+        "area": "Metabolism of proteins",
+        "k": 48,
+        "set_size": 85,
+        "fold": 9.43,
+        "fdr": 1.34e-34
+      },
+      {
+        "name": "Mitochondrial translation elongation",
+        "area": "Metabolism of proteins",
+        "k": 48,
+        "set_size": 86,
+        "fold": 9.32,
+        "fdr": 1.91e-34
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "phosphatidylinositol",
+        "k": 22,
+        "fold": 4.32,
+        "fdr": 2.75e-10
+      },
+      {
+        "name": "phosphatidylcholine",
+        "k": 50,
+        "fold": 1.82,
+        "fdr": 9.83e-07
+      },
+      {
+        "name": "phosphatidylethanolamine",
+        "k": 25,
+        "fold": 1.68,
+        "fdr": 0.00477
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylcholine": 50,
+      "phosphatidylethanolamine": 25,
+      "phosphatidylinositol": 22,
+      "diacylglycerol": 5
+    },
+    "example_metabolites": [
+      "Glutathione",
+      "pubchem:6830",
+      "Uridine Monophosphate",
+      "Nicotinamide Mononucleotide"
+    ],
+    "n_significant_pathways": 92
+  },
+  "M8": {
+    "title": "RHO GTPase cycle \u00b7 phosphatidylserine",
+    "label": "RHO GTPase cycle; CDC42 GTPase cycle",
+    "area": "Signal Transduction",
+    "areas": [
+      "Signal Transduction",
+      "Cell Cycle",
+      "Disease"
+    ],
+    "pathways": [
+      {
+        "name": "RHO GTPase cycle",
+        "area": "Signal Transduction",
+        "k": 80,
+        "set_size": 440,
+        "fold": 2.94,
+        "fdr": 1.95e-16
+      },
+      {
+        "name": "CDC42 GTPase cycle",
+        "area": "Signal Transduction",
+        "k": 34,
+        "set_size": 152,
+        "fold": 3.62,
+        "fdr": 7.16e-09
+      },
+      {
+        "name": "RHOA GTPase cycle",
+        "area": "Signal Transduction",
+        "k": 31,
+        "set_size": 145,
+        "fold": 3.46,
+        "fdr": 1.2e-07
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "phosphatidylserine",
+        "k": 8,
+        "fold": 6.96,
+        "fdr": 1.21e-05
+      },
+      {
+        "name": "phosphatidic acid",
+        "k": 10,
+        "fold": 5.65,
+        "fdr": 1.21e-05
+      },
+      {
+        "name": "acyl-CoA",
+        "k": 4,
+        "fold": 6.43,
+        "fdr": 0.00319
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylcholine": 15,
+      "phosphatidic acid": 10,
+      "phosphatidylserine": 8,
+      "acyl-CoA": 4
+    },
+    "example_metabolites": [
+      "Glucose 6-phosphate",
+      "L-Alanine",
+      "2-(Acetylamino)-2-deoxy-beta-D-mannopyranose",
+      "Udp-Galactose"
+    ],
+    "n_significant_pathways": 71
+  },
+  "M9": {
+    "title": "Transcriptional regulation of white adipocyte differentiation \u00b7 phosphoinositide",
+    "label": "Transcriptional regulation of white adipocyte differentiation; RSV-host interactions",
+    "area": "Developmental Biology",
+    "areas": [
+      "Signal Transduction",
+      "Cell Cycle",
+      "Gene expression (Transcription)"
+    ],
+    "pathways": [
+      {
+        "name": "Transcriptional regulation of white adipocyte differentiation",
+        "area": "Developmental Biology",
+        "k": 34,
+        "set_size": 81,
+        "fold": 4.87,
+        "fdr": 3.29e-13
+      },
+      {
+        "name": "RSV-host interactions",
+        "area": "Disease",
+        "k": 33,
+        "set_size": 91,
+        "fold": 4.21,
+        "fdr": 6.85e-11
+      },
+      {
+        "name": "Adipogenesis",
+        "area": "Developmental Biology",
+        "k": 35,
+        "set_size": 103,
+        "fold": 3.95,
+        "fdr": 7.92e-11
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "phosphoinositide",
+        "k": 5,
+        "fold": 47.0,
+        "fdr": 7.69e-09
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylethanolamine": 5,
+      "phosphoinositide": 5,
+      "ceramide": 3,
+      "phosphatidylcholine": 2
+    },
+    "example_metabolites": [
+      "pubchem:8977",
+      "pubchem:8582",
+      "L-Methionine",
+      "Putrescine"
+    ],
+    "n_significant_pathways": 86
+  },
+  "M10": {
+    "title": "Signaling by Interleukins \u00b7 lysophosphatidylcholine",
+    "label": "Signaling by Interleukins; Negative regulation of the PI3K/AKT network",
+    "area": "Immune System",
+    "areas": [
+      "Immune System",
+      "Signal Transduction",
+      "Disease"
+    ],
+    "pathways": [
+      {
+        "name": "Signaling by Interleukins",
+        "area": "Immune System",
+        "k": 166,
+        "set_size": 435,
+        "fold": 3.02,
+        "fdr": 5.05e-41
+      },
+      {
+        "name": "Negative regulation of the PI3K/AKT network",
+        "area": "Signal Transduction",
+        "k": 65,
+        "set_size": 103,
+        "fold": 4.99,
+        "fdr": 7.6e-31
+      },
+      {
+        "name": "Interleukin-3, Interleukin-5 and GM-CSF signaling",
+        "area": "Immune System",
+        "k": 42,
+        "set_size": 47,
+        "fold": 7.07,
+        "fdr": 1.82e-30
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "lysophosphatidylcholine",
+        "k": 4,
+        "fold": 5.84,
+        "fdr": 0.0151
+      }
+    ],
+    "lipid_composition": {
+      "phosphatidylcholine": 6,
+      "phosphatidylethanolamine": 4,
+      "lysophosphatidylcholine": 4,
+      "eicosanoid": 3
+    },
+    "example_metabolites": [
+      "N,N,N-trimethyl-2-(phosphonooxy)ethanaminium",
+      "L-(+)-Cysteine",
+      "L-Arginine",
+      "Phosphoenolpyruvate"
+    ],
+    "n_significant_pathways": 331
+  },
+  "M11": {
+    "title": "Major pathway of rRNA processing in the nucleolus and cytosol \u00b7 eicosanoid",
+    "label": "Major pathway of rRNA processing in the nucleolus and cytosol; rRNA processing in the nucleus and cytosol",
+    "area": "Metabolism of RNA",
+    "areas": [
+      "Disease",
+      "Cell Cycle",
+      "Metabolism of proteins"
+    ],
+    "pathways": [
+      {
+        "name": "Major pathway of rRNA processing in the nucleolus and cytosol",
+        "area": "Metabolism of RNA",
+        "k": 123,
+        "set_size": 182,
+        "fold": 4.67,
+        "fdr": 2.03e-58
+      },
+      {
+        "name": "rRNA processing in the nucleus and cytosol",
+        "area": "Metabolism of RNA",
+        "k": 127,
+        "set_size": 192,
+        "fold": 4.57,
+        "fdr": 2.03e-58
+      },
+      {
+        "name": "rRNA processing",
+        "area": "Metabolism of RNA",
+        "k": 127,
+        "set_size": 209,
+        "fold": 4.2,
+        "fdr": 1.47e-52
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "eicosanoid",
+        "k": 18,
+        "fold": 17.52,
+        "fdr": 1.21e-21
+      },
+      {
+        "name": "fatty acid",
+        "k": 6,
+        "fold": 2.74,
+        "fdr": 0.0457
+      }
+    ],
+    "lipid_composition": {
+      "eicosanoid": 18,
+      "phosphatidylcholine": 6,
+      "fatty acid": 6,
+      "phosphatidylethanolamine": 4
+    },
+    "example_metabolites": [
+      "Nicotinamide",
+      "pubchem:6804",
+      "L-Aspartic Acid",
+      "3-Phosphoglycerate"
+    ],
+    "n_significant_pathways": 365
+  },
+  "M12": {
+    "title": "Translation \u00b7 triacylglycerol",
+    "label": "Translation; Clathrin-mediated endocytosis",
+    "area": "Metabolism of proteins",
+    "areas": [
+      "Gene expression (Transcription)",
+      "Metabolism of proteins",
+      "DNA Repair"
+    ],
+    "pathways": [
+      {
+        "name": "Translation",
+        "area": "Metabolism of proteins",
+        "k": 82,
+        "set_size": 337,
+        "fold": 2.81,
+        "fdr": 9.05e-16
+      },
+      {
+        "name": "Clathrin-mediated endocytosis",
+        "area": "Vesicle-mediated transport",
+        "k": 48,
+        "set_size": 142,
+        "fold": 3.9,
+        "fdr": 7.65e-15
+      },
+      {
+        "name": "Cytosolic tRNA aminoacylation",
+        "area": "Metabolism of proteins",
+        "k": 19,
+        "set_size": 24,
+        "fold": 9.13,
+        "fdr": 3.49e-14
+      }
+    ],
+    "lipid_classes": [
+      {
+        "name": "triacylglycerol",
+        "k": 9,
+        "fold": 9.68,
+        "fdr": 2.35e-07
+      },
+      {
+        "name": "diacylglycerol",
+        "k": 5,
+        "fold": 4.64,
+        "fdr": 0.0064
+      }
+    ],
+    "lipid_composition": {
+      "triacylglycerol": 9,
+      "diacylglycerol": 5,
+      "sterol": 3,
+      "phosphatidylcholine": 3
+    },
+    "example_metabolites": [
+      "Glycine",
+      "L-Glutamine",
+      "Fructose 6-phosphate",
+      "Phosphoribosyl Pyrophosphate"
+    ],
+    "n_significant_pathways": 149
+  }
+}

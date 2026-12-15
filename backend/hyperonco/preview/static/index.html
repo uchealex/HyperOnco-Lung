@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperOnco Lung · preview</title>
+<script src="/static/plotly.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --brand: #0F6E6A; --brand-dark: #0F3D3E; --brand-tint: #E6F1F0;
+  --page: #F5F7F7; --surface: #FFFFFF; --text: #191919; --text-2: #5C6668; --hair: rgba(11,11,11,0.10);
+  --grid: #E7E7E7; --axis: #C2C2C2;
+  --good: #0AAC23; --warning: #FBB315; --critical: #DC3C3D; --serious: #F18A59;
+  --div-neg: #1B64BE; --div-mid: #EFEFEF; --div-pos: #C8312F;
+  --s1: #257DE0; --s2: #F47230; --s3: #00B894;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font-size: 14px; line-height: 1.45; }
+a { color: var(--brand); }
+.banner { background: #FFF4D6; color: #5A4100; padding: 6px 20px; font-size: 13px; border-bottom: 1px solid #F3DFA2; }
+.banner b { font-weight: 650; }
+.shell { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 31px); }
+nav { background: var(--brand-dark); color: #DCE9E8; padding: 20px 14px; position: sticky; top: 0; height: calc(100vh - 31px); }
+nav .logo { font-weight: 700; font-size: 18px; color: #fff; letter-spacing: .2px; margin: 0 6px 2px; }
+nav .sub { font-size: 12px; color: #9FC2BF; margin: 0 6px 22px; }
+nav a { display: flex; gap: 10px; align-items: center; color: #DCE9E8; text-decoration: none; padding: 9px 10px; border-radius: 8px; margin-bottom: 2px; }
+nav a:hover { background: rgba(255,255,255,.07); }
+nav a.active { background: rgba(255,255,255,.14); color: #fff; font-weight: 600; }
+nav svg { width: 17px; height: 17px; flex: none; }
+nav .foot { position: absolute; bottom: 16px; left: 20px; right: 14px; font-size: 11.5px; color: #8FB3B0; }
+main { padding: 22px 28px 40px; max-width: 1500px; }
+h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+h2 { font-size: 15px; margin: 0 0 10px; font-weight: 650; }
+.muted { color: var(--text-2); }
+.small { font-size: 12.5px; }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 18px; }
+.grid { display: grid; gap: 16px; }
+.grid > * { min-width: 0; }
+main:focus { outline: none; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); }
+.g-patient { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; }
+.stat .v { font-size: 30px; font-weight: 650; line-height: 1.1; }
+.stat .l { color: var(--text-2); font-size: 13px; margin-top: 4px; display: flex; gap: 6px; align-items: center; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--text-2); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--grid); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--grid); }
+tr.click { cursor: pointer; } tr.click:hover td { background: #F3F8F8; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 2px 9px 2px 7px; border-radius: 999px; white-space: nowrap; }
+.badge i { font-style: normal; font-size: 10px; }
+.b-low { background: #E3F6E6; color: #00650F; } .b-intermediate { background: #FFF1CC; color: #6B4A00; }
+.b-high { background: #FBE3E3; color: #9E1F20; } .b-unc { background: #EEEAFB; color: #45318F; }
+.dots { display: inline-flex; gap: 4px; }
+.dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--brand); display: inline-block; }
+.dots span.off { background: transparent; border: 1.5px solid var(--axis); }
+input[type=search] { border: 1px solid var(--axis); border-radius: 8px; padding: 7px 10px; font: inherit; width: 220px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--axis); background: var(--surface); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 12.5px; cursor: pointer; color: var(--text); }
+.chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+.chip:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.scorebig { font-size: 56px; font-weight: 700; line-height: 1; }
+.gauge { position: relative; height: 10px; border-radius: 6px; margin: 16px 0 6px; background: linear-gradient(90deg, #BFE8C6 0 30%, #FFE3A0 30% 70%, #F6C1C1 70% 100%); }
+.gauge .needle { position: absolute; top: -5px; width: 4px; height: 20px; background: var(--text); border-radius: 2px; transform: translateX(-2px); }
+.gauge-l { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-2); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--grid); margin: -4px 0 14px; }
+.tab { padding: 8px 12px; cursor: pointer; border: none; background: none; font: inherit; color: var(--text-2); border-bottom: 2px solid transparent; }
+.tab.on { color: var(--brand-dark); border-bottom-color: var(--brand); font-weight: 600; }
+.note { background: #FAFBFB; border: 1px solid var(--grid); border-radius: 8px; padding: 12px 14px; line-height: 1.6; }
+mark { background: #DDEFEF; color: inherit; padding: 0 2px; border-radius: 3px; box-shadow: inset 0 -2px 0 var(--brand); }
+.removed { background: #FFF6E5; border: 1px solid #F3DFA2; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 13px; }
+.removed s { color: #8A6A1F; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
+.kv div:nth-child(odd) { color: var(--text-2); }
+.chat { position: sticky; top: 16px; display: flex; flex-direction: column; height: calc(100vh - 80px); }
+.chat .log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 10px; }
+.msg { border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+.msg.q { background: var(--brand); color: #fff; align-self: flex-end; max-width: 85%; }
+.msg.a { background: #F4F6F6; border: 1px solid var(--grid); }
+.msg.a blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid var(--brand); color: #3b4446; background: #fff; border-radius: 0 6px 6px 0; }
+.msg.a ul { margin: 4px 0; padding-left: 18px; }
+.msg.a p { margin: 4px 0; }
+details.trace { margin-top: 8px; font-size: 12px; }
+details.trace summary { cursor: pointer; color: var(--brand); }
+details.trace pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--grid); border-radius: 6px; padding: 8px; max-height: 240px; overflow: auto; font-size: 11.5px; }
+.ask { display: flex; gap: 6px; margin-top: 8px; }
+.ask input { flex: 1; border: 1px solid var(--axis); border-radius: 8px; padding: 9px 10px; font: inherit; }
+.btn { background: var(--brand); color: #fff; border: none; border-radius: 8px; padding: 0 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-2); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; }
+.flow .step { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--radius); padding: 14px; position: relative; }
+.flow .step b { display: block; margin-bottom: 4px; color: var(--brand-dark); }
+.flow .n { width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.plot { width: 100%; }
+nav a.newbtn { background: #E07A5F; color: #fff; font-weight: 600; margin-bottom: 14px; }
+nav a.newbtn:hover, nav a.newbtn.active { background: #C9654B; color: #fff; }
+.form-sec { display: grid; grid-template-columns: 34px 1fr; gap: 0 14px; padding: 18px 0; border-bottom: 1px solid var(--grid); }
+.form-sec:last-of-type { border-bottom: none; }
+.form-sec .n { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.form-sec h2 { margin: 3px 0 2px; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-2); }
+.field input, .field select, .field textarea { font: inherit; color: var(--text); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; background: #fff; }
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+.drop { border: 1.5px dashed var(--axis); border-radius: 10px; padding: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #FAFBFB; }
+.drop.ok { border-color: var(--brand); background: var(--brand-tint); }
+.drop .st { font-size: 13px; }
+.btn2 { background: #fff; color: var(--brand-dark); border: 1px solid var(--axis); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.btn2:hover { border-color: var(--brand); }
+.btn.big { padding: 11px 22px; font-size: 15px; }
+.err { background: #FBE3E3; color: #7A1718; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+.streams-now { display: flex; gap: 8px; flex-wrap: wrap; }
+.streams-now span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--axis); color: var(--text-2); }
+.streams-now span.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+code.fmt { background: #F1F4F4; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.badge.b-new { background: #FDE9E3; color: #9A3B22; }
+.outc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.empty { color: var(--text-2); padding: 18px 0; }
+@media (max-width: 1150px) { .g-patient, .g2, .g3 { grid-template-columns: 1fr; } .g5 { grid-template-columns: repeat(2,1fr);} .chat { position: static; height: 600px; } .flow { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="banner" id="banner">Loading… · Not for clinical use.</div>
+<div class="shell">
+<nav aria-label="Main">
+  <div class="logo">HyperOnco Lung</div>
+  <div class="sub">Tumour decision support</div>
+  <a href="#/new" data-r="new" class="newbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>New assessment</a>
+  <a href="#/dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Dashboard</a>
+  <a href="#/patients" data-r="patients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11h5M19.5 8.5v5"/></svg>Patients</a>
+  <a href="#/network" data-r="network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="7" r="1.5"/><circle cx="7" cy="14" r="1.5"/><circle cx="16" cy="15" r="1.5"/><path d="M12 8.5 7.8 12.8M13 8.3l2.5 5.4M8.5 14.2l6 .7"/></svg>Network</a>
+  <a href="#/monitoring" data-r="monitoring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Monitoring</a>
+  <a href="#/how" data-r="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>How it works</a>
+  <div class="foot">Runs locally · no data leaves this machine<br><span id="built"></span></div>
+</nav>
+<main id="main" tabindex="-1"></main>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = async (p, opt) => { const r = await fetch(p, opt); if (!r.ok) throw new Error(await r.text()); return r.json(); };
+const C = getComputedStyle(document.documentElement);
+const v = n => C.getPropertyValue(n).trim();
+const TIER = { low: ["b-low", "▼", "Low"], intermediate: ["b-intermediate", "●", "Intermediate"], high: ["b-high", "▲", "High"] };
+const tierBadge = t => `<span class="badge ${TIER[t][0]}"><i>${TIER[t][1]}</i>${TIER[t][2]}</span>`;
+const uncBadge = u => u ? ` <span class="badge b-unc" title="Conformal prediction set contains both outcomes"><i>?</i>Uncertain</span>` : "";
+const STREAMS = ["network", "histology", "notes", "clinical"];
+const SLABEL = { network: "Network (proteomics)", histology: "Histology (H&E)", notes: "Doctor's note", clinical: "Clinical" };
+const newBadge = r => r.new ? ` <span class="badge b-new">New</span>` : "";
+const dots = s => `<span class="dots" aria-label="streams: ${s.join(", ")}">${STREAMS.map(m => `<span class="${s.includes(m) ? "" : "off"}" title="${SLABEL[m]}${s.includes(m) ? "" : " (missing)"}"></span>`).join("")}</span>`;
+const APP = {};
+const appReady = fetch("/api/overview").then(r => r.json()).then(d => {
+  Object.assign(APP, d);
+  $("#banner").innerHTML = d.mode === "real"
+    ? `<b>Research prototype · real public data.</b> Patients are held-out ${d.histology_aligned ? "CPTAC research samples (proteomics + H&E slide of the same sample)" : "CPTAC and TCGA research samples"}; models trained locally. Network: ${d.n_proteins.toLocaleString()} proteins. Not for clinical use.`
+    : `<b>Preview · synthetic patients.</b> Patients, slides and notes are generated. Network: ` +
+      (d.protein_source === "real" ? `real metabolite, lipid and protein layers (${d.n_proteins.toLocaleString()} proteins).` : `real metabolite–lipid layers; ${d.n_proteins} <b>placeholder proteins</b> (demoprot:…) until the protein tables are added.`) + ` Not for clinical use.`;
+}).catch(() => {});
+const assistantLabel = () => APP.assistant && APP.assistant.mode === "llm" ? `local LLM · ${esc(APP.assistant.model)}` : `template answers${APP.assistant && APP.assistant.detail ? " · " + esc(APP.assistant.detail) : ""}`;
+const PLOT_CFG = { displayModeBar: false, responsive: true };
+const baseLayout = (o = {}) => Object.assign({
+  font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12, color: v("--text") },
+  paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 48, r: 16, t: 10, b: 40 },
+  xaxis: { gridcolor: v("--grid"), linecolor: v("--axis"), zeroline: false, tickfont: { color: v("--text-2") } },
+  yaxis: { gridcolor: v("--grid"), linecolor: v("--axis"), zeroline: false, tickfont: { color: v("--text-2") } },
+  hoverlabel: { bgcolor: "#fff", bordercolor: v("--axis"), font: { color: v("--text") } }, showlegend: false, bargap: 0.25,
+}, o);
+const DIVERGING = [[0, v("--div-neg")], [0.5, v("--div-mid")], [1, v("--div-pos")]];
+function md(t) {  // tiny, safe markdown: escape first, then format
+  const lines = esc(t).split("\n"); let html = "", inList = false;
+  for (const raw of lines) {
+    let l = raw.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+    if (l.startsWith("- ")) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${l.slice(2)}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (l.startsWith("&gt; ")) html += `<blockquote>${l.slice(5)}</blockquote>`;
+    else if (l.trim()) html += `<p>${l}</p>`;
+  }
+  return html + (inList ? "</ul>" : "");
+}
+
+// ------------------------------------------------------------------ router
+const routes = { dashboard, patients, patient, network, monitoring, how, new: newAssessment };
+async function router() {
+  await appReady;
+  const [, r = "dashboard", arg] = location.hash.split("/");
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.r === (r === "patient" ? "patients" : r)));
+  const main = $("#main"); main.innerHTML = `<div class="empty">Loading…</div>`;
+  try { await (routes[r] || dashboard)(main, decodeURIComponent(arg || "")); }
+  catch (e) { main.innerHTML = `<div class="card">Something went wrong: ${esc(e.message)}</div>`; }
+  main.focus({ preventScroll: true });
+}
+addEventListener("hashchange", router);
+
+// ------------------------------------------------------------------ dashboard
+async function dashboard(main) {
+  const d = await api("/api/overview");
+  $("#built").textContent = "Model built " + d.built_at;
+  const t = d.tiers;
+  main.innerHTML = `
+  <div class="head"><div><h1>Dashboard</h1><div class="muted">Last 12 weeks · ${d.n_patients} patients scored</div></div></div>
+  <div class="grid g5">
+    <div class="card stat"><div class="v">${d.n_patients}</div><div class="l">Patients scored</div></div>
+    <div class="card stat"><div class="v">${t.high || 0}</div><div class="l">${tierBadge("high")} tier</div></div>
+    <div class="card stat"><div class="v">${t.intermediate || 0}</div><div class="l">${tierBadge("intermediate")} tier</div></div>
+    <div class="card stat"><div class="v">${t.low || 0}</div><div class="l">${tierBadge("low")} tier</div></div>
+    <div class="card stat"><div class="v">${d.uncertain}</div><div class="l">${uncBadge(true)} need review</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Score distribution</h2><div id="hist" class="plot" style="height:260px"></div>
+      <div class="small muted">Shaded bands mark the tiers. Most patients sit at either end; the middle is where review matters most.</div></div>
+    <div class="card"><h2>Patients per week by tier (week starting)</h2><div id="weekly" class="plot" style="height:260px"></div>
+      <div class="legend"><span><i class="sw" style="background:${v("--good")}"></i>Low</span><span><i class="sw" style="background:${v("--warning")}"></i>Intermediate</span><span><i class="sw" style="background:${v("--critical")}"></i>High</span></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Most recent patients</h2><table><thead><tr><th>Patient</th><th>Date</th><th>Score</th><th>Tier</th><th>Evidence</th></tr></thead>
+      <tbody>${d.recent.map(r => `<tr class="click" data-id="${r.id}"><td>${r.id}${newBadge(r)}</td><td>${r.date}</td><td><b>${r.score}</b></td><td>${tierBadge(r.tier)}${uncBadge(r.uncertain)}</td><td>${dots(r.streams)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card"><h2>Evidence available per stream</h2><div id="cov" class="plot" style="height:220px"></div>
+      <div class="small muted">Missing streams contribute nothing to a score. They never count against the patient.</div></div>
+  </div>`;
+  main.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => location.hash = "#/patient/" + tr.dataset.id);
+  Plotly.newPlot("hist", [{ type: "histogram", x: d.scores, xbins: { start: 0, end: 101, size: 5 }, marker: { color: v("--brand"), line: { color: "#fff", width: 2 } },
+    hovertemplate: "Score %{x}<br><b>%{y}</b> patients<extra></extra>" }],
+    baseLayout({ xaxis: { range: [0, 100], title: { text: "Tumour likelihood score", font: { color: v("--text-2") } }, gridcolor: v("--grid"), linecolor: v("--axis") },
+      yaxis: { title: { text: "Patients", font: { color: v("--text-2") } }, gridcolor: v("--grid") },
+      shapes: [[0, 30, "#E3F6E6"], [30, 70, "#FFF1CC"], [70, 100, "#FBE3E3"]].map(([a, b, c]) => ({ type: "rect", xref: "x", yref: "paper", x0: a, x1: b, y0: 0, y1: 1, fillcolor: c, opacity: .55, line: { width: 0 }, layer: "below" })) }), PLOT_CFG);
+  const tcol = { low: v("--good"), intermediate: v("--warning"), high: v("--critical") };
+  Plotly.newPlot("weekly", ["low", "intermediate", "high"].map(k => ({ type: "bar", name: k[0].toUpperCase() + k.slice(1), x: d.weekly.weeks, y: d.weekly[k],
+    marker: { color: tcol[k], line: { color: "#fff", width: 2 } }, hovertemplate: "<b>%{y}</b> " + k + "<extra>week of %{x}</extra>" })),
+    baseLayout({ barmode: "stack", xaxis: { type: "category", tickangle: 0, tickfont: { size: 10.5, color: v("--text-2") }, linecolor: v("--axis") }, yaxis: { title: { text: "Patients" }, gridcolor: v("--grid") } }), PLOT_CFG);
+  const sc = d.streams_coverage;
+  Plotly.newPlot("cov", [{ type: "bar", orientation: "h", y: STREAMS.map(s => SLABEL[s]), x: STREAMS.map(s => sc[s]), marker: { color: v("--brand") },
+    text: STREAMS.map(s => `${sc[s]} (${Math.round(100 * sc[s] / d.n_patients)}%)`), textposition: "outside", cliponaxis: false,
+    hovertemplate: "%{y}: <b>%{x}</b> patients<extra></extra>" }],
+    baseLayout({ margin: { l: 150, r: 70, t: 4, b: 30 }, xaxis: { range: [0, d.n_patients], gridcolor: v("--grid") }, yaxis: { autorange: "reversed" } }), PLOT_CFG);
+}
+
+// ------------------------------------------------------------------ patients list
+async function patients(main) {
+  const rows = await api("/api/patients");
+  let tierF = "all", q = "";
+  main.innerHTML = `<div class="head"><div><h1>Patients</h1><div class="muted">New assessments first, then by score. Click a row to open the patient. <a href="#/new">+ New assessment</a></div></div>
+    <div style="display:flex;gap:10px;align-items:center"><div class="chips" id="tf">${["all", "high", "intermediate", "low", "uncertain"].map(t => `<button class="chip ${t === "all" ? "on" : ""}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div>
+    <input type="search" id="q" placeholder="Search patient ID" aria-label="Search patient ID"></div></div>
+    <div class="card"><table><thead><tr><th>Patient</th><th>Date</th><th>Age · Sex</th><th>Score</th><th>Tier</th><th>Evidence</th><th>Subtype lean</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  const draw = () => {
+    const f = rows.filter(r => (tierF === "all" || (tierF === "uncertain" ? r.uncertain : r.tier === tierF)) && r.id.toLowerCase().includes(q));
+    $("#tb").innerHTML = f.map(r => `<tr class="click" data-id="${r.id}"><td>${r.id}${newBadge(r)}</td><td>${r.date}</td><td>${r.age} · ${r.sex}</td><td><b>${r.score}</b></td>
+      <td>${tierBadge(r.tier)}${uncBadge(r.uncertain)}</td><td>${dots(r.streams)}</td><td>${r.subtype_lean ? r.subtype_lean : '<span class="muted">–</span>'}</td></tr>`).join("") || `<tr><td colspan="7" class="empty">No patients match.</td></tr>`;
+    main.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => location.hash = "#/patient/" + tr.dataset.id);
+  };
+  $("#tf").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; tierF = b.dataset.t; $("#tf").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); };
+  $("#q").oninput = e => { q = e.target.value.toLowerCase(); draw(); };
+  draw();
+}
+
+// ------------------------------------------------------------------ patient
+async function patient(main, pid) {
+  const d = await api("/api/patient/" + encodeURIComponent(pid));
+  const r = d.result, s = d.summary;
+  const unc = r.prediction_set.length === 2;
+  main.innerHTML = `
+  <div class="head"><div><div class="small"><a href="#/patients">← Patients</a></div><h1>${esc(pid)}</h1>
+    <div class="muted">${s.age !== null ? s.age + "-year-old " : ""}${s.sex === "F" ? "woman" : s.sex === "M" ? "man" : "patient"} · seen ${s.date}${s.source && s.source !== "synthetic" ? " · " + esc(s.source) : ""}${s.new ? ' · <span class="badge b-new">New assessment</span>' : ""}</div></div></div>
+  <div class="grid g-patient">
+   <div class="grid" style="gap:16px">
+    <div class="grid g2">
+      <div class="card"><h2>Tumour likelihood score</h2>
+        <div style="display:flex;align-items:center;gap:14px"><div class="scorebig">${r.score}</div><div>${tierBadge(r.tier)}${uncBadge(unc)}<div class="small muted" style="margin-top:6px">P(tumour) = ${(r.probability * 100).toFixed(1)}%</div></div></div>
+        <div class="gauge" role="img" aria-label="Score ${r.score} of 100"><div class="needle" style="left:${r.score}%"></div></div>
+        <div class="gauge-l"><span>0</span><span>Low · 30 · Intermediate · 70 · High</span><span>100</span></div>
+        <p class="small" style="margin:12px 0 0">${unc ? "<b>Cannot separate.</b> The 90% prediction set contains both outcomes, so treat this case as unscored and use standard work-up." : `90% prediction set: <b>${r.prediction_set[0]}</b>.`}
+        ${r.p_lusc !== undefined && r.score >= 50 ? `<br>Subtype lean: <b>${r.p_lusc > .5 ? "squamous (LUSC)" : "adenocarcinoma (LUAD)"}</b>, P(LUSC) = ${r.p_lusc.toFixed(2)}${r.p_lusc_sources ? ` <span class="muted">(${Object.entries(r.p_lusc_sources).map(([k, x]) => `${esc(k)} ${x.toFixed(2)}`).join(" · ")})</span>` : ""}.` : ""}</p>
+        <div style="border-top:1px solid var(--grid);margin-top:12px;padding-top:10px"><div class="small"><b>Confirmed diagnosis</b> <span class="muted">(enter once histopathology is final; feeds Monitoring)</span></div>
+        <div class="outc" id="outc">${["tumour", "no tumour", "pending"].map(o => `<button class="chip ${d.outcome && d.outcome.outcome === o ? "on" : ""}" data-o="${o}">${o[0].toUpperCase() + o.slice(1)}</button>`).join("")}</div>
+        <div class="small muted" id="outc-st">${d.outcome ? `Recorded ${esc(d.outcome.time)}` : "Not recorded yet"}</div></div></div>
+      <div class="card"><h2>Why this score</h2><div id="contrib" class="plot" style="height:190px"></div>
+        <div class="small muted">Each bar is a stream's push on the score, in log-odds. Right = towards tumour. Starting point: ${r.baseline_logit.toFixed(2)}.${r.fusion_mode ? ` Fusion: ${esc(r.fusion_mode)}.` : ""}${r.not_scored ? ` ${r.not_scored.map(m => SLABEL[m]).join(" and ")} are shown but not scored (no public training data with non-cancer patients).` : ""}</div></div>
+    </div>
+    <div class="card">
+      <div class="tabs" role="tablist">${[["net", "Network"], ["met", "Monitoring metabolic biomarkers"], ["his", "Histology"], ["note", "Doctor's note"]].map(([k, l], i) => `<button class="tab ${i ? "" : "on"}" role="tab" data-k="${k}">${l}</button>`).join("")}</div>
+      <div id="tab-net"></div><div id="tab-met" hidden></div><div id="tab-his" hidden></div><div id="tab-note" hidden></div>
+    </div>
+   </div>
+   <div class="card chat" aria-label="Assistant"><h2>Assistant <span class="small muted">(${assistantLabel()})</span></h2>
+     <div class="chips" id="sugg">${["Why is the score " + r.tier + "?", "Which proteins drive the network signal?", "What metabolic imbalance is inferred?", "What did the slide show?", "What was removed from the note?", "How reliable is this score?", "Should we operate?"].map(x => `<button class="chip">${esc(x)}</button>`).join("")}</div>
+     <div class="log" id="log" aria-live="polite"></div>
+     <form class="ask" id="askf"><input id="askq" placeholder="Ask about this patient…" aria-label="Question" autocomplete="off"><button class="btn">Ask</button></form>
+   </div>
+  </div>`;
+
+  $("#outc").onclick = async e => { const b = e.target.closest(".chip"); if (!b) return;
+    const o = await api(`/api/patient/${encodeURIComponent(pid)}/outcome`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ outcome: b.dataset.o }) });
+    $("#outc").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); $("#outc-st").textContent = "Recorded " + o.time; };
+  // contributions
+  const used = STREAMS.filter(m => r.streams_used.includes(m));
+  const cv = used.map(m => r.contributions[m]);
+  Plotly.newPlot("contrib", [{ type: "bar", orientation: "h", y: used.map(m => SLABEL[m]), x: cv,
+    marker: { color: cv.map(x => x >= 0 ? v("--div-pos") : v("--div-neg")) },
+    text: cv.map(x => (x >= 0 ? "+" : "") + x.toFixed(2)), textposition: "outside", cliponaxis: false,
+    customdata: used.map(m => r.stream_probability[m]),
+    hovertemplate: "%{y}<br>push <b>%{x:+.2f}</b> log-odds<br>stream alone: %{customdata:.0%}<extra></extra>" }],
+    baseLayout({ margin: { l: 140, r: 46, t: 4, b: 28 }, yaxis: { autorange: "reversed" },
+      xaxis: { zeroline: true, zerolinecolor: v("--axis"), gridcolor: v("--grid"), range: (() => { const m = Math.max(1, ...cv.map(Math.abs)) * 1.3; return [-m, m]; })() } }), PLOT_CFG);
+
+  // tabs
+  main.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+    main.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+    ["net", "met", "his", "note"].forEach(k => $("#tab-" + k).hidden = k !== b.dataset.k);
+    window.dispatchEvent(new Event("resize"));
+  });
+  renderNetworkTab($("#tab-net"), d.network);
+  renderMetabolicTab($("#tab-met"), d.metabolic);
+  renderHistoTab($("#tab-his"), d.histology);
+  renderNoteTab($("#tab-note"), d.note);
+
+  // chat
+  const log = $("#log");
+  const ask = async q => {
+    log.insertAdjacentHTML("beforeend", `<div class="msg q">${esc(q)}</div>`);
+    const qEl = log.lastElementChild;
+    const wait = pendingMsg(log);
+    let a;
+    try { a = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, patient_id: pid }) }); }
+    catch (err) { wait.fail(err); return; }
+    wait.done();
+    log.insertAdjacentHTML("beforeend", `<div class="msg a">${md(a.answer)}
+      ${a.sources.length ? `<div class="small muted">Sources: ${a.sources.map(esc).join(" · ")}</div>` : ""}
+      <details class="trace"><summary>How this answer was made (${a.trace.length} tool call${a.trace.length > 1 ? "s" : ""}, ${(a.latency_ms / 1000).toFixed(0)} s)</summary>
+      <div class="small">Intent: <b>${esc(a.intent)}</b> · Guardrails: ${a.guardrails.map(esc).join("; ")}</div>
+      ${a.trace.map(t => `<pre>${esc(t.tool)}(${esc(JSON.stringify(t.args))})\n→ ${esc(JSON.stringify(t.output, null, 1))}</pre>`).join("")}</details></div>`);
+    log.scrollTop = qEl.offsetTop - log.offsetTop - 4;   // show the new answer from its start
+  };
+  $("#sugg").onclick = e => { const b = e.target.closest(".chip"); if (b) ask(b.textContent); };
+  $("#askf").onsubmit = e => { e.preventDefault(); const q = $("#askq").value.trim(); if (q) { $("#askq").value = ""; ask(q); } };
+}
+
+function pmLink(q, n) {
+  return `<a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(q)}" target="_blank" rel="noopener" title="open this PubMed search">${Number(n).toLocaleString()}</a>`;
+}
+function modLitCell(list) {
+  if (!list || !list.length) return '<span class="small muted">not searched</span>';
+  const nm = t => esc(t.term.length > 44 ? t.term.slice(0, 42) + "…" : t.term);
+  const tip = t => esc("Enriched pathway" + (t.merged && t.merged.length ? " (same concept as: " + t.merged.join("; ") + ")" : "") + ". PubMed search: " + t.concept);
+  return list.map(t => `<div class="small" style="margin-bottom:5px"><span title="${tip(t)}" style="border-bottom:1px dotted var(--muted)">${nm(t)}</span><br>
+    <span style="white-space:nowrap"><b>${pmLink(t.searches.cancer, t.n_cancer)}</b> cancer · <b>${pmLink(t.searches.lung, t.n_lung)}</b> lung cancer</span></div>`).join("");
+}
+function modLit(list) {
+  const nm = t => esc(t.term.length > 46 ? t.term.slice(0, 44) + "…" : t.term);
+  const tip = t => esc("Enriched pathway" + (t.merged && t.merged.length ? " (same concept as: " + t.merged.join("; ") + ")" : "") + ". PubMed search: " + t.concept);
+  return `<div class="small" style="margin-top:3px"><span class="muted">Enriched pathways in PubMed (cancer / lung cancer publications):</span><br>` +
+    list.map(t => `<span title="${tip(t)}" style="border-bottom:1px dotted var(--muted)">${nm(t)}</span> <b>${pmLink(t.searches.cancer, t.n_cancer)}</b> / <b>${pmLink(t.searches.lung, t.n_lung)}</b>`).join(" · ") + "</div>";
+}
+
+// "thinking" bubble with elapsed time: a local model on a laptop CPU needs minutes, not seconds
+function pendingMsg(container) {
+  const t0 = Date.now();
+  container.insertAdjacentHTML("beforeend", `<div class="msg a muted"><span class="pend">Thinking…</span></div>`);
+  const el = container.lastElementChild, span = el.querySelector(".pend");
+  const local = APP.assistant && APP.assistant.mode === "llm";
+  const tick = setInterval(() => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    span.textContent = `Thinking… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` +
+      (local && s > 20 ? ` · the local model (${APP.assistant.model}) runs on this computer's CPU; answers can take a few minutes` : "");
+  }, 1000);
+  return {
+    done: () => { clearInterval(tick); el.remove(); },
+    fail: err => { clearInterval(tick); el.classList.remove("muted");
+      el.innerHTML = `<b>No answer.</b> <span class="small">${esc(String(err && err.message || err).slice(0, 300))}</span>`; },
+  };
+}
+
+function diskTraces(n, valueMode) {
+  // with a whole proteome, proteins become small faint dots drawn underneath the metabolic layer
+  const nProt = n.type.filter(t => t === "protein").length, many = nProt > 500;
+  const types = [["protein", many ? "circle" : "square", many ? 3 : 9], ["lipid", "circle", 5], ["metabolite", "triangle-up", 8]];
+  return types.map(([t, sym, size]) => {
+    const idx = n.type.map((x, i) => x === t ? i : -1).filter(i => i >= 0);
+    const val = valueMode ? idx.map(i => n.value[i]) : null;
+    return { type: "scattergl", mode: "markers", name: t, x: idx.map(i => n.x[i]), y: idx.map(i => n.y[i]),
+      text: idx.map(i => `${n.name && n.name[i] !== n.id[i] ? `<b>${esc(n.name[i])}</b> (${n.id[i]})` : n.id[i]}<br>${t} · ${n.module[i]}` + (valueMode ? `<br>${t === "protein" ? "z-score" : "inferred activity"}: ${n.value[i] === null ? "n/a" : n.value[i].toFixed(2)}` : "")),
+      hovertemplate: "%{text}<extra></extra>",
+      marker: valueMode ? { symbol: sym, size, color: val.map(x => x === null ? 0 : x), cmin: -2, cmax: 2, colorscale: DIVERGING,
+          opacity: t === "protein" && many ? 0.35 : 1,
+          line: { width: t === "protein" && !many ? 1 : 0, color: "#333" }, showscale: t === "lipid",
+          colorbar: { orientation: "h", y: -0.02, yanchor: "top", thickness: 8, len: .7, title: { text: "below normal ← 0 → above normal (z)", side: "bottom", font: { size: 11, color: v("--text-2") } }, tickfont: { size: 10, color: v("--text-2") } } }
+        : { symbol: sym, size, color: { lipid: v("--s1"), metabolite: v("--s2"), protein: v("--s3") }[t], opacity: t === "protein" && many ? .25 : .8, line: { width: 0 } } };
+  });
+}
+const circle = () => ({ type: "circle", x0: -1.02, y0: -1.02, x1: 1.02, y1: 1.02, line: { color: v("--axis"), width: 1 } });
+const diskLayout = (extra = {}, pad = 1.25) => baseLayout(Object.assign({ margin: { l: 4, r: 4, t: 4, b: 4 }, xaxis: { visible: false, range: [-pad, pad] },
+  yaxis: { visible: false, range: [-pad, pad], scaleanchor: "x" }, shapes: [circle()] }, extra));
+
+function renderNetworkTab(el, n) {
+  if (!n) { el.innerHTML = `<div class="empty">No proteomics for this patient, so the network stream is not used. The score relies on the other streams.</div>`; return; }
+  const mods = Object.keys(n.modules);
+  const mv = mods.map(m => n.modules[m]);
+  el.innerHTML = `<div class="grid g2"><div><h2>This patient on the multi-omic network</h2><div id="pdisk" style="height:440px"></div>
+      <div class="small muted">Proteins (faint dots, or squares in small networks) are measured. Lipids (circles) and metabolites (triangles) are inferred from nearby proteins. Red = above normal tissue, blue = below.</div></div>
+    <div><h2>Module scores</h2><div id="mods" style="height:300px"></div>
+      <div class="kv" style="margin-top:10px"><div>Dysregulation index</div><div><b>${n.dysregulation.toFixed(2)}</b> (higher than ${n.dysregulation_pct.toFixed(0)}% of patients)</div>
+      <div>Proteins measured</div><div>${n.n_measured}</div><div>Neighbourhood coverage</div><div>${(n.coverage * 100).toFixed(0)}%</div></div></div></div>
+    <h2 style="margin-top:14px">Strongest modules and their driving proteins</h2>
+    <table><thead><tr><th>Module</th><th>Score</th><th>Contents</th><th>Driving proteins (z-score)</th><th style="min-width:250px">Literature (PubMed)</th></tr></thead><tbody>
+    ${n.top.map(t => `<tr><td><b>${t.module}</b>${t.title ? `<div class="small muted">${esc(t.title)}</div>` : ""}</td><td>${t.score >= 0 ? "▲" : "▼"} ${t.score.toFixed(2)}</td><td>${t.n_lipids} lipids, ${t.n_metabolites} metabolites</td>
+      <td>${Object.entries(t.drivers).map(([p, z]) => `${esc((t.driver_names && t.driver_names[p]) || p.split(":").pop())} <span class="muted">(${z >= 0 ? "+" : ""}${z.toFixed(1)})</span>`).join(", ")}</td>
+      <td>${modLitCell(t.literature)}</td></tr>`).join("")}</tbody></table>
+    <div class="small muted" style="margin-top:4px">Literature: each module's most enriched Reactome pathways, searched in PubMed as the concept they name (hover for the search), with the number of publications together with cancer and with lung cancer. Click a number to open the search.</div>`;
+  Plotly.newPlot("pdisk", diskTraces(n.nodes, true), diskLayout({ margin: { l: 4, r: 4, t: 4, b: 60 } }, 1.06), PLOT_CFG);
+  Plotly.newPlot("mods", [{ type: "bar", x: mods, y: mv, marker: { color: mv.map(x => x === null ? "#ccc" : x >= 0 ? v("--div-pos") : v("--div-neg")) },
+    customdata: mods.map(m => (n.titles && n.titles[m]) || ""),
+    hovertemplate: "%{x}: <b>%{y:+.2f}</b><br>%{customdata}<extra></extra>" }],
+    baseLayout({ margin: { l: 44, r: 8, t: 4, b: 30 }, yaxis: { zeroline: true, zerolinecolor: v("--axis"), gridcolor: v("--grid"), title: { text: "mean z vs normal" } } }), PLOT_CFG);
+}
+
+function renderMetabolicTab(el, m) {
+  if (!m) { el.innerHTML = `<div class="empty">No metabolic report: it needs proteomics for this patient and the curated link table in the network model.</div>`; return; }
+  const zt = z => z === null ? '<span class="muted">not measured</span>' : `<span style="color:${z >= 0 ? v("--div-pos") : v("--div-neg")}">${z >= 0 ? "+" : ""}${z.toFixed(1)}</span>`;
+  const tis = t => t === "unknown" ? "" : t.startsWith("not") ? ` <span class="badge b-intermediate" title="Not listed as expressed in ${esc(m.home_tissue)}">${esc(t)}</span>` : "";
+  const enz = e => e.enzymes.length ? e.enzymes.slice(0, 4).map(d => `<a href="${d.url}" target="_blank" rel="noopener" title="${esc(d.protein)}">${esc(d.name || d.protein)}</a> ${zt(d.z)}${tis(d.tissue)}`).join(", ") : '<span class="muted">none linked</span>';
+  const litCell = e => {
+    const L = e.literature;
+    if (!L) return '<span class="small muted">not searched</span>';
+    const cls = L.tier.startsWith("well") ? "b-high" : L.tier.startsWith("studied") ? "b-intermediate" : "";
+    return `<div><b>${pmLink(L.searches.cancer, L.n_cancer)}</b> <span class="small">cancer</span> · <b>${pmLink(L.searches.lung, L.n_lung)}</b> <span class="small">lung cancer</span></div>
+      <div class="small muted">lung cancer + blood/serum/plasma ${pmLink(L.searches.lung_blood, L.n_lung_blood)} · all papers ${pmLink(L.searches.all, L.n_total)}</div>
+      <span class="badge ${cls}">${esc(L.tier)}</span>
+      <div class="small muted">searched as ${L.level === "compound" ? "" : esc(L.level) + " "}"${esc(L.term)}"</div>
+      ${L.top_papers && L.top_papers.length ? `<details class="small"><summary>top lung cancer papers</summary>${L.top_papers.map(pp => `<div><a href="https://pubmed.ncbi.nlm.nih.gov/${pp.pmid}/" target="_blank" rel="noopener">${esc((pp.title || "PMID " + pp.pmid).slice(0, 110))}</a> <span class="muted">${esc(pp.journal || "")} ${esc(pp.year || "")}</span></div>`).join("")}</details>` : ""}`;
+  };
+  const row = e => `<tr><td><a href="${e.url}" target="_blank" rel="noopener" title="${esc(e.long_name || e.id)}">${esc(e.name || e.id)}</a>
+    <div class="small muted">${esc(e.lipid_class || e.type)} · ${esc(e.module || "")}${e.module_title ? " · " + esc(e.module_title) : ""} · ${esc(e.id)}</div></td>
+    <td>${zt(e.activity)}</td><td>${enz(e)}</td><td>${e.supported ? "✓" : '<span class="muted">–</span>'}</td></tr>`;
+  const tbl = (title, rows, help) => `<h2 style="margin-top:14px">${title}</h2>${help ? `<div class="small muted">${help}</div>` : ""}
+    ${rows.length ? `<table><thead><tr><th>Lipid / metabolite</th><th>Inferred activity</th><th>Curated enzymes (z)</th><th>Enzyme agrees</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table>` : '<div class="muted small">none</div>'}`;
+  const panelTbl = m => {
+    const p = m.marker_panel, c = p.criteria || {};
+    const help = `From a panel of ${p.size} lipids/metabolites learned on ${p.n_train} training samples: tumour-vs-normal AUROC ≥ ${c.min_auroc}, FDR q < ${c.max_q},
+      same direction in ≥ ${Math.round((c.min_direction || 0) * 100)}% of tumours, stable in ≥ ${Math.round((c.min_stability || 0) * 100)}% of patient bootstraps, near-duplicates collapsed.
+      Held-out test AUROC per marker: median ${p.test_auroc_median != null ? p.test_auroc_median.toFixed(2) : "–"}, min ${p.test_auroc_min != null ? p.test_auroc_min.toFixed(2) : "–"}.
+      <b>${p.shifted_here} of ${p.size}</b> are shifted beyond the normal-lung 95% range in this sample; shown: the most shifted whose own curated enzyme agrees.
+      Learned on tissue and inferred from proteins: candidates for targeted metabolomics/lipidomics, not validated blood markers.
+      Literature: PubMed publications mentioning the marker (lipids: their class) together with cancer, and with lung cancer
+      (also: lung cancer with blood/serum/plasma; all papers); click a number to open the search. Counts show how much it has been studied, not proof that it is a biomarker.`;
+    const r = e => `<tr><td><a href="${e.url}" target="_blank" rel="noopener" title="${esc(e.long_name || e.id)}">${esc(e.name || e.id)}</a>
+      <div class="small muted">${esc(e.lipid_class || e.type)} · ${esc(e.module || "")}${e.module_title ? " · " + esc(e.module_title) : ""}${e.represents > 1 ? ` · stands for ${e.represents} similar nodes` : ""}</div></td>
+      <td>${e.panel_direction === "up" ? "▲" : "▼"} ${zt(e.activity)}<div class="small muted">+${e.beyond_normal.toFixed(1)} beyond normal range</div></td>
+      <td>${e.test_auroc != null ? e.test_auroc.toFixed(2) : "–"}</td><td>${litCell(e)}</td><td>${enz(e)}</td></tr>`;
+    return `<h2 style="margin-top:14px">Monitoring marker candidates (cohort-validated panel)</h2><div class="small muted">${help}</div>
+      ${m.candidate_markers.length ? `<table><thead><tr><th>Lipid / metabolite</th><th>Inferred activity</th><th>Test AUROC</th><th>Literature (PubMed)</th><th>Curated enzymes (z)</th></tr></thead><tbody>${m.candidate_markers.map(r).join("")}</tbody></table>`
+        : `<div class="muted small">No panel marker is shifted beyond the normal range with enzyme support in this sample${p.shifted_here ? ` (${p.shifted_here} shifted without a measured agreeing enzyme)` : ""}.</div>`}`;
+  };
+  el.innerHTML = `<div class="small" style="padding:8px 10px;border-left:3px solid var(--brand);background:var(--brand-tint);margin-bottom:10px">${esc(m.caveat)}</div>
+    <div><h2>Module direction</h2><div id="metmods" style="height:260px"></div></div>
+    <div style="margin-top:12px"><h2>Strongest modules: curated enzymes moving most</h2><table><thead><tr><th>Module</th><th>Score</th><th>Enzymes (z)</th><th style="min-width:250px">Literature (PubMed)</th></tr></thead><tbody>
+      ${m.modules.slice(0, 5).map(d => `<tr><td><b>${esc(d.module)}</b>${d.title ? `<div class="small">${esc(d.title)}</div>` : ""}<div class="small muted">${d.n_nodes} nodes, ${(d.share_up * 100).toFixed(0)}% up</div></td><td>${d.score >= 0 ? "▲" : "▼"} ${d.score.toFixed(2)}</td>
+        <td>${d.top_enzymes.map(x => `${esc(x.name || x.protein)} ${zt(x.z)}${tis(x.tissue)}`).join(", ") || '<span class="muted">–</span>'}</td>
+        <td>${modLitCell(d.literature)}</td></tr>`).join("")}</tbody></table></div>
+    ${m.marker_panel ? panelTbl(m) : tbl("Candidate markers", m.candidate_markers, "Strongly shifted lipids/metabolites whose own curated enzyme is measured and moves the same way (|z| ≥ 1). No cohort panel built (scripts/build_marker_panel.py). Candidates for confirmation by targeted metabolomics or lipidomics.")}
+    ${tbl("Most raised", m.up)}
+    ${tbl("Most lowered", m.down)}
+    <h2 style="margin-top:14px">Strongly raised proteins not normally expressed in ${esc(m.home_tissue)}</h2>
+    <div class="small muted">z ≥ 3 versus normal lung, and absent from the ${esc(m.home_tissue)} entry of the tissue map (${m.n_tissues} tissues). Possible tumour-derived (ectopic) signal.</div>
+    ${m.ectopic_proteins.length ? `<table><thead><tr><th>Protein</th><th>z</th><th>Tissues where normally expressed</th><th>Linked lipids/metabolites</th></tr></thead><tbody>
+      ${m.ectopic_proteins.map(d => `<tr><td><a href="${d.url}" target="_blank" rel="noopener" title="${esc(d.protein)}">${esc(d.name || d.protein)}</a></td><td>${zt(d.z)}</td><td>${d.n_tissues} of ${m.n_tissues}</td><td>${d.linked_nodes}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">none</div>'}
+    <div class="small muted" style="margin-top:8px">${m.n_nodes_scored} lipids/metabolites scored (neighbourhood coverage ≥ ${(m.min_coverage * 100).toFixed(0)}%). Links open PubChem, SwissLipids or UniProt.</div>`;
+  const mm = m.modules.slice().sort((a, b) => parseInt(a.module.slice(1)) - parseInt(b.module.slice(1)));
+  Plotly.newPlot("metmods", [{ type: "bar", x: mm.map(d => d.module), y: mm.map(d => d.score), marker: { color: mm.map(d => d.score >= 0 ? v("--div-pos") : v("--div-neg")) },
+    customdata: mm.map(d => d.title || ""), hovertemplate: "%{x}: <b>%{y:+.2f}</b><br>%{customdata}<extra></extra>" }],
+    baseLayout({ margin: { l: 44, r: 8, t: 4, b: 30 }, yaxis: { zeroline: true, zerolinecolor: v("--axis"), gridcolor: v("--grid"), title: { text: "mean activity vs normal" } } }), PLOT_CFG);
+}
+
+function renderHistoTab(el, h) {
+  if (!h) { el.innerHTML = `<div class="empty">No slide for this patient. The score relies on the other streams.</div>`; return; }
+  el.innerHTML = `<div class="grid g2"><div><h2>Tile tumour probability</h2><div id="h1" style="height:320px"></div></div>
+    <div><h2>Where the model looked (attention)</h2><div id="h2" style="height:320px"></div></div></div>
+    <div class="kv" style="margin-top:8px"><div>Slide tumour probability</div><div><b>${(h.slide_prob * 100).toFixed(0)}%</b> (attention-pooled)</div>
+    <div>Tumour-like tiles</div><div>${(h.tumour_tile_share * 100).toFixed(0)}% of ${h.n_tiles}</div></div>
+    <p class="small muted">Each cell is one tile of the whole-slide image (224 px at ~20×); white = background or tiles not sampled. Left: the classifier applied to each tile. Right: the attention network's weights, i.e. where the slide-level decision came from.</p>`;
+  const R = h.rows || 8, Cn = h.cols || 8;
+  const grid = key => { const z = Array.from({ length: R }, () => Array(Cn).fill(null)); h.tiles.row.forEach((r, i) => z[r][h.tiles.col[i]] = h.tiles[key][i]); return z; };
+  const hm = (id, key, scale, title) => Plotly.newPlot(id, [{ type: "heatmap", z: grid(key), zmin: 0, zmax: 1, colorscale: scale, xgap: 2, ygap: 2,
+    hovertemplate: `row %{y}, col %{x}<br>${title}: <b>%{z:.2f}</b><extra></extra>`, xgap: R > 40 ? 0 : 2, ygap: R > 40 ? 0 : 2, colorbar: { thickness: 10, len: .8, tickfont: { size: 10, color: v("--text-2") } } }],
+    baseLayout({ margin: { l: 10, r: 10, t: 4, b: 10 }, xaxis: { visible: false }, yaxis: { visible: false, autorange: "reversed", scaleanchor: "x" } }), PLOT_CFG);
+  hm("h1", "prob", [[0, "#F2F6FC"], [1, "#0E3D7E"]], "tumour probability");
+  hm("h2", "attention", [[0, "#FFF3EC"], [1, "#B5470F"]], "attention (relative)");
+}
+
+function renderNoteTab(el, n) {
+  if (!n) { el.innerHTML = `<div class="empty">No doctor's note for this patient.</div>`; return; }
+  let html = "", last = 0;
+  const spans = n.spans.filter((s, i, a) => !a.some((o, j) => j < i && o[0] <= s[0] && o[1] >= s[1]));  // drop nested
+  for (const [a, b, lab] of spans) { if (a < last) continue; html += esc(n.redacted.slice(last, a)) + `<mark title="${esc(lab)}">${esc(n.redacted.slice(a, b))}</mark>`; last = b; }
+  html += esc(n.redacted.slice(last));
+  const f = n.features;
+  const chips = [f.pack_years !== null && (f.pack_years === 0 ? "Never smoker" : `${f.pack_years} pack-years`), f.nodule_mm !== null && `Nodule ${f.nodule_mm} mm`,
+    f.spiculated && "Spiculated", f.haemoptysis && "Haemoptysis", f.weight_loss && "Weight loss", f.cough && "Cough", f.dyspnoea && "Dyspnoea", f.chest_pain && "Chest pain", f.copd && "COPD"].filter(Boolean);
+  const ext = n.extraction || { method: "rules" };
+  el.innerHTML = `<h2>${n.scored === false ? "Note / pathology report <span class='small muted'>(context only; not scored)</span>" : "Note as the score sees it"}</h2><div class="note">${html}</div>
+    ${n.removed.length ? `<div class="removed"><b>Leakage guard removed ${n.removed.length} sentence${n.removed.length > 1 ? "s" : ""}</b>: ${n.removed.map(x => `<s>${esc(x)}</s>`).join(" ")}<br>
+      <span class="small">It states the diagnosis, so it is hidden from the score (otherwise the model would look more accurate than it is). You and the assistant still see it.</span></div>` : ""}
+    <h2 style="margin-top:14px">Extracted risk factors <span class="small muted">(${ext.method === "llm" ? "local LLM, cross-checked with rules" : "rules"}${ext.disagree && ext.disagree.length ? `; LLM and rules disagree on: ${ext.disagree.map(esc).join(", ")}` : ""})</span></h2><div class="chips">${chips.map(c => `<span class="chip" style="cursor:default">${esc(c)}</span>`).join("") || '<span class="muted">none found</span>'}</div>`;
+}
+
+// ------------------------------------------------------------------ network explorer
+async function network(main) {
+  const d = await api("/api/network");
+  const n = d.nodes;
+  main.innerHTML = `<div class="head"><div><h1>Multi-omic network</h1><div class="muted">${d.fit.pearson_r !== undefined ? `Fitted 2-D hyperbolic disk · distance correlation r = ${d.fit.pearson_r.toFixed(3)}, RMSE ${d.fit.rmse.toFixed(2)}` : "Published HyperOnco embedding (coordinates as given, no refitting)"} · ${d.modules.length} angular modules. Hubs sit nearer the centre.</div></div></div>
+  <div class="grid g-patient"><div class="card"><div id="disk" style="height:640px"></div>
+    <div class="legend"><span><i class="sw" style="background:${v("--s1")}"></i>Lipid (circle)</span><span><i class="sw" style="background:${v("--s2")}"></i>Metabolite (triangle)</span><span><i class="sw" style="background:${v("--s3")}"></i>Protein</span></div>
+    <div class="small muted" style="margin-top:4px">Click a module in the table to highlight it. Hover for IDs. Scroll to zoom.</div></div>
+  <div class="card"><h2>Modules</h2><table><thead><tr><th>Module</th><th>Biology (enriched)</th><th>Lip. · Met. · Prot.</th><th>Tumour − normal</th></tr></thead><tbody>
+    ${d.modules.map(m => { const x = d.tumour_minus_normal[m.module]; return `<tr class="click" data-m="${m.module}"><td><b>${m.module}</b></td>
+      <td>${m.title ? `<b>${esc(m.title)}</b><div class="small muted">${esc(m.area || "")}${m.pathways && m.pathways.length > 1 ? " · also " + m.pathways.slice(1, 3).map(p => esc(p.name)).join("; ") : ""}${m.example_metabolites && m.example_metabolites.length ? " · e.g. " + m.example_metabolites.slice(0, 2).map(esc).join(", ") : ""}</div>` : '<span class="muted">run scripts/annotate_network.py</span>'}
+        ${m.literature && m.literature.length ? modLit(m.literature) : ""}</td>
+      <td class="small">${m.n_lipid} · ${m.n_metabolite} · ${m.n_protein}</td>
+      <td>${x === undefined ? "–" : `${x >= 0 ? "▲" : "▼"} ${x.toFixed(2)}`}</td></tr>`; }).join("")}</tbody></table>
+    <div class="small muted" style="margin-top:8px">PubMed line: the module's most enriched Reactome pathways (from its proteins), each searched in PubMed as the biological concept it names (hover a pathway to see the search), counting publications together with cancer and with lung cancer in the title or abstract. Click a number to open the search. A measure of how studied that biology is in cancer, not a test.</div>
+    <div class="small muted" style="margin-top:8px">Biology: the most enriched Reactome pathway among the module's proteins and the most enriched lipid class among its lipids (hypergeometric test, FDR &lt; 0.05). Random modules of the same size give 0–1 significant pathways in total; these give ${d.modules.reduce((a, m) => a + (m.n_significant_pathways || 0), 0).toLocaleString()}.</div>
+    ${d.fit.biology_check ? `<h2 style="margin-top:14px">Does the geometry carry biology?</h2><table><thead><tr><th>Curated links</th><th>n</th><th>Median angle (link vs random)</th><th>AUROC</th></tr></thead><tbody>
+      ${d.fit.biology_check.map(b => `<tr><td>${esc(b.links)}<div class="small muted">${esc(b.kind)}</div></td><td>${b.n.toLocaleString()}</td><td>${b.median_angle_link_deg.toFixed(1)}° vs ${b.median_angle_random_deg.toFixed(0)}°</td><td><b>${b.auroc_short_distance.toFixed(2)}</b></td></tr>`).join("")}</tbody></table>
+      <div class="small muted">AUROC: how often a curated link is shorter in the disk than a random pair of the same node types (0.5 = no relation, 1 = always).</div>` : ""}
+    <div class="small muted" style="margin-top:8px">Tumour − normal: ${APP.mode === "real" ? "difference in mean module score between held-out CPTAC tumour and normal samples: the parts of the network that separate the tissues." : "difference in mean module score between synthetic tumour and non-tumour patients. With real data, this column shows which parts of the network separate tumours."}</div></div></div>`;
+  const ann = d.modules.map(m => ({ x: m.x, y: m.y, text: `<b>${m.module}</b>`, showarrow: false, font: { size: 11, color: v("--text-2") } }));
+  Plotly.newPlot("disk", diskTraces(n, false), diskLayout({ annotations: ann, dragmode: "pan" }), Object.assign({ scrollZoom: true }, PLOT_CFG));
+  main.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => {
+    const m = tr.dataset.m, on = !tr.classList.contains("sel");
+    main.querySelectorAll("tr.click").forEach(x => x.classList.toggle("sel", x === tr && on));
+    main.querySelectorAll("tr.click td").forEach(td => td.style.background = "");
+    if (on) tr.querySelectorAll("td").forEach(td => td.style.background = v("--brand-tint"));
+    const types = ["protein", "lipid", "metabolite"];          // same order as diskTraces
+    const op = types.map(t => n.type.map((x, i) => x === t ? i : -1).filter(i => i >= 0).map(i => !on || n.module[i] === m ? (t === "protein" ? .4 : .85) : .05));
+    Plotly.restyle("disk", { "marker.opacity": op }, [0, 1, 2]);
+  });
+}
+
+// ------------------------------------------------------------------ monitoring
+async function monitoring(main) {
+  const d = await api("/api/monitoring");
+  const au = d.auroc, keys = ["fused", ...STREAMS].filter(k => au[k] !== undefined);
+  const psiStatus = p => p === null ? ["–", ""] : p >= .2 ? ["▲ Alert", "b-high"] : p >= .1 ? ["● Watch", "b-intermediate"] : ["✓ Stable", "b-low"];
+  main.innerHTML = `<div class="head"><div><h1>Monitoring</h1><div class="muted">Model health on held-out patients (n = ${d.n_test} test). ${APP.mode === "real" ? "Public research data (tumour vs normal tissue, " + (APP.histology_aligned ? "CPTAC" : "CPTAC and TCGA") + "), so these numbers are not accuracy on real referrals with benign lesions." : "Synthetic data, so these numbers describe the demo, not real-world accuracy."}</div></div></div>
+  <div class="grid g5">
+    <div class="card stat"><div class="v">${au.fused.toFixed(2)}</div><div class="l">AUROC, fused score</div></div>
+    <div class="card stat"><div class="v">${(d.coverage * 100).toFixed(0)}%</div><div class="l">Conformal coverage (target ${(d.target_coverage * 100).toFixed(0)}%)</div></div>
+    <div class="card stat"><div class="v">${d.drift.filter(x => x.psi !== null && x.psi >= .2).length}</div><div class="l">Features drifting (PSI ≥ 0.2)</div></div>
+    <div class="card stat"><div class="v">${d.assistant.questions}</div><div class="l">Assistant questions this session</div></div>
+    <div class="card stat"><div class="v">${d.assistant.median_latency_ms === null ? "–" : d.assistant.median_latency_ms.toFixed(0) + " ms"}</div><div class="l">Assistant median latency</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h2>Discrimination by stream (AUROC)</h2><div id="auc" style="height:250px"></div><div class="small muted">0.5 = chance, 1.0 = perfect. Fusion should beat every single stream.</div></div>
+    <div class="card"><h2>Calibration</h2><div id="cal" style="height:250px"></div><div class="small muted">Dots on the diagonal mean a score of 70 really is ~70% tumour. Dot size = patients in the bin (bins with fewer than 3 are hidden).</div></div>
+    <div class="card"><h2>Input drift, last 4 weeks vs training</h2><table><thead><tr><th>Feature</th><th>PSI</th><th>Status</th></tr></thead><tbody>
+      ${d.drift.map(x => { const [l, c] = psiStatus(x.psi); return `<tr><td>${esc(x.feature)}</td><td>${x.psi === null ? "–" : x.psi.toFixed(3)}</td><td>${c ? `<span class="badge ${c}">${l}</span>` : l}</td></tr>`; }).join("")}</tbody></table>
+      <div class="small muted" style="margin-top:8px">Population stability index: below 0.1 stable, 0.1 to 0.2 watch, 0.2 and above investigate before trusting scores.</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Confirmed diagnoses entered by staff</h2>${d.confirmed.length ? `<table><thead><tr><th>Patient</th><th>Score</th><th>Tier</th><th>Confirmed</th><th>Agrees with score?</th><th>Recorded</th></tr></thead><tbody>
+      ${d.confirmed.map(c => `<tr class="click" data-id="${esc(c.patient_id)}"><td>${esc(c.patient_id)}</td><td><b>${c.score}</b></td><td>${tierBadge(c.tier)}</td><td>${esc(c.outcome)}</td>
+        <td>${c.agrees === null ? '<span class="muted">pending</span>' : c.agrees ? '<span class="badge b-low">✓ Yes</span>' : '<span class="badge b-high">✗ No: review</span>'}</td><td class="small">${esc(c.time)}</td></tr>`).join("")}</tbody></table>
+      <div class="small muted" style="margin-top:6px">Agreement uses a score of 50 as the cut-off. With enough confirmed cases, AUROC and calibration can be recomputed from them.</div>`
+      : `<div class="empty">None yet. On a patient page, record the confirmed diagnosis once histopathology is final.</div>`}</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Fusion weights</h2><div id="fw" style="height:200px"></div><div class="small muted">How much each stream's evidence counts in the final score.</div></div>
+    <div class="card"><h2>Audit log (assistant)</h2>${d.audit.length ? `<table><thead><tr><th>Time</th><th>Patient</th><th>Question</th><th>Tools</th></tr></thead><tbody>
+      ${d.audit.slice(0, 12).map(a => `<tr><td class="small">${esc(a.time.slice(11))}</td><td>${esc(a.patient_id || "–")}</td><td>${esc(a.question)}</td><td class="small muted">${a.tools.map(esc).join(", ")}</td></tr>`).join("")}</tbody></table>`
+      : `<div class="empty">No questions yet. Ask the assistant on a patient page, then come back here.</div>`}</div>
+  </div>`;
+  main.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => location.hash = "#/patient/" + tr.dataset.id);
+  Plotly.newPlot("auc", [{ type: "bar", x: keys.map(k => k === "fused" ? "Fused" : SLABEL[k].split(" ")[0]), y: keys.map(k => au[k]),
+    marker: { color: keys.map(k => k === "fused" ? v("--brand-dark") : v("--brand")) }, text: keys.map(k => au[k].toFixed(2)), textposition: "outside", cliponaxis: false,
+    hovertemplate: "%{x}: <b>%{y:.3f}</b><extra></extra>" }], baseLayout({ margin: { l: 40, r: 8, t: 14, b: 30 }, yaxis: { range: [0.4, 1.05], gridcolor: v("--grid") },
+      shapes: [{ type: "line", xref: "paper", x0: 0, x1: 1, y0: .5, y1: .5, line: { color: v("--axis"), dash: "dot" } }] }), PLOT_CFG);
+  Plotly.newPlot("cal", [{ type: "scatter", mode: "lines", x: [0, 1], y: [0, 1], line: { color: v("--axis"), dash: "dot", width: 1 }, hoverinfo: "skip" },
+    { type: "scatter", mode: "lines+markers", x: d.calibration.filter(c => c.n >= 3).map(c => c.pred), y: d.calibration.filter(c => c.n >= 3).map(c => c.obs), text: d.calibration.filter(c => c.n >= 3).map(c => c.n),
+      line: { color: v("--brand"), width: 2 }, marker: { size: d.calibration.filter(c => c.n >= 3).map(c => 7 + Math.sqrt(c.n) * 1.6), color: v("--brand"), line: { color: "#fff", width: 2 } },
+      hovertemplate: "predicted %{x:.0%}<br>observed <b>%{y:.0%}</b><br>n = %{text}<extra></extra>" }],
+    baseLayout({ margin: { l: 44, r: 10, t: 8, b: 40 }, xaxis: { range: [0, 1], tickformat: ".0%", title: { text: "predicted" }, gridcolor: v("--grid") },
+      yaxis: { range: [0, 1], tickformat: ".0%", title: { text: "observed" }, gridcolor: v("--grid") } }), PLOT_CFG);
+  const fw = d.fusion_weights;
+  Plotly.newPlot("fw", [{ type: "bar", orientation: "h", y: STREAMS.map(s => SLABEL[s]), x: STREAMS.map(s => fw[s]), marker: { color: v("--brand") },
+    text: STREAMS.map(s => fw[s].toFixed(2)), textposition: "outside", cliponaxis: false, hovertemplate: "%{y}: <b>%{x:.2f}</b><extra></extra>" }],
+    baseLayout({ margin: { l: 150, r: 40, t: 4, b: 28 }, yaxis: { autorange: "reversed" }, xaxis: { gridcolor: v("--grid"), zeroline: true, zerolinecolor: v("--axis") } }), PLOT_CFG);
+}
+
+// ------------------------------------------------------------------ how it works
+async function how(main) {
+  await appReady;
+  const real = APP.mode === "real";
+  const steps = [
+    ["Tissue → proteins", "Mass-spec proteomics (CPTAC) gives a log2 abundance per protein. Each one becomes a z-score against normal lung tissue."],
+    ["Proteins → network", "Each lipid and metabolite gets an activity from its nearest proteins, weighted by exp(−distance/τ)."],
+    ["Network → modules", "Activity is averaged per angular module, giving 12 module scores and a hub-weighted dysregulation index."],
+    real ? ["Streams → 1 score", APP.histology_aligned
+        ? "The network and H&E models each give evidence (a log-odds shift from the prior) for the same sample. " + (APP.fusion_mode === "learned" ? "Their weights are learned on calibration patients who have both." : "They are added with equal weights.") + " H&E and proteomics also each vote on the subtype (LUAD vs LSCC). Notes and clinical data are shown, not scored."
+        : "The network and histology models each give evidence (a log-odds shift from the prior), added with equal weights. The aligned CPTAC H&E models are not trained yet, so slides currently come from separate TCGA patients; once they are trained, every sample is scored with its own slide and the weights are learned. Notes and clinical data are shown, not scored."]
+         : ["4 streams → 1 score", "Network, histology, note and clinical models each give evidence. A logistic fusion adds it up and calibrates it into 0–100."],
+    ["Score → answer", "The assistant calls read-only tools, retrieves passages, writes a cited answer, and logs it."],
+  ];
+  main.innerHTML = `<div class="head"><div><h1>How it works</h1><div class="muted">${real ? "Notebooks 02–05 build the real-data version; notebook 00 explains each step with runnable code." : "Notebook 00 builds these steps one component at a time, with runnable code for each."}</div></div></div>
+  <div class="flow">${steps.map(([t, s], i) => `<div class="step"><div class="n">${i + 1}</div><b>${t}</b><span class="small">${s}</span></div>`).join("")}</div>
+  <div class="grid g2" style="margin-top:16px">
+   <div class="card"><h2>${real ? "What this app runs on" : "What is real and what is synthetic in this preview"}</h2><div class="kv">${(real ? [
+       ["Network", "<b>Real</b>: published HyperOnco embedding of metabolites, lipids and proteins, curated links, named modules (" + (APP.n_proteins || 0).toLocaleString() + " proteins)"],
+       ["Patients", APP.histology_aligned ? "<b>Real</b>: held-out CPTAC samples, each with its proteomics and its own H&E slide (public research data, de-identified)" : "<b>Real</b>: held-out CPTAC proteomics samples and TCGA slides from other patients (public research data, de-identified)"],
+       ["Models", "<b>Real</b>: trained locally on public data: network model (notebook 03), attention model on " + (APP.histology_aligned ? "the aligned CPTAC slides" : "TCGA slides") + " (notebook 04)"],
+       ["Fusion", APP.fusion_mode === "learned" ? "<b>Learned</b> weights (samples with both streams)" : "<b>Equal</b> weights (naive Bayes) until the aligned H&E models are trained"],
+       ["Doctor's notes", "<b>Real</b>: TCGA pathology reports where available (context only, not scored); example notes in the form are written for the demo"],
+       ["Scored streams", "<b>" + esc((APP.scored_streams || []).join(" + ") || "none") + "</b>"],
+       ["Assistant", "<b>" + (APP.assistant && APP.assistant.mode === "llm" ? "Local LLM" : "Template") + "</b>: " + assistantLabel()],
+       ["Limitation", (APP.histology_aligned ? "" : "Until the aligned slide models are trained, proteomics and slides come from different patients. ") + "The public cohorts have no benign lesions: the score separates tumour from normal tissue, not cancer from benign disease"],
+     ] : [
+       ["Network", "<b>Real</b>: HyperOnco metabolite–lipid distances, fitted disk, modules"],
+       ["Proteins", APP.protein_source === "real" ? "<b>Real</b>: HyperOnco protein layer (" + (APP.n_proteins || 0).toLocaleString() + " proteins)" : "<b>Synthetic</b>: " + (APP.n_proteins || 80) + " demo proteins placed in the disk until the protein distance tables are added"],
+       ["Patients", "<b>Synthetic</b>: proteomics, slide tiles, notes, age and sex, with a planted tumour signal"],
+       ["Methods", "<b>Real</b>: z-scoring, propagation, module scores, leakage guard, extraction, fusion, conformal sets, retrieval"],
+       ["Assistant", "<b>" + (APP.assistant && APP.assistant.mode === "llm" ? "Local LLM" : "Template") + "</b>: " + assistantLabel()],
+     ]).map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("")}</div></div>
+   <div class="card"><h2>Ask the knowledge base</h2><form class="ask" id="kbf"><input id="kbq" placeholder="e.g. How are missing streams handled?" aria-label="Question"><button class="btn">Ask</button></form><div id="kba" style="margin-top:10px"></div></div>
+  </div>`;
+  $("#kbf").onsubmit = async e => { e.preventDefault(); const q = $("#kbq").value.trim(); if (!q) return;
+    $("#kba").innerHTML = ""; const wait = pendingMsg($("#kba")); let a;
+    try { a = await api("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) }); }
+    catch (err) { wait.fail(err); return; }
+    wait.done(); $("#kba").innerHTML = `<div class="msg a">${md(a.answer)}</div>`; };
+}
+
+
+// ------------------------------------------------------------------ new assessment (intake form)
+async function newAssessment(main) {
+  const files = { proteomics_csv: null, tiles_csv: null };
+  main.innerHTML = `
+  <div class="head"><div><h1>New assessment</h1><div class="muted">Enter what you have for this patient. Only age and sex are required; each extra source adds evidence. Missing sources never count against the patient.</div></div>
+    <div class="row"><span class="small muted">Try it with example data:</span><button class="btn2" data-ex="tumour">${APP.mode === "real" ? "Load held-out tumour sample" : "Load tumour-like example"}</button><button class="btn2" data-ex="normal">${APP.mode === "real" ? "Load held-out normal sample" : "Load non-tumour example"}</button></div></div>
+  <div class="grid g-patient">
+  <form class="card" id="nf" novalidate>
+    <div class="form-sec"><div class="n">1</div><div><h2>Patient</h2><div class="small muted" style="margin-bottom:10px">Use the pseudonymised study or case ID, never the name.</div>
+      <div class="row"><label class="field">Patient / case ID<input id="f-id" placeholder="auto: NEW-001" style="width:170px"></label>
+      <label class="field">Age *<input id="f-age" type="number" min="1" max="119" required style="width:90px"></label>
+      <label class="field">Sex *<select id="f-sex" required><option value="">–</option><option value="F">Female</option><option value="M">Male</option></select></label></div></div></div>
+    <div class="form-sec"><div class="n">2</div><div><h2>Doctor's note</h2><div class="small muted" style="margin-bottom:8px">Paste the referral or clinic note. Sentences that state a diagnosis are removed automatically before scoring.</div>
+      <label class="field"><textarea id="f-note" placeholder="e.g. 64-year-old woman, former smoker, 30 pack-years. CT chest: 18 mm spiculated nodule in the right upper lobe. Persistent cough."></textarea></label></div></div>
+    <div class="form-sec"><div class="n">3</div><div><h2>Proteomics result</h2><div class="small muted" style="margin-bottom:8px">CSV from the proteomics lab: <code class="fmt">protein,log2_abundance</code>, one row per protein (gene symbol or UniProt).${APP.mode === "real" ? " Values must be on the training scale (CPTAC TMT log2 ratio to reference)." : ""}</div>
+      <div class="drop" id="d-prot"><span class="st" id="s-prot">No file chosen</span><span class="row"><input type="file" id="f-prot" accept=".csv,.txt" hidden><button type="button" class="btn2" data-pick="f-prot">Choose CSV…</button><button type="button" class="btn2" data-clear="prot" hidden>Remove</button></span></div></div></div>
+    <div class="form-sec"><div class="n">4</div><div><h2>Histology slide</h2>
+      ${APP.mode === "real" ? `<div class="small muted" style="margin-bottom:8px">Path of the whole-slide image <b>on this computer</b> (.svs, .tif, .ndpi, …). It is tiled, embedded and scored by the attention model (about 1–3 minutes on a CPU).</div>
+      <label class="field"><input id="f-slide" placeholder="e.g. C:\\slides\\case123.svs or /data/slides/case123.svs"></label>`
+      : `<div class="small muted" style="margin-bottom:8px">In production the scanned H&amp;E slide is picked up from the scanner automatically. In this preview, upload the tile model's output: <code class="fmt">row,col,tumour_prob</code>, one row per tissue tile (8 × 8 grid).</div>
+      <div class="drop" id="d-tiles"><span class="st" id="s-tiles">No file chosen</span><span class="row"><input type="file" id="f-tiles" accept=".csv,.txt" hidden><button type="button" class="btn2" data-pick="f-tiles">Choose CSV…</button><button type="button" class="btn2" data-clear="tiles" hidden>Remove</button></span></div>`}</div></div>
+    <div id="f-err"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px">
+      <div class="streams-now" id="sn"></div><button class="btn big" id="f-go">Score patient</button></div>
+  </form>
+  <div class="card"><h2>What happens when you click Score</h2>
+    <ol class="small" style="padding-left:18px;line-height:1.6;margin:0">
+      <li><b>Proteomics</b> values are z-scored against normal lung tissue and spread through the network to lipids and metabolites, giving module scores.</li>
+      <li><b>Slide</b> tiles are pooled with attention into slide evidence and a heatmap.</li>
+      <li><b>Note</b>: diagnosis statements are removed, then risk factors are extracted.</li>
+      <li>The frozen models turn each source into evidence; the fusion model combines them into a <b>0–100 score</b> with an uncertainty flag.</li>
+      <li>You land on the patient page: review it, ask the assistant, and later record the <b>confirmed diagnosis</b>.</li></ol>
+    <p class="small muted">Nothing is retrained when you score a patient, and nothing leaves this computer. Every assessment is written to the audit log.</p>
+    <h2 style="margin-top:16px">File formats</h2>
+    <div class="small">Proteomics:</div><pre class="small" style="background:#F6F8F8;padding:8px;border-radius:6px;margin:4px 0 10px">protein,log2_abundance
+P01,20.41
+P02,22.87
+…</pre>
+    ${APP.mode === "real" ? `<div class="small">Slide: any format OpenSlide reads (.svs, .tif, .ndpi, .mrxs, .scn), given as a file path on this computer.</div>
+    <div class="small muted" style="margin-top:6px">Download example: <a href="#" data-dl="proteomics_csv">proteomics.csv</a> (a held-out CPTAC sample)</div>`
+    : `<div class="small">Slide tiles:</div><pre class="small" style="background:#F6F8F8;padding:8px;border-radius:6px;margin:4px 0">row,col,tumour_prob
+0,1,0.12
+0,2,0.08
+…</pre>
+    <div class="small muted">Download examples: <a href="#" data-dl="proteomics_csv">proteomics.csv</a> · <a href="#" data-dl="tiles_csv">slide_tiles.csv</a></div>`}
+  </div></div>`;
+
+  const sn = () => { const on = { "Network": !!files.proteomics_csv, "Histology": !!files.tiles_csv || !!($("#f-slide") && $("#f-slide").value.trim()), "Note": !!$("#f-note").value.trim(), "Clinical": !!($("#f-age").value && $("#f-sex").value) };
+    $("#sn").innerHTML = `<span class="small muted" style="border:none;padding:3px 0">Evidence for this score:</span>` + Object.entries(on).map(([k, x]) => `<span class="${x ? "on" : ""}">${x ? "✓" : "–"} ${k}</span>`).join(""); };
+  const setFile = (key, text, label) => {
+    const k = key === "proteomics_csv" ? "prot" : "tiles"; files[key] = text;
+    if (!$("#d-" + k)) return;
+    $("#d-" + k).classList.toggle("ok", !!text); $("#s-" + k).innerHTML = text ? `✓ <b>${esc(label)}</b> · ${text.trim().split("\n").length - 1} rows` : "No file chosen";
+    main.querySelector(`[data-clear="${k}"]`).hidden = !text; sn(); };
+  main.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => $("#" + b.dataset.pick).click());
+  $("#f-prot").onchange = async e => { const f = e.target.files[0]; if (f) setFile("proteomics_csv", await f.text(), f.name); };
+  if ($("#f-tiles")) $("#f-tiles").onchange = async e => { const f = e.target.files[0]; if (f) setFile("tiles_csv", await f.text(), f.name); };
+  if ($("#f-slide")) $("#f-slide").addEventListener("input", () => sn());
+  main.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { setFile(b.dataset.clear === "prot" ? "proteomics_csv" : "tiles_csv", null); $("#f-" + b.dataset.clear).value = ""; });
+  ["f-note", "f-age", "f-sex"].forEach(id => $("#" + id).addEventListener("input", sn));
+  main.querySelectorAll("[data-ex]").forEach(b => b.onclick = async () => {
+    const ex = await api("/api/example?kind=" + b.dataset.ex);
+    $("#f-age").value = ex.age; $("#f-sex").value = ex.sex; $("#f-note").value = ex.note;
+    setFile("proteomics_csv", ex.proteomics_csv || null, ex.source_sample ? `held-out sample ${ex.source_sample}` : `example_proteomics_${b.dataset.ex}.csv`);
+    if (ex.tiles_csv) setFile("tiles_csv", ex.tiles_csv, `example_slide_tiles_${b.dataset.ex}.csv`);
+    if ($("#f-slide")) $("#f-slide").value = ex.slide_path || "";
+    sn(); $("#f-err").innerHTML = (ex.notice || []).map(t => `<div class="small muted" style="margin-top:4px">ℹ ${esc(t)}</div>`).join(""); });
+  main.querySelectorAll("[data-dl]").forEach(a => a.onclick = async e => { e.preventDefault();
+    const ex = await api("/api/example?kind=tumour"); const blob = new Blob([ex[a.dataset.dl]], { type: "text/csv" });
+    const u = URL.createObjectURL(blob); const t = document.createElement("a"); t.href = u; t.download = a.textContent; t.click(); URL.revokeObjectURL(u); });
+  $("#nf").onsubmit = async e => {
+    e.preventDefault(); $("#f-err").innerHTML = "";
+    const age = parseFloat($("#f-age").value), sex = $("#f-sex").value;
+    if (!age || !sex) { $("#f-err").innerHTML = `<div class="err">Please enter age and sex.</div>`; return; }
+    $("#f-go").disabled = true; $("#f-go").textContent = "Scoring…";
+    try {
+      const r = await fetch("/api/intake", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ age, sex, patient_id: $("#f-id").value.trim() || null, note: $("#f-note").value, ...files,
+                               slide_path: $("#f-slide") ? $("#f-slide").value.trim() || null : null }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.detail || "Could not score this patient.");
+      location.hash = "#/patient/" + encodeURIComponent(j.patient_id);
+    } catch (err) { $("#f-err").innerHTML = `<div class="err">${esc(err.message)}</div>`; $("#f-go").disabled = false; $("#f-go").textContent = "Score patient"; }
+  };
+  sn();
+}
+
+router();
+</script>
+</body>
+</html>

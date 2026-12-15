@@ -1,0 +1,20 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# large or regenerated data (rebuild with scripts/, see CLAUDE.md)
+data/real/
+data/reference/
+data/.assistant_busy
+models/histology_cptac*/
+backups/
+app.log
+*.log
+# local settings
+.claude/settings.local.json
+# large derived tables (rebuild: scripts/build_network.py, scripts/train_network_stream.py)
+data/network/*_distance.csv
+data/network/model/*.pkl
+models/network/*.pkl
+data/network/annotation/pubmed_cache.json

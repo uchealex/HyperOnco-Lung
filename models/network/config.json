@@ -1,0 +1,15 @@
+{
+  "k": 5,
+  "tau": 3.0,
+  "mode": "two-way",
+  "feature_set": "nodes",
+  "C": 0.05,
+  "prevalence": 0.5217391304347826,
+  "metrics": {
+    "calibration_auroc": 1.0,
+    "calibration_subtype_auroc": 0.9917355371900827,
+    "test_auroc": 0.9870801033591731,
+    "test_subtype_auroc": 0.9822134387351779
+  },
+  "n_train": 253
+}
