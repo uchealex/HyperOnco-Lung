@@ -75,20 +75,20 @@ class DrugService:
             if x["metabolite"] in focus:
                 by_met.setdefault(x["metabolite"], []).append(x)
         mim = []
-        for node, rows in by_met.items():
+        for node, pairs in by_met.items():
             a_val = float(activity.get(node, np.nan))
-            rows = sorted(rows, key=lambda r: (-r.get("n_shared_enzymes", 0), -r["tanimoto"]))
+            pairs = sorted(pairs, key=lambda r: (-r.get("n_shared_enzymes", 0), -r["tanimoto"]))
             mim.append({"metabolite": node, "name": self._name(node),
                         "activity": None if not np.isfinite(a_val) else round(a_val, 2),
                         "panel_marker": node in shifted_nodes,
-                        "n_enzymes": rows[0].get("n_metabolite_enzymes", 0),
+                        "n_enzymes": pairs[0].get("n_metabolite_enzymes", 0),
                         "hypothesis": ("compete with the raised metabolite at its enzymes" if a_val > 0 else
                                        "stand in for the lowered metabolite at its enzymes"),
                         "drugs": [{"drug": r["drug"], "tanimoto": r["tanimoto"], "identical": bool(r.get("identical")),
                                    "shared_enzymes": r.get("shared_enzymes", []), "support": r.get("support"),
                                    "novelty": novelty(self.by_name.get(r["drug"], {})),
                                    "cid": (self.by_name.get(r["drug"], {}).get("pubchem") or {}).get("CID")}
-                                  for r in rows[:4]]})
+                                  for r in pairs[:4]]})
         mim.sort(key=lambda x: (-max((d["shared_enzymes"] and 1 or 0) for d in x["drugs"]), not x["panel_marker"],
                                 -abs(x["activity"] or 0)))
         return {"available": True, "base_logit": round(float(sim.base_logit.iloc[0]), 3),

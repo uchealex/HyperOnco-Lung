@@ -40,9 +40,9 @@ SALTS = (r"\b(hydrochloride|dihydrochloride|hydrobromide|sodium|disodium|potassi
 
 def base_name(name: str) -> str:
     """'EFLORNITHINE HYDROCHLORIDE' -> 'eflornithine' (salt and hydrate forms merged)."""
-    n = re.sub(SALTS, "", name.lower())
-    n = re.sub(r"[,()]", " ", n)
-    return " ".join(n.split())
+    toks = re.sub(r"[,()]", " ", name.lower().replace("free base", "")).split()
+    keep = [t for t in toks if not re.fullmatch(SALTS, t)]
+    return " ".join(keep) if keep else toks[0] if toks else name.lower()   # drug IS the counterion: arginine, calcium
 
 
 def action_of(types: list[str]) -> str:

@@ -72,7 +72,10 @@ class Client:
                 self.cache.put(key, None)
                 return None
             r.raise_for_status()
-            v = r.json()
+            try:
+                v = r.json()
+            except ValueError:                   # 200 with HTML / empty body (BindingDB does this for some targets)
+                v = None
             self.cache.put(key, v)
             return v
         return None                                  # give up quietly (not cached: retried next run)

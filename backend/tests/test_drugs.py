@@ -91,3 +91,8 @@ def test_annotate_mimicry_finds_the_mechanistic_link():
     assert out[0]["shared_enzymes"] == [{"uniprot": "P00374", "gene": "DHFR", "action": "inhibits"}]
     assert out[0]["n_metabolite_enzymes"] == 2 and out[0]["support"].startswith("acts on")
     assert out[1]["n_shared_enzymes"] == 0 and out[1]["support"].startswith("structure only")
+
+
+def test_base_name_keeps_drugs_that_are_counterions():
+    assert base_name("ARGININE") == "arginine" and base_name("ARGININE HYDROCHLORIDE") == "arginine"
+    assert base_name("CALCIUM") == "calcium"
