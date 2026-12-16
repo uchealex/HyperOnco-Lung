@@ -100,3 +100,16 @@ def test_index_is_revalidated_so_ui_changes_are_not_hidden_by_the_browser_cache(
     r = c.get("/")
     assert r.status_code == 200
     assert "no-cache" in r.headers.get("cache-control", "")
+
+
+def test_intake_page_separates_scored_from_recorded_only():
+    """Age/sex and the note are recorded, not scored (scoring.py not_scored). The form must not
+    present them as evidence: one row of ticks read as if all four streams fed the score."""
+    from pathlib import Path
+
+    import hyperonco.preview.server as srv
+
+    html = (Path(srv.__file__).parent / "static" / "index.html").read_text()
+    assert "Scored:" in html and "Recorded only:" in html
+    assert "each extra source adds evidence" not in html        # contradicted the split
+    assert "Evidence for this score:" not in html               # the old, misleading label

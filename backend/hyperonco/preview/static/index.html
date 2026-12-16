@@ -699,7 +699,7 @@ async function how(main) {
 async function newAssessment(main) {
   const files = { proteomics_csv: null, tiles_csv: null };
   main.innerHTML = `
-  <div class="head"><div><h1>New assessment</h1><div class="muted">Enter what you have for this patient. Only age and sex are required; each extra source adds evidence. Missing sources never count against the patient.</div></div>
+  <div class="head"><div><h1>New assessment</h1><div class="muted">Enter what you have for this patient. Only age and sex are required. The proteomics result and the slide are scored; the note and age/sex are kept with the patient and given to the assistant, but do not change the score. Missing sources never count against the patient.</div></div>
     <div class="row"><span class="small muted">Try it with example data:</span><button class="btn2" data-ex="tumour">${APP.mode === "real" ? "Load held-out tumour sample" : "Load tumour-like example"}</button><button class="btn2" data-ex="normal">${APP.mode === "real" ? "Load held-out normal sample" : "Load non-tumour example"}</button></div></div>
   <div class="grid g-patient">
   <form class="card" id="nf" novalidate>
@@ -732,7 +732,7 @@ async function newAssessment(main) {
       <li><b>Proteomics</b> values are z-scored against normal lung tissue and spread through the network to lipids and metabolites, giving module scores.</li>
       <li><b>Slide</b> tiles are pooled with attention into slide evidence and a heatmap.</li>
       <li><b>Note</b>: diagnosis statements are removed, then risk factors are extracted.</li>
-      <li>The frozen models turn each source into evidence; the fusion model combines them into a <b>0–100 score</b> with an uncertainty flag.</li>
+      <li>The frozen models turn the <b>proteomics and the slide</b> into evidence; the fusion model combines those two into a <b>0–100 score</b> with an uncertainty flag. The note and age/sex are not scored &mdash; no public cohort has non-cancer patients to train them on.</li>
       <li>You land on the patient page: review it, ask the assistant, and later record the <b>confirmed diagnosis</b>.</li></ol>
     <p class="small muted">Nothing is retrained when you score a patient, and nothing leaves this computer. Every assessment is written to the audit log.</p>
     <h2 style="margin-top:16px">File formats</h2>
@@ -750,18 +750,24 @@ P02,22.87
   </div></div>`;
 
   const sn = () => { const on = { "Network": !!files.proteomics_csv, "Histology": !!files.tiles_csv || !!($("#f-slide") && $("#f-slide").value.trim()), "Note": !!$("#f-note").value.trim(), "Clinical": !!($("#f-age").value && $("#f-sex").value) };
-    // Only Network and Histology are scored. Age/sex ("Clinical") and the note are recorded and shown
-    // to the assistant, but carry NO weight in the score (scoring.py: not_scored = notes, clinical) -
-    // there is no public cohort with non-cancer patients to train them on. Ticking all four under
-    // "Evidence for this score" implied otherwise.
-    const SCORED = { Network: true, Histology: true, Note: false, Clinical: false };
-    $("#sn").innerHTML = `<span class="small muted" style="border:none;padding:3px 0">Inputs provided:</span>`
-      + Object.entries(on).map(([k, x]) => {
-          const tip = SCORED[k] ? (x ? `${k} is scored and will push the result` : `${k} is missing - it contributes nothing and never counts against the patient`)
-                                : `${k} is recorded and given to the assistant, but is NOT scored (no public training data with non-cancer patients)`;
-          return `<span class="${x ? (SCORED[k] ? "on" : "on info") : ""}" title="${tip}">${x ? "✓" : "–"} ${k}${SCORED[k] ? "" : "*"}</span>`;
-        }).join("")
-      + `<span class="small muted" style="border:none;padding:3px 0">* recorded, not scored</span>`; };
+    // Two separate rows, because these are two different kinds of input. Only Network and Histology are
+    // scored. Age/sex ("Clinical") and the note are recorded and given to the assistant, but carry NO
+    // weight in the score (scoring.py: not_scored = notes, clinical) - there is no public cohort with
+    // non-cancer patients to train them on. A single row of ticks read as if all four were evidence.
+    const SCORED = ["Network", "Histology"], RECORDED = ["Note", "Clinical"];
+    const chip = (k, scored) => {
+      const x = on[k];
+      const tip = scored ? (x ? `${k} is scored and will push the result`
+                              : `${k} is missing - it contributes nothing and never counts against the patient`)
+                         : (x ? `${k} is recorded and given to the assistant, but does not change the score`
+                              : `${k} not provided`);
+      return `<span class="${x ? (scored ? "on" : "on info") : ""}" title="${tip}">${x ? "✓" : "–"} ${k}</span>`;
+    };
+    const lbl = t => `<span class="small muted" style="border:none;padding:3px 0;min-width:112px">${t}</span>`;
+    $("#sn").innerHTML =
+        `<div class="streams-now" style="width:100%">${lbl("Scored:")}${SCORED.map(k => chip(k, true)).join("")}</div>`
+      + `<div class="streams-now" style="width:100%;margin-top:6px">${lbl("Recorded only:")}${RECORDED.map(k => chip(k, false)).join("")}`
+      + `<span class="small muted" style="border:none;padding:3px 0">kept with the patient and given to the assistant &mdash; no effect on the score</span></div>`; };
   const setFile = (key, text, label) => {
     const k = key === "proteomics_csv" ? "prot" : "tiles"; files[key] = text;
     if (!$("#d-" + k)) return;

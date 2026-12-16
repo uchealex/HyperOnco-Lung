@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (44 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (45 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -67,7 +67,8 @@ CT was dropped on purpose. Not a git repo.
 - Intake progress: `hyperonco/progress.py` (one global slot) + `GET /api/intake/progress`; the UI polls it while its
   POST /api/intake is in flight. Scoring a slide = ~3 min at 300 tiles on this CPU (was ~8 min at 1000).
 - Scored streams are ONLY network + histology. Age/sex ("clinical") and the note are recorded and given to the assistant
-  but carry no weight (`scoring.py` not_scored); the intake chips say "Inputs provided" with `*` = recorded, not scored.
+  but carry no weight (`scoring.py` not_scored). The intake form splits them into two rows, "Scored:" (network,
+  histology) and "Recorded only:" (note, clinical); the page copy must stay consistent with that split.
 - Machine: i7-8665U (4 cores), 15 GB RAM, no GPU. On battery it clocks at 1.1 GHz: keep it on AC for the pipeline.
 - Presentation: `docs/HyperOnco_Lung_presentation.pptx` (generator + assets in `docs/presentation/`).
 
