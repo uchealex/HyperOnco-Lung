@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (45 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (48 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -66,6 +66,11 @@ CT was dropped on purpose. Not a git repo.
   looked like it had not been applied. If the UI ever looks old, check this header before debugging the code.
 - Intake progress: `hyperonco/progress.py` (one global slot) + `GET /api/intake/progress`; the UI polls it while its
   POST /api/intake is in flight. Scoring a slide = ~3 min at 300 tiles on this CPU (was ~8 min at 1000).
+- Reliability on Monitoring (`scoring/reliability.py` -> `/api/monitoring` `reliability`): per stream on the TEST
+  split, errors at the 0.5 cut with an exact Clopper-Pearson 95% CI, the rule-of-three bound for zero errors, the
+  decision margin (min positive prob - max negative prob; NEGATIVE = classes overlap) and the borderline count.
+  Point of it: AUROC measures ordering only, so 1.00 coexists with 1/88 wrong at the cut, and n=88 cannot support
+  a claim tighter than ~6%. The fused AUROC tile prints 3 decimals so 0.995 is not shown as "1.00".
 - Scored streams are ONLY network + histology. Age/sex ("clinical") and the note are recorded and given to the assistant
   but carry no weight (`scoring.py` not_scored). The intake form splits them into two rows, "Scored:" (network,
   histology) and "Recorded only:" (note, clinical); the page copy must stay consistent with that split.

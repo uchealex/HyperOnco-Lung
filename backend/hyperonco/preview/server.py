@@ -288,7 +288,20 @@ def create_app(state):
                       "agrees": None if o["outcome"] == "pending" else
                       ((state.results[pid]["score"] >= 50) == (o["outcome"] == "tumour"))}
                      for pid, o in state.outcomes.items()]
-        return {"confirmed": confirmed[::-1],
+        # How far the held-out numbers can be trusted: error rate + exact CI, and the decision margin.
+        # Test split only - calibration was used to fit the fusion and the conformal threshold.
+        from ..scoring.fusion import STREAMS
+        from ..scoring.reliability import decision_quality
+        test = cl.index[cl.split == "test"]
+        yt = cl.label[test].values
+        rel = {"fused": decision_quality(yt, [state.results[i]["probability"] for i in test])}
+        for s in STREAMS:
+            ps = [(state.results[i].get("stream_probability") or {}).get(s) for i in test]
+            ps = [np.nan if v is None else v for v in ps]
+            q = decision_quality(yt, ps)
+            if q is not None:
+                rel[s] = q
+        return {"confirmed": confirmed[::-1], "reliability": _finite(rel),
                 "auroc": {k.replace("test_auroc_", ""): v for k, v in m.items() if k.startswith("test_auroc_")},
                 "n_test": m["n_test"], "coverage": m["conformal_coverage"], "target_coverage": 1 - state.model.alpha,
                 "calibration": calib, "drift": drift, "audit": state.audit[-50:][::-1],

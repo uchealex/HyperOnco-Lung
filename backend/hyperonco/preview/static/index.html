@@ -43,7 +43,7 @@ main:focus { outline: none; }
 .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); }
 .g-patient { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; }
 .stat .v { font-size: 30px; font-weight: 650; line-height: 1.1; }
-.stat .l { color: var(--text-2); font-size: 13px; margin-top: 4px; display: flex; gap: 6px; align-items: center; }
+.stat .l { color: var(--text-2); font-size: 13px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th { text-align: left; font-weight: 600; color: var(--text-2); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--grid); }
@@ -608,15 +608,33 @@ async function network(main) {
 async function monitoring(main) {
   const d = await api("/api/monitoring");
   const au = d.auroc, keys = ["fused", ...STREAMS].filter(k => au[k] !== undefined);
+  const rel = d.reliability || {};
+  // one decimal under 10%, none above: "6.2%" and "34%" both read cleanly, "6%" loses the point
+  const pct = x => x == null ? "–" : (x < 0.1 ? (100 * x).toFixed(1) : (100 * x).toFixed(0)) + "%";
   const psiStatus = p => p === null ? ["–", ""] : p >= .2 ? ["▲ Alert", "b-high"] : p >= .1 ? ["● Watch", "b-intermediate"] : ["✓ Stable", "b-low"];
   main.innerHTML = `<div class="head"><div><h1>Monitoring</h1><div class="muted">Model health on held-out patients (n = ${d.n_test} test). ${APP.mode === "real" ? "Public research data (tumour vs normal tissue, " + (APP.histology_aligned ? "CPTAC" : "CPTAC and TCGA") + "), so these numbers are not accuracy on real referrals with benign lesions." : "Synthetic data, so these numbers describe the demo, not real-world accuracy."}</div></div></div>
   <div class="grid g5">
-    <div class="card stat"><div class="v">${au.fused.toFixed(2)}</div><div class="l">AUROC, fused score</div></div>
+    <div class="card stat"><div class="v">${au.fused.toFixed(3)}</div><div class="l">AUROC, fused score${rel.fused ? `<span class="muted" style="flex-basis:100%">error ≤ ${pct(rel.fused.ci_high)} at 95% (n = ${rel.fused.n})</span>` : ""}</div></div>
     <div class="card stat"><div class="v">${(d.coverage * 100).toFixed(0)}%</div><div class="l">Conformal coverage (target ${(d.target_coverage * 100).toFixed(0)}%)</div></div>
     <div class="card stat"><div class="v">${d.drift.filter(x => x.psi !== null && x.psi >= .2).length}</div><div class="l">Features drifting (PSI ≥ 0.2)</div></div>
     <div class="card stat"><div class="v">${d.assistant.questions}</div><div class="l">Assistant questions this session</div></div>
     <div class="card stat"><div class="v">${d.assistant.median_latency_ms === null ? "–" : d.assistant.median_latency_ms.toFixed(0) + " ms"}</div><div class="l">Assistant median latency</div></div>
   </div>
+  <div class="card" style="margin-top:16px"><h2>How far these numbers go</h2>
+    <div class="small muted" style="margin-bottom:10px">AUROC measures <b>ordering only</b>: it can be 1.00 while a decision at 50 still errs. These columns say how often the decision is actually wrong on the ${d.n_test} held-out patients, how uncertain that estimate is at this sample size, and how close the nearest case came to crossing the line.</div>
+    <table><thead><tr><th>Stream</th><th>AUROC</th><th>Wrong at 50</th><th>Error rate (95% CI)</th><th>Margin</th><th>Borderline</th></tr></thead><tbody>
+    ${["fused", ...STREAMS].filter(k => rel[k]).map(k => { const r = rel[k];
+      return `<tr><td>${k === "fused" ? "<b>Fused score</b>" : esc(SLABEL[k])}</td>
+        <td>${au[k] != null ? au[k].toFixed(3) : "–"}</td>
+        <td>${r.errors} of ${r.n}</td>
+        <td>${pct(r.error_rate)} <span class="muted">(${pct(r.ci_low)} – ${pct(r.ci_high)})</span></td>
+        <td title="${r.margin >= 0 ? "lowest tumour probability minus highest normal probability" : "the classes OVERLAP in probability: at least one patient is ranked on the wrong side"}">${r.margin >= 0 ? "+" : ""}${r.margin.toFixed(3)}${r.margin < 0 ? ' <span class="badge b-intermediate">overlap</span>' : ""}</td>
+        <td>${r.n_borderline} <span class="muted">within ${r.near.toFixed(2)}</span></td></tr>`; }).join("")}
+    </tbody></table>
+    <div class="small muted" style="margin-top:8px">
+      <b>Error rate (95% CI)</b>: exact binomial (Clopper&#8211;Pearson). The upper end is the number to plan against &mdash; ${d.n_test} patients cannot support a tighter claim, however good the model is. Even <b>zero</b> errors on ${d.n_test} patients would only bound the true rate at ${rel.fused ? pct(rel.fused.zero_error_bound) : "~3/n"} (the &ldquo;rule of three&rdquo;): zero observed errors never means a zero error rate.<br>
+      <b>Margin</b>: lowest tumour probability minus highest normal probability. Positive = the classes are cleanly separated and that is the gap; negative = they overlap. A small margin means a single patient moving would change the headline.
+    </div></div>
   <div class="grid g3" style="margin-top:16px">
     <div class="card"><h2>Discrimination by stream (AUROC)</h2><div id="auc" style="height:250px"></div><div class="small muted">0.5 = chance, 1.0 = perfect. Fusion should beat every single stream.</div></div>
     <div class="card"><h2>Calibration</h2><div id="cal" style="height:250px"></div><div class="small muted">Dots on the diagonal mean a score of 70 really is ~70% tumour. Dot size = patients in the bin (bins with fewer than 3 are hidden).</div></div>

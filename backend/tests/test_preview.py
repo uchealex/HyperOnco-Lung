@@ -113,3 +113,40 @@ def test_intake_page_separates_scored_from_recorded_only():
     assert "Scored:" in html and "Recorded only:" in html
     assert "each extra source adds evidence" not in html        # contradicted the split
     assert "Evidence for this score:" not in html               # the old, misleading label
+
+
+def test_clopper_pearson_and_rule_of_three():
+    """The bounds must stay valid at k = 0, where the normal approximation collapses to [0, 0]."""
+    from hyperonco.scoring.reliability import clopper_pearson, rule_of_three
+
+    lo, hi = clopper_pearson(0, 88)
+    assert lo == 0.0 and 0.03 < hi < 0.05          # 0/88 still allows ~3-4% error
+    lo, hi = clopper_pearson(1, 88)
+    assert lo < 0.011 < hi and 0.05 < hi < 0.07    # the observed 1/88 sits inside its own interval
+    assert abs(rule_of_three(88) - 3 / 88) < 0.005
+    assert rule_of_three(0) == 1.0                 # no data bounds nothing
+
+
+def test_decision_quality_reports_margin_sign_and_errors():
+    """A negative margin means the classes overlap, which is what any error at the cut implies."""
+    import numpy as np
+
+    from hyperonco.scoring.reliability import decision_quality
+
+    y = np.array([0, 0, 1, 1])
+    clean = decision_quality(y, np.array([0.1, 0.2, 0.8, 0.9]))
+    assert clean["errors"] == 0 and clean["margin"] > 0
+    overlap = decision_quality(y, np.array([0.1, 0.7, 0.4, 0.9]))      # one of each on the wrong side
+    assert overlap["errors"] == 2 and overlap["margin"] < 0
+    assert decision_quality(np.array([1, 1]), np.array([0.9, 0.8])) is None    # one class: no AUROC sense
+    missing = decision_quality(y, np.array([0.1, np.nan, 0.8, 0.9]))
+    assert missing["n"] == 3                                            # patients without the stream drop out
+
+
+def test_monitoring_api_exposes_bounds_and_margins(state):
+    from fastapi.testclient import TestClient
+    from hyperonco.preview.server import create_app
+    d = TestClient(create_app(state)).get("/api/monitoring").json()
+    r = d["reliability"]["fused"]
+    assert r["ci_low"] <= r["error_rate"] <= r["ci_high"]
+    assert r["n"] == d["n_test"] and "margin" in r and "zero_error_bound" in r
