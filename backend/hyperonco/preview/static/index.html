@@ -158,7 +158,9 @@ const dots = s => `<span class="dots" aria-label="streams: ${s.join(", ")}">${ST
 const APP = {};
 const appReady = fetch("/api/overview").then(r => r.json()).then(d => {
   Object.assign(APP, d);
-  $("#banner").innerHTML = d.mode === "real"
+  $("#banner").innerHTML = d.demo
+    ? `<b>Public demo · recorded results.</b> Real output of the real models on ${d.demo.n_patients} held-out CPTAC patients, replayed from a bundle built ${esc(d.demo.built)} so it runs on a free 512 MB host. Scoring a new patient and the live LLM assistant need the full app &mdash; see the README for Docker. Not for clinical use.`
+    : d.mode === "real"
     ? `<b>Research prototype · real public data.</b> Patients are held-out ${d.histology_aligned ? "CPTAC research samples (proteomics + H&E slide of the same sample)" : "CPTAC and TCGA research samples"}; models trained locally. Network: ${d.n_proteins.toLocaleString()} proteins. Not for clinical use.`
     : `<b>Preview · synthetic patients.</b> Patients, slides and notes are generated. Network: ` +
       (d.protein_source === "real" ? `real metabolite, lipid and protein layers (${d.n_proteins.toLocaleString()} proteins).` : `real metabolite–lipid layers; ${d.n_proteins} <b>placeholder proteins</b> (demoprot:…) until the protein tables are added.`) + ` Not for clinical use.`;

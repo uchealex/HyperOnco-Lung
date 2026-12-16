@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "built": "2026-12-16 06:08",
+ "patients": [
+  "LUAD:C3L-00144",
+  "LUAD:C3L-00094",
+  "LUAD:11LU022",
+  "LUAD:C3L-00279",
+  "LUAD:C3L-00093",
+  "LUAD:11LU035",
+  "LUAD:11LU016",
+  "LUAD:C3L-00140",
+  "LUAD:C3L-00093.N",
+  "LUAD:C3L-00973.N",
+  "LUAD:C3N-00217.N",
+  "LUAD:C3N-01488.N",
+  "LUAD:C3N-02587.N",
+  "LSCC:C3L-02625.N",
+  "LSCC:C3L-03962.N",
+  "LSCC:C3N-01018.N",
+  "LSCC:C3N-02375.N",
+  "LSCC:C3N-04155.N",
+  "LUAD:C3N-02155.N",
+  "LUAD:C3N-00545",
+  "LSCC:C3L-02552",
+  "LUAD:C3L-00973",
+  "LUAD:C3N-00546",
+  "LUAD:C3N-01488",
+  "LUAD:C3N-02421",
+  "LSCC:C3L-01455",
+  "LSCC:C3L-02951",
+  "LSCC:C3N-00221",
+  "LSCC:C3N-02252",
+  "LSCC:C3N-03662",
+  "LSCC:C3N-02300.N"
+ ],
+ "n_patients": 31,
+ "questions_cached": 0,
+ "disabled": [
+  "score a new patient (needs the tile encoder, ~3 min of CPU per slide)",
+  "live LLM answers (llama3.2:3b needs ~3 GB of RAM)"
+ ]
+}
