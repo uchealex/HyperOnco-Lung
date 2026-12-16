@@ -78,7 +78,7 @@ def build_encoder(name: str = "resnet50", pretrained: bool | None = None, timm_k
 
 
 def encode_slide(path, model, transform, out_file: Path, batch: int = 64, quiet: bool = False,
-                 expect_dim: int | None = None, encoder_name: str | None = None, **grid_kw) -> Path:
+                 expect_dim: int | None = None, encoder_name: str | None = None, on_batch=None, **grid_kw) -> Path:
     """Tile one slide, embed every tile, save {features (float16), coords, grid, meta} to out_file (.npz).
 
     A cached .npz is reused only if its embedding width matches `expect_dim` (the current encoder's output
@@ -107,11 +107,15 @@ def encode_slide(path, model, transform, out_file: Path, batch: int = 64, quiet:
     g = tissue_grid(path, slide=slide, **grid_kw)
     dev = next(model.parameters()).device
     feats = []
-    with torch.no_grad():
+    if on_batch is not None:
+        on_batch(0, len(g.coords))              # start the clock BEFORE the first batch, else the ETA
+    with torch.no_grad():                       # is derived from an elapsed time of ~0 and is far too low
         for s in range(0, len(g.coords), batch):
             wait_while_assistant_busy()             # let the local LLM have the CPU while it answers
             x = torch.stack([transform(read_tile(slide, g, i)) for i in range(s, min(s + batch, len(g.coords)))]).to(dev)
             feats.append(model(x).float().cpu().numpy())
+            if on_batch is not None:                # report progress to the UI (batch granularity)
+                on_batch(min(s + batch, len(g.coords)), len(g.coords))
     F = np.concatenate(feats) if feats else np.zeros((0, 1), dtype=np.float32)
     out_file.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out_file, features=F.astype(np.float16), coords=g.coords, grid=g.grid,

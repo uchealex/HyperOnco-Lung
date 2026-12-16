@@ -116,6 +116,8 @@ nav a.newbtn:hover, nav a.newbtn.active { background: #C9654B; color: #fff; }
 .streams-now { display: flex; gap: 8px; flex-wrap: wrap; }
 .streams-now span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--axis); color: var(--text-2); }
 .streams-now span.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+/* present but NOT scored (note, clinical): outlined, not filled, so it never reads as evidence */
+.streams-now span.on.info { background: transparent; border: 1px dashed var(--axis); color: var(--text-2); }
 code.fmt { background: #F1F4F4; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
 .badge.b-new { background: #FDE9E3; color: #9A3B22; }
 .outc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -715,6 +717,13 @@ async function newAssessment(main) {
       : `<div class="small muted" style="margin-bottom:8px">In production the scanned H&amp;E slide is picked up from the scanner automatically. In this preview, upload the tile model's output: <code class="fmt">row,col,tumour_prob</code>, one row per tissue tile (8 × 8 grid).</div>
       <div class="drop" id="d-tiles"><span class="st" id="s-tiles">No file chosen</span><span class="row"><input type="file" id="f-tiles" accept=".csv,.txt" hidden><button type="button" class="btn2" data-pick="f-tiles">Choose CSV…</button><button type="button" class="btn2" data-clear="tiles" hidden>Remove</button></span></div>`}</div></div>
     <div id="f-err"></div>
+    <div id="f-prog" hidden style="margin-top:14px">
+      <div class="small" id="f-prog-label" style="margin-bottom:6px">Working…</div>
+      <div style="height:8px;background:#e8edf3;border-radius:999px;overflow:hidden">
+        <div id="f-prog-bar" style="height:100%;width:0%;background:#2f6fb5;border-radius:999px;transition:width .4s ease"></div>
+      </div>
+      <div class="small muted" id="f-prog-sub" style="margin-top:6px"></div>
+    </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px">
       <div class="streams-now" id="sn"></div><button class="btn big" id="f-go">Score patient</button></div>
   </form>
@@ -741,7 +750,18 @@ P02,22.87
   </div></div>`;
 
   const sn = () => { const on = { "Network": !!files.proteomics_csv, "Histology": !!files.tiles_csv || !!($("#f-slide") && $("#f-slide").value.trim()), "Note": !!$("#f-note").value.trim(), "Clinical": !!($("#f-age").value && $("#f-sex").value) };
-    $("#sn").innerHTML = `<span class="small muted" style="border:none;padding:3px 0">Evidence for this score:</span>` + Object.entries(on).map(([k, x]) => `<span class="${x ? "on" : ""}">${x ? "✓" : "–"} ${k}</span>`).join(""); };
+    // Only Network and Histology are scored. Age/sex ("Clinical") and the note are recorded and shown
+    // to the assistant, but carry NO weight in the score (scoring.py: not_scored = notes, clinical) -
+    // there is no public cohort with non-cancer patients to train them on. Ticking all four under
+    // "Evidence for this score" implied otherwise.
+    const SCORED = { Network: true, Histology: true, Note: false, Clinical: false };
+    $("#sn").innerHTML = `<span class="small muted" style="border:none;padding:3px 0">Inputs provided:</span>`
+      + Object.entries(on).map(([k, x]) => {
+          const tip = SCORED[k] ? (x ? `${k} is scored and will push the result` : `${k} is missing - it contributes nothing and never counts against the patient`)
+                                : `${k} is recorded and given to the assistant, but is NOT scored (no public training data with non-cancer patients)`;
+          return `<span class="${x ? (SCORED[k] ? "on" : "on info") : ""}" title="${tip}">${x ? "✓" : "–"} ${k}${SCORED[k] ? "" : "*"}</span>`;
+        }).join("")
+      + `<span class="small muted" style="border:none;padding:3px 0">* recorded, not scored</span>`; };
   const setFile = (key, text, label) => {
     const k = key === "proteomics_csv" ? "prot" : "tiles"; files[key] = text;
     if (!$("#d-" + k)) return;
@@ -768,14 +788,37 @@ P02,22.87
     const age = parseFloat($("#f-age").value), sex = $("#f-sex").value;
     if (!age || !sex) { $("#f-err").innerHTML = `<div class="err">Please enter age and sex.</div>`; return; }
     $("#f-go").disabled = true; $("#f-go").textContent = "Scoring…";
+    // Encoding a slide is ~300 tiles through a ViT on CPU: minutes. Poll the server for progress so the
+    // page does not look hung. The POST stays open throughout; the poll is a separate request.
+    const t0 = Date.now();
+    const mmss = s => `${Math.floor(s / 60)}m ${String(Math.round(s % 60)).padStart(2, "0")}s`;
+    $("#f-prog").hidden = false; $("#f-prog-bar").style.width = "0%";
+    $("#f-prog-label").textContent = "Reading the proteomics file…"; $("#f-prog-sub").textContent = "";
+    const poll = setInterval(async () => {
+      let p = null;
+      try { p = await (await fetch("/api/intake/progress")).json(); } catch (e) { return; }
+      const el = (Date.now() - t0) / 1000;
+      if (p && p.active) {
+        $("#f-prog-label").textContent = p.what === "encoding tiles"
+          ? `Encoding tile ${p.done} of ${p.total}` : "Finding tissue on the slide…";
+        $("#f-prog-bar").style.width = `${Math.max(p.percent || 0, 2)}%`;
+        $("#f-prog-sub").textContent = p.eta_s != null
+          ? `${mmss(el)} elapsed · about ${mmss(p.eta_s)} left` : `${mmss(el)} elapsed`;
+      } else {
+        $("#f-prog-sub").textContent = `${mmss(el)} elapsed`;
+      }
+    }, 1500);
     try {
       const r = await fetch("/api/intake", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ age, sex, patient_id: $("#f-id").value.trim() || null, note: $("#f-note").value, ...files,
                                slide_path: $("#f-slide") ? $("#f-slide").value.trim() || null : null }) });
-      const j = await r.json();
+      const body = await r.text();                     // may not be JSON if something upstream fails
+      let j; try { j = JSON.parse(body); } catch (e) { j = { detail: body.slice(0, 300) }; }
       if (!r.ok) throw new Error(j.detail || "Could not score this patient.");
+      $("#f-prog-bar").style.width = "100%"; $("#f-prog-label").textContent = "Done";
       location.hash = "#/patient/" + encodeURIComponent(j.patient_id);
-    } catch (err) { $("#f-err").innerHTML = `<div class="err">${esc(err.message)}</div>`; $("#f-go").disabled = false; $("#f-go").textContent = "Score patient"; }
+    } catch (err) { $("#f-err").innerHTML = `<div class="err">${esc(err.message)}</div>`; $("#f-go").disabled = false; $("#f-go").textContent = "Score patient"; $("#f-prog").hidden = true; }
+    finally { clearInterval(poll); }
   };
   sn();
 }

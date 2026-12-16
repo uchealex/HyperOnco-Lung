@@ -225,6 +225,12 @@ def create_app(state):
     def example(kind: str = "tumour"):
         return intake_api.example_inputs(state, kind=kind)
 
+    @app.get("/api/intake/progress")
+    def intake_progress():
+        """Polled by the UI while its POST /api/intake is still in flight (slide encoding takes minutes)."""
+        from ..progress import snapshot
+        return snapshot()
+
     @app.post("/api/intake")
     def intake(i: Intake):
         kw = dict(note=i.note, proteomics_csv=i.proteomics_csv, tiles_csv=i.tiles_csv, patient_id=i.patient_id)

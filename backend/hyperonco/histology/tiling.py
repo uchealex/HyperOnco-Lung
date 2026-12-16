@@ -16,6 +16,15 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+# Tiles kept per slide. ONE definition: the cohort was encoded at this cap and the models were trained,
+# calibrated and tested on bags this size, so new-patient intake must use it too. (They were two
+# independent defaults - 300 in the batch script, 1000 here - which made intake 3.3x slower than it
+# needed to be on bags larger than any the model saw.) Measured on the held-out split: subsampling the
+# stored 300-tile bags down to 50 changes no call and moves slide probability by < 0.011, so the cap is
+# well above what this cohort needs. That holds for bulk resections, where tumour is diffuse; a slide
+# with a SMALL tumour focus is not represented in CPTAC and would be sampled more thinly at any cap.
+MAX_TILES = 300
+
 
 def otsu(values: np.ndarray) -> float:
     hist, edges = np.histogram(values, bins=256, range=(0, 256))
@@ -53,7 +62,7 @@ def slide_mpp(slide) -> float | None:
     return 10.0 / float(obj) if obj else None        # 40x ≈ 0.25 µm/px, 20x ≈ 0.5 µm/px
 
 
-def tissue_grid(path, target_mpp: float = 0.5, tile_px: int = 224, max_tiles: int = 1000,
+def tissue_grid(path, target_mpp: float = 0.5, tile_px: int = 224, max_tiles: int = MAX_TILES,
                 min_tissue: float = 0.5, seed: int = 0, slide=None) -> TileGrid:
     slide = slide or open_slide(path)
     W, H = slide.dimensions

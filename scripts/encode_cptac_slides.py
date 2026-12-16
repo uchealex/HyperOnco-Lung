@@ -16,12 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from hyperonco.histology.encoder import build_encoder  # noqa: E402
+from hyperonco.histology.tiling import MAX_TILES  # noqa: E402
 from hyperonco.realdata.cptac_histology import encode_missing, slide_table  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--features", default=str(ROOT / "data/real/features_cptac"), help="tile-feature folder")
 ap.add_argument("--encoder", default=os.environ.get("HYPERONCO_ENCODER", "hf:owkin/phikon"))
-ap.add_argument("--max-tiles", type=int, default=300)
+ap.add_argument("--max-tiles", type=int, default=MAX_TILES)  # same cap as new-patient intake
 ap.add_argument("--watch", action="store_true")
 a = ap.parse_args()
 

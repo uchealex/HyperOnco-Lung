@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (39 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (43 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -54,6 +54,17 @@ CT was dropped on purpose. Not a git repo.
   + 3 RAG chunks; tool calling off by default (3B picked wrong tools, each round cost minutes; `HYPERONCO_AGENT_TOOLS=1` re-enables).
   ~2-3 min per answer on the throttled CPU. While answering, `data/.assistant_busy` pauses the slide encoder between tile
   batches (`hyperonco/busy.py`; stale after 15 min). Chat UI shows an elapsed-time "Thinking…" bubble and errors.
+- Slide tiles per slide: `histology/tiling.py` **`MAX_TILES = 300`**, used by BOTH the batch encoder and new-patient
+  intake (they were two independent defaults, 300 and 1000; intake scored bags 3.3x larger than any the model saw).
+  Measured on the held-out split: subsampling the stored 300-tile bags to 50 flips no call and moves slide probability
+  by < 0.011, and 300 is ~13% of the median slide (2,300 tissue tiles). That holds for bulk RESECTIONS, where tumour is
+  diffuse; a slide with a small tumour focus does not exist in CPTAC and would be sampled thinly at any cap. Attention is
+  near-uniform (top-10 of 300 tiles hold 8% of the mass), so the model averages rather than localises - raising the cap
+  at inference will not fix small-focus sensitivity; that needs a retrain with top-k pooling.
+- Intake progress: `hyperonco/progress.py` (one global slot) + `GET /api/intake/progress`; the UI polls it while its
+  POST /api/intake is in flight. Scoring a slide = ~3 min at 300 tiles on this CPU (was ~8 min at 1000).
+- Scored streams are ONLY network + histology. Age/sex ("clinical") and the note are recorded and given to the assistant
+  but carry no weight (`scoring.py` not_scored); the intake chips say "Inputs provided" with `*` = recorded, not scored.
 - Machine: i7-8665U (4 cores), 15 GB RAM, no GPU. On battery it clocks at 1.1 GHz: keep it on AC for the pipeline.
 - Presentation: `docs/HyperOnco_Lung_presentation.pptx` (generator + assets in `docs/presentation/`).
 

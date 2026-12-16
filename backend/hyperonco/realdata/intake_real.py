@@ -117,9 +117,24 @@ def add_patient(state, age, sex, note=None, proteomics_csv=None, tiles_csv=None,
         except Exception as e:  # noqa: BLE001
             raise IntakeError(f"Could not load the image encoder '{hs['meta'].get('encoder', 'resnet50')}' ({e.__class__.__name__}). "
                               "Check that torch/torchvision are installed and the weights can be downloaded once.")
-        f = load_features(encode_slide(p, model, tf,
-                                       Path(state.features_dir if hasattr(state, "features_dir") else p.parent) / f"{pid}.npz",
-                                       quiet=True, expect_dim=enc_dim, encoder_name=enc_name))
+        from .. import progress
+        # "finding tissue" covers tiling, which runs before the first batch and takes a few seconds;
+        # the first on_batch call replaces it with real counts.
+        progress.start("finding tissue on the slide", 1)
+        started = [False]
+
+        def on_batch(done, total):
+            if not started[0]:
+                progress.start("encoding tiles", total)
+                started[0] = True
+            progress.update(done)
+
+        try:
+            f = load_features(encode_slide(p, model, tf,
+                                           Path(state.features_dir if hasattr(state, "features_dir") else p.parent) / f"{pid}.npz",
+                                           quiet=True, expect_dim=enc_dim, encoder_name=enc_name, on_batch=on_batch))
+        finally:
+            progress.finish()                        # never leave the bar running after a failure
         if len(f["features"]) == 0:
             raise IntakeError("No tissue found on the slide.")
         want = hs["model"].config["in_dim"]                  # the slide model and the encoder must agree
