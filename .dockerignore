@@ -9,7 +9,5 @@ data/real/features_cptac*/
 data/reference/
 backups/
 dist/
-notebooks/
-docs/
 *.log
 .claude/
