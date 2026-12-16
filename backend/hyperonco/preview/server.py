@@ -100,13 +100,18 @@ def create_app(state):
 
     @app.get("/")
     def index():
-        return FileResponse(STATIC / "index.html")
+        # no-cache = "always revalidate", NOT "never cache": the ETag still makes a repeat load a cheap 304.
+        # Without a Cache-Control header browsers fall back to heuristic freshness (roughly 10% of the file's
+        # age), so after restarting the app with a changed UI the browser kept serving the old page from disk
+        # and never asked. The whole UI is this one file, so a stale copy hides every change.
+        return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
     @app.get("/static/plotly.min.js")
     def plotly_js():
         import plotly
         return FileResponse(Path(plotly.__file__).parent / "package_data" / "plotly.min.js",
-                            media_type="application/javascript")
+                            media_type="application/javascript",
+                            headers={"Cache-Control": "public, max-age=604800"})   # vendored, changes with the venv
 
     @app.get("/api/overview")
     def overview():

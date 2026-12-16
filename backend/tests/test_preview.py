@@ -89,3 +89,14 @@ def test_intake_scores_new_patient_and_validates(state):
     # confirmed diagnosis flows to monitoring
     c.post(f"/api/patient/{pid}/outcome", json={"outcome": "tumour"})
     assert c.get("/api/monitoring").json()["confirmed"][0]["patient_id"] == pid
+
+
+def test_index_is_revalidated_so_ui_changes_are_not_hidden_by_the_browser_cache(state):
+    """The UI is one HTML file. Without Cache-Control the browser applies heuristic freshness and keeps
+    serving a stale copy after the app restarts, hiding every UI change until a hard reload."""
+    from fastapi.testclient import TestClient
+    from hyperonco.preview.server import create_app
+    c = TestClient(create_app(state))
+    r = c.get("/")
+    assert r.status_code == 200
+    assert "no-cache" in r.headers.get("cache-control", "")

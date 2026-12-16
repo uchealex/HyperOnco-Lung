@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (43 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (44 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -61,6 +61,9 @@ CT was dropped on purpose. Not a git repo.
   diffuse; a slide with a small tumour focus does not exist in CPTAC and would be sampled thinly at any cap. Attention is
   near-uniform (top-10 of 300 tiles hold 8% of the mass), so the model averages rather than localises - raising the cap
   at inference will not fix small-focus sensitivity; that needs a retrain with top-k pooling.
+- UI is ONE file served by `GET /` with `Cache-Control: no-cache`. FileResponse sends no Cache-Control by
+  default, so browsers used heuristic freshness and kept a stale `index.html` after a restart - every UI change
+  looked like it had not been applied. If the UI ever looks old, check this header before debugging the code.
 - Intake progress: `hyperonco/progress.py` (one global slot) + `GET /api/intake/progress`; the UI polls it while its
   POST /api/intake is in flight. Scoring a slide = ~3 min at 300 tiles on this CPU (was ~8 min at 1000).
 - Scored streams are ONLY network + histology. Age/sex ("clinical") and the note are recorded and given to the assistant
