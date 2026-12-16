@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (58 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (59 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -81,6 +81,9 @@ CT was dropped on purpose. Not a git repo.
     records the REAL app's answers, `serve_demo` replays them. 37 MB RSS vs 1.13 GB for the full app, image 293 MB.
     `demo/bundle.py` must NOT import `preview.server` at module level (it pulls numpy/pandas; the slim image
     has neither) - there is a test for this.
+  - A clone that runs `fetch_models.py` has tile FEATURES and no DICOM. `cptac_histology.slide_table`
+    used to require the raw slide, so such a clone matched 0 slides and fusion died on a missing
+    `slide_logit`; it now accepts a slide whose features exist. Release v1.0.0 is published (4 assets).
   - Models/data too big for git live on a GitHub release: `scripts/fetch_models.py` (download),
     `scripts/package_release_assets.sh` (build + upload). ~220 MB. Raw slides (60 GB) are NOT needed.
   - MCP: `backend/hyperonco/mcp_server.py`, mcp SDK 2.x (`mcp.server.mcpserver.MCPServer`, not FastMCP).

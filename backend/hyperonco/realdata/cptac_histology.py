@@ -47,14 +47,19 @@ def slide_table(selected_csv: Path, slide_dir: Path, feature_dir: Path, only_com
     for r in sel.itertuples():
         folder = series_folder(slide_dir, r.patient_id, r.series_uid)
         done = is_complete(folder, r.series_size_MB)
-        if only_complete and not done:
+        sid = f"{r.cohort}:{r.patient_id}" + (".N" if r.tissue == "normal" else "")
+        feats = Path(feature_dir) / f"{sid.replace(':', '_')}.npz"
+        # A slide counts as usable when its raw DICOM is on disk OR it has already been encoded.
+        # scripts/fetch_models.py ships the tile features without the ~60 GB of slides, so a fresh
+        # clone has features and no DICOM; requiring the DICOM here matched 0 slides and left the
+        # histology frame without a slide_logit column.
+        if only_complete and not done and not feats.exists():
             continue
         dcm = sorted(folder.glob("*.dcm")) if done else []
-        sid = f"{r.cohort}:{r.patient_id}" + (".N" if r.tissue == "normal" else "")
         rows.append({"slide_id": sid, "patient_id": f"{r.cohort}:{r.patient_id}", "cohort": r.cohort, "tissue": r.tissue,
                      "label": int(r.tissue == "tumour"), "lscc": int(r.cohort == "LSCC"), "split": r.split,
                      "path": str(dcm[0]) if dcm else "", "series_uid": r.series_uid,
-                     "features": str(Path(feature_dir) / f"{sid.replace(':', '_')}.npz")})
+                     "features": str(feats)})
     t = pd.DataFrame(rows, columns=["slide_id", "patient_id", "cohort", "tissue", "label", "lscc", "split", "path",
                                     "series_uid", "features"])
     return t.drop_duplicates("slide_id").set_index("slide_id")

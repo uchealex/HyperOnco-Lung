@@ -145,3 +145,32 @@ def test_dockerignore_excludes_the_huge_folders():
     ig = (ROOT / ".dockerignore").read_text()
     for pat in ("data/real/cptac/slides/", ".venv/", ".git/"):
         assert pat in ig, pat
+
+
+# --------------------------------------------------------------------------- fetched-clone shape
+def test_encoded_slides_count_without_the_raw_dicom(tmp_path):
+    """A clone that ran scripts/fetch_models.py has tile features and NO slides: the 60 GB of
+    DICOM is deliberately not shipped. Requiring the DICOM here matched 0 slides, so the histology
+    frame had no slide_logit column and fusion died with a KeyError."""
+    import pandas as pd
+
+    from hyperonco.realdata.cptac_histology import slide_table
+
+    sel = tmp_path / "slides_selected.csv"
+    pd.DataFrame([
+        {"patient_id": "C3L-00001", "series_uid": "1.2.3", "series_size_MB": 500.0,
+         "cohort": "LUAD", "tissue": "tumour", "split": "test"},
+        {"patient_id": "C3L-00002", "series_uid": "4.5.6", "series_size_MB": 500.0,
+         "cohort": "LSCC", "tissue": "normal", "split": "test"},
+    ]).to_csv(sel, index=False)
+
+    slides = tmp_path / "slides"            # stays empty: no raw DICOM anywhere
+    feats = tmp_path / "features"
+    feats.mkdir()
+    (feats / "LUAD_C3L-00001.npz").write_bytes(b"")          # encoded
+    # LSCC_C3L-00002.N.npz deliberately absent: neither slide nor features
+
+    t = slide_table(sel, slides, feats)
+    assert list(t.index) == ["LUAD:C3L-00001"], "an encoded slide must survive without its DICOM"
+    assert t.loc["LUAD:C3L-00001", "path"] == ""             # and admit it has no raw slide
+    assert t.loc["LUAD:C3L-00001", "features"].endswith("LUAD_C3L-00001.npz")

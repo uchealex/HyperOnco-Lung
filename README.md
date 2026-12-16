@@ -49,7 +49,7 @@ pip install -r requirements.txt -r requirements-real.txt
 python scripts/fetch_models.py                         # weights + CPTAC-derived data (~220 MB)
 ollama pull llama3.2:3b && ollama pull nomic-embed-text
 bash scripts/run_app.sh                                # http://127.0.0.1:8770
-python -m pytest backend/tests -q                      # 58 tests
+python -m pytest backend/tests -q                      # 59 tests
 ```
 
 The ~60 GB of raw whole-slide images are **not** needed: the cohort runs on precomputed tile
