@@ -1,0 +1,9 @@
+# GitHub language statistics (Linguist).
+#
+# demo_bundle/ is recorded output of the real app, replayed by the free deployment -
+# not hand-written source, so it should not count towards the language bar.
+demo_bundle/** linguist-generated=true
+
+# The notebooks were removed from this repository on purpose. This keeps them out of
+# the statistics if any ever come back.
+*.ipynb linguist-detectable=false
