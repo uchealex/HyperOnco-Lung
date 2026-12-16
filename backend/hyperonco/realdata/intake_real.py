@@ -112,13 +112,21 @@ def add_patient(state, age, sex, note=None, proteomics_csv=None, tiles_csv=None,
             raise IntakeError(f"Slide file not found on this computer: {p}")
         from ..histology.encoder import encode_slide, load_features
         try:
-            model, _, tf = _encoder(hs["meta"].get("encoder", "resnet50"))
+            enc_name = hs["meta"].get("encoder", "resnet50")
+            model, enc_dim, tf = _encoder(enc_name)
         except Exception as e:  # noqa: BLE001
             raise IntakeError(f"Could not load the image encoder '{hs['meta'].get('encoder', 'resnet50')}' ({e.__class__.__name__}). "
                               "Check that torch/torchvision are installed and the weights can be downloaded once.")
-        f = load_features(encode_slide(p, model, tf, Path(state.features_dir if hasattr(state, "features_dir") else p.parent) / f"{pid}.npz", quiet=True))
+        f = load_features(encode_slide(p, model, tf,
+                                       Path(state.features_dir if hasattr(state, "features_dir") else p.parent) / f"{pid}.npz",
+                                       quiet=True, expect_dim=enc_dim, encoder_name=enc_name))
         if len(f["features"]) == 0:
             raise IntakeError("No tissue found on the slide.")
+        want = hs["model"].config["in_dim"]                  # the slide model and the encoder must agree
+        if f["features"].shape[1] != want:
+            raise IntakeError(f"The slide model expects {want}-d tile features but the encoder '{enc_name}' produced "
+                              f"{f['features'].shape[1]}-d. Retrain the slide models for this encoder, or delete the "
+                              f"cached features for {pid}.")
         pred = hs["model"].predict(f["features"])
         g = f["grid"]
         tiles = pd.DataFrame({"row": g[:, 0] - g[:, 0].min(), "col": g[:, 1] - g[:, 1].min(), "tumour_logit": pred["tile_logits"]})

@@ -77,15 +77,31 @@ def build_encoder(name: str = "resnet50", pretrained: bool | None = None, timm_k
     return model.eval().to(dev), dim, tf
 
 
-def encode_slide(path, model, transform, out_file: Path, batch: int = 64, quiet: bool = False, **grid_kw) -> Path:
-    """Tile one slide, embed every tile, save {features (float16), coords, grid, meta} to out_file (.npz)."""
+def encode_slide(path, model, transform, out_file: Path, batch: int = 64, quiet: bool = False,
+                 expect_dim: int | None = None, encoder_name: str | None = None, **grid_kw) -> Path:
+    """Tile one slide, embed every tile, save {features (float16), coords, grid, meta} to out_file (.npz).
+
+    A cached .npz is reused only if its embedding width matches `expect_dim` (the current encoder's output
+    dim). Without that check, swapping the encoder (ResNet50 2048 -> Phikon 768) silently serves stale
+    features of the wrong width and the classifier fails deep inside torch.
+    """
     import torch
 
     from ..busy import wait_while_assistant_busy
     from .tiling import open_slide, read_tile, tissue_grid
     out_file = Path(out_file)
     if out_file.exists():
-        return out_file
+        if expect_dim is None:
+            return out_file
+        try:
+            with np.load(out_file) as d:
+                got = int(d["features"].shape[1]) if d["features"].ndim == 2 else -1
+        except Exception:                                    # noqa: BLE001  (truncated/corrupt cache: re-encode)
+            got = -1
+        if got == expect_dim:
+            return out_file
+        if not quiet:
+            print(f"  {out_file.name}: cached features are {got}-d, encoder gives {expect_dim}-d - re-encoding")
     t0 = time.time()
     slide = open_slide(path)
     g = tissue_grid(path, slide=slide, **grid_kw)
@@ -99,7 +115,8 @@ def encode_slide(path, model, transform, out_file: Path, batch: int = 64, quiet:
     F = np.concatenate(feats) if feats else np.zeros((0, 1), dtype=np.float32)
     out_file.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out_file, features=F.astype(np.float16), coords=g.coords, grid=g.grid,
-                        meta=np.array([g.n_tissue, g.mpp or -1, g.step0], dtype=float))
+                        meta=np.array([g.n_tissue, g.mpp or -1, g.step0], dtype=float),
+                        encoder=np.array(encoder_name or "", dtype="U64"))
     if not quiet:
         print(f"  {Path(path).name}: {len(g.coords)} tiles (of {g.n_tissue} tissue tiles) in {time.time() - t0:.0f}s")
     return out_file

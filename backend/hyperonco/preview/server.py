@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import threading
 import time
+import traceback
 import webbrowser
 from pathlib import Path
 
@@ -235,6 +236,11 @@ def create_app(state):
             return intake_api.add_patient(state, i.age, i.sex, **kw)
         except IntakeError as e:
             raise HTTPException(422, str(e))
+        except Exception as e:                       # noqa: BLE001
+            # Starlette's default 500 body is the plain text "Internal Server Error", which the UI then
+            # tries to JSON.parse. Return the failure as JSON so the user sees it; full trace to the log.
+            traceback.print_exc()
+            raise HTTPException(500, f"Scoring failed: {e.__class__.__name__}: {e}")
 
     @app.post("/api/patient/{pid}/outcome")
     def outcome(pid: str, o: Outcome):

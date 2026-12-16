@@ -1,6 +1,7 @@
 """Patient-aligned CPTAC histology: slide<->sample matching, download completeness, learned fusion, subtype votes."""
 import numpy as np
 import pandas as pd
+import pytest
 
 from hyperonco.realdata.cptac_histology import slide_table
 from hyperonco.realdata.scoring import RealScoring
@@ -47,3 +48,38 @@ def test_learned_fusion_and_subtype_votes():
     assert set(out["p_lusc_sources"]) == {"proteomics", "H&E"} and 0 < out["p_lusc"] < 1
     fixed = RealScoring(bundle).calibrate(X, y, split)                 # no groups -> fixed naive-Bayes sum
     assert fixed.fusion_mode.startswith("fixed")
+
+
+def test_encode_slide_rejects_cache_from_a_different_encoder(tmp_path):
+    """A cached .npz written by another encoder must not be served to a model of a different width.
+
+    Regression: installing the Phikon models (768-d) left ResNet50 intake caches (2048-d) on disk;
+    encode_slide returned them unchanged and ABMIL failed inside LayerNorm with a 500.
+    """
+    import numpy as np
+
+    from hyperonco.histology.encoder import encode_slide
+
+    out = tmp_path / "NEW-001.npz"
+    np.savez_compressed(out, features=np.zeros((5, 2048), dtype=np.float16),
+                        coords=np.zeros((5, 2)), grid=np.zeros((5, 2), dtype=int), meta=np.zeros(3))
+
+    # matching width: served from cache, slide never opened (path does not exist, so opening would raise)
+    assert encode_slide("missing.svs", None, None, out, expect_dim=2048, quiet=True) == out
+
+    # mismatched width: must NOT return the stale cache. It falls through to re-encoding, which here
+    # fails on the missing slide file - any failure is correct; silently serving 2048-d features is not.
+    with pytest.raises(Exception):
+        encode_slide("missing.svs", None, None, out, expect_dim=768, quiet=True)
+
+
+def test_encode_slide_without_expect_dim_keeps_old_behaviour(tmp_path):
+    """Callers that pass no expect_dim still get the plain 'cache exists -> reuse' shortcut."""
+    import numpy as np
+
+    from hyperonco.histology.encoder import encode_slide
+
+    out = tmp_path / "s.npz"
+    np.savez_compressed(out, features=np.zeros((3, 768), dtype=np.float16),
+                        coords=np.zeros((3, 2)), grid=np.zeros((3, 2), dtype=int), meta=np.zeros(3))
+    assert encode_slide("missing.svs", None, None, out, quiet=True) == out
