@@ -26,7 +26,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = os.environ.get("HYPERONCO_RELEASE_REPO", "uchennaanyaegbunam/hyperonco-lung")
+REPO = os.environ.get("HYPERONCO_RELEASE_REPO", "uchealex/HyperOnco-Lung")
 DEFAULT_TAG = os.environ.get("HYPERONCO_RELEASE_TAG", "v1.0.0")
 
 # asset name -> (files it provides, why the app needs it)

@@ -1,6 +1,6 @@
 # HyperOnco Lung
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/uchennaanyaegbunam/hyperonco-lung)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/uchealex/HyperOnco-Lung)
 
 Lung tumour decision support from **CPTAC mass-spec proteomics**, read through the HyperOnco
 hyperbolic protein–lipid–metabolite network, plus **H&E slides of the same samples**. It gives a
@@ -34,7 +34,7 @@ what lets it run in 512 MB. Scoring a new patient and the live assistant need th
 **Run the real thing with Docker:**
 
 ```bash
-git clone https://github.com/uchennaanyaegbunam/hyperonco-lung && cd hyperonco-lung
+git clone https://github.com/uchealex/HyperOnco-Lung && cd HyperOnco-Lung
 docker compose up --build        # app on :8770, MCP on :8780/mcp, Ollama pulled automatically
 ```
 

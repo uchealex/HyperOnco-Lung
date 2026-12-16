@@ -35,7 +35,7 @@ RUN pip install --index-url https://download.pytorch.org/whl/cpu torch \
 COPY . .
 # Model weights and CPTAC-derived data are too large for git; fetch them from the release.
 # Override the repo/tag at build time:  --build-arg HYPERONCO_RELEASE_REPO=you/your-fork
-ARG HYPERONCO_RELEASE_REPO=uchennaanyaegbunam/hyperonco-lung
+ARG HYPERONCO_RELEASE_REPO=uchealex/HyperOnco-Lung
 ARG HYPERONCO_RELEASE_TAG=v1.0.0
 ARG FETCH_MODELS=1
 RUN if [ "$FETCH_MODELS" = "1" ]; then \
