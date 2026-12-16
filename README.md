@@ -49,7 +49,7 @@ pip install -r requirements.txt -r requirements-real.txt
 python scripts/fetch_models.py                         # weights + CPTAC-derived data (~220 MB)
 ollama pull llama3.2:3b && ollama pull nomic-embed-text
 bash scripts/run_app.sh                                # http://127.0.0.1:8770
-python -m pytest backend/tests -q                      # 48 tests
+python -m pytest backend/tests -q                      # 58 tests
 ```
 
 The ~60 GB of raw whole-slide images are **not** needed: the cohort runs on precomputed tile
@@ -86,18 +86,21 @@ Claude Desktop / Claude Code (`claude mcp add`), stdio:
 
 Read-only by default. `score_patient` blocks for ~3 minutes while 300 tiles go through the encoder.
 
-## Notebooks
+## Rebuilding it from scratch
 
-| Notebook | Data | What it does |
+Every stage is a script, resumable, in this order. You only need these to retrain; to just run the
+app, `scripts/fetch_models.py` gets the finished models.
+
+| Step | Command | What it does |
 |---|---|---|
-| `01_hyperbolic_network.ipynb` | your network | Loads the published embedding (no fitting), checks that curated links are short in the disk, finds the modules, names every node and labels every module by enrichment, saves the network model |
-| `00_build_the_app.ipynb` | synthetic patients | Builds the app component by component, with a primer on the AI building blocks, and launches the preview |
-| `02_download_real_data.ipynb` | **real** | Downloads UniProt ID mapping, CPTAC lung proteomics, selects the **CPTAC H&E slides of the same patients** (Imaging Data Commons), TCGA clinical data and (optionally) TCGA slides and pathology reports |
-| `03_real_network_model.ipynb` | **real** | Trains the network stream on CPTAC (node-level features, saved patient split); tests real vs shuffled network and direct proteins |
-| `04_real_histology_model.ipynb` | **real** | Tiles the aligned CPTAC slides, embeds tiles, trains ABMIL for tumour vs normal and LUAD vs LSCC; compares H&E and proteomics subtype calls on the same samples |
-| `05_build_real_app.ipynb` | **real** | Assembles the app (learned fusion, subtype votes, metabolic report, module biology) and launches it |
-
-Order: **01 → 00** for the synthetic preview; **01 (with the protein tables) → 02 → 03 → 04 → 05** for the real-data app.
+| Network | `python scripts/build_network.py --k 12` | Loads the published HyperOnco embedding (coordinates given, no fitting), checks curated links are short in the disk, finds the 12 modules |
+| Names | `python scripts/annotate_network.py` | PubChem/SwissLipids/gene names, Reactome + lipid-class enrichment per module (online once, then cached) |
+| Network stream | `python scripts/train_network_stream.py` | Node-level features on CPTAC, saved patient split; also tests real vs shuffled networks |
+| Slides | `bash scripts/finish_cptac_pipeline.sh` | Downloads the patient-aligned CPTAC slides, encodes tiles with Phikon, trains ABMIL (tumour/normal and LUAD/LSCC), installs the models |
+| Markers | `python scripts/build_marker_panel.py` | The 36-marker panel, learned on TRAIN only |
+| Literature | `python scripts/build_literature_evidence.py` | PubMed counts per marker and module (optional `NCBI_API_KEY` for 10 req/s) |
+| Drugs | `python scripts/build_drug_repurposing.py` | DGIdb / BindingDB / PubChem / ClinicalTrials.gov evidence for 1,635 approved drugs |
+| Demo | `python scripts/build_demo_bundle.py` | Records the real app's answers into `demo_bundle/` for the free deployment |
 
 ## Real data and real models
 
@@ -122,24 +125,6 @@ Settings: `HYPERONCO_OLLAMA_URL`, `HYPERONCO_CHAT_MODEL`, `HYPERONCO_EMBED_MODEL
 
 **Offline tests.** `backend/tests/` includes stand-ins for the external services (cptac, UniProt, GDC, Ollama) and synthetic slides, so the whole real-data path is tested without internet.
 
-## Quick start
-
-```bash
-cd hyperonco
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python -m pytest backend/tests -q                      # 48 tests, about a minute
-jupyter lab                                            # open notebooks/01_… then notebooks/00_…
-```
-
-Launch the app without a notebook:
-
-```bash
-python -c "import sys; sys.path.insert(0,'backend'); from hyperonco.preview.server import start_preview; import time; print(start_preview('.')); time.sleep(10**9)"
-```
-
-The app runs at http://127.0.0.1:8770 on the local machine; nothing is sent anywhere.
-
 ## Models at a glance
 
 | Stream | Preparation | Model |
@@ -160,9 +145,9 @@ them on (`scoring.py`, `not_scored`). The intake form labels them "Recorded only
 | Milestone | Content | Status |
 |---|---|---|
 | M1 | Network model + working preview | ✅ done |
-| M2 | CPTAC and TCGA lung data download, protein ID mapping | ✅ code ready (notebook 02) |
-| M3 | Stream models on real data, slide processing, shuffled-network comparison | ✅ code ready (notebooks 03, 04) |
-| M4 | Local LLM agent (Ollama), hybrid RAG, LLM note extraction | ✅ code ready (notebook 05); add hospital guidelines to `data/kb/` |
+| M2 | CPTAC lung data download, protein ID mapping | ✅ done |
+| M3 | Stream models on real data, slide processing, shuffled-network comparison | ✅ done |
+| M4 | Local LLM agent (Ollama), hybrid RAG, LLM note extraction | ✅ done; add hospital guidelines to `data/kb/` |
 | M5 | Docker, MCP server, free public demo, reliability bounds on Monitoring | ✅ done |
 
 ## Loading the protein layer (lipid–protein and metabolite–protein tables)
@@ -172,8 +157,8 @@ The metabolite–lipid layer is loaded from `data/network/metabolite_lipid_dista
 1. Copy the two files into `data/network/` with exactly these names:
    - `lipid_protein_distance.csv`
    - `metabolite_protein_distance.csv`
-2. Refit the network: run `notebooks/01_hyperbolic_network.ipynb`, or `python scripts/fit_network.py --k 12`. The summary table should list three blocks (`metabolite x lipid`, `lipid x protein`, `metabolite x protein`). For ~15,500 proteins, expect about **6 minutes and 1.5 GB of memory**. Metabolites and lipids are fitted jointly first; proteins are then placed against them, which is exact because the tables contain no protein–protein distances.
-3. Run `notebooks/00_build_the_app.ipynb`. Component 1 should print `protein layer: real (N proteins)`. The app banner then says "real metabolite, lipid and protein layers".
+2. Refit the network: `python scripts/fit_network.py --k 12`. The summary table should list three blocks (`metabolite x lipid`, `lipid x protein`, `metabolite x protein`). For ~15,500 proteins, expect about **6 minutes and 1.5 GB of memory**. Metabolites and lipids are fitted jointly first; proteins are then placed against them, which is exact because the tables contain no protein–protein distances.
+3. Restart the app. It should report `protein layer: real (N proteins)`, and the banner then says "real metabolite, lipid and protein layers".
 
 **Accepted format.** The HyperOnco protein tables (header `id`, UniProt accessions as rows, `pubchem:` or `SLM:` IDs as columns) load as they are. In general: wide CSV: first column = row IDs, header = column IDs, cells = distances. Either orientation works: proteins as rows or as columns. Long format (`source,target,distance`) also works. Lipid IDs must start with `SLM:` and metabolite IDs with `pubchem:`, as in the existing file. Protein IDs may be plain (`P49327`, `FASN`) or prefixed (`uniprot:P49327`), but both protein files must use the **same** protein IDs.
 
@@ -192,12 +177,11 @@ backend/hyperonco/demo/      recorded-bundle demo for the free public deployment
 backend/hyperonco/preview/   app state, intake, FastAPI server, single-page interface
 backend/hyperonco/realdata/  real-data downloaders (UniProt, CPTAC, GDC), stream training, real app state + intake
 backend/hyperonco/models/    local LLM / embedding client (Ollama)
-models/                      trained models written by notebooks 03 and 04
+models/                      trained models (network stream, Phikon+ABMIL slide models, drug screen)
 backend/tests/               unit and API tests
 data/network/                network distance files; model/ = fitted network model
 data/kb/                     knowledge base the assistant cites (hospital guidelines go here)
 docs/                        method notes
-notebooks/                   01 network, 00 build-the-app walkthrough
 scripts/                     command-line network fit
 ```
 

@@ -12,6 +12,12 @@ backups/
 app.log
 *.log
 dist/
+
+# Not published: the slide deck and its assets, and the notebooks. They stay on disk.
+notebooks/
+docs/presentation/
+docs/backup presentation/
+docs/HyperOnco_Lung_presentation.*
 # NOTE: demo_bundle/ is intentionally NOT ignored - the Render deploy serves it and has no models.
 # local settings
 .claude/settings.local.json
