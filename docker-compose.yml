@@ -1,0 +1,78 @@
+# Full app plus its local LLM.
+#
+#   docker compose up --build          app on http://localhost:8770, MCP on http://localhost:8780/mcp
+#   docker compose --profile demo up   just the recorded demo (no models, no Ollama)
+#
+# First start pulls llama3.2:3b (~2 GB) and nomic-embed-text (~270 MB) into the ollama-models volume.
+# On a CPU-only machine an assistant answer takes 2-3 minutes; everything else is fast.
+
+services:
+  app:
+    build:
+      context: .
+      target: full
+    ports:
+      - "8770:8770"
+    environment:
+      HYPERONCO_OLLAMA: http://ollama:11434
+      PORT: "8770"
+    volumes:
+      # Keep models and fetched data outside the image so a rebuild does not re-download them,
+      # and so you can point the app at slides on the host.
+      - ./models:/app/models
+      - ./data/real:/app/data/real
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mcp:
+    # Same image, serving the MCP tools over streamable HTTP at /mcp instead of the UI.
+    build:
+      context: .
+      target: full
+    command: ["python", "-m", "hyperonco.mcp_server", "--http", "--host", "0.0.0.0", "--port", "8780"]
+    ports:
+      - "8780:8780"
+    environment:
+      HYPERONCO_OLLAMA: http://ollama:11434
+    volumes:
+      - ./models:/app/models
+      - ./data/real:/app/data/real
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    # Pull the two models on first boot, then hand over to the server.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama serve &
+        until ollama list > /dev/null 2>&1; do sleep 1; done
+        ollama pull llama3.2:3b
+        ollama pull nomic-embed-text
+        wait
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list > /dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+    restart: unless-stopped
+
+  demo:
+    profiles: ["demo"]
+    build:
+      context: .
+      target: demo
+    ports:
+      - "8770:8770"
+    restart: unless-stopped
+
+volumes:
+  ollama-models:

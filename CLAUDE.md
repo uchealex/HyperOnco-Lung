@@ -7,7 +7,7 @@ CT was dropped on purpose. Not a git repo.
 
 ## Environment
 - Python venv `.venv` (made with uv, **has no pip**): `uv pip install --python .venv/bin/python <pkg>`
-- Tests: `.venv/bin/python -m pytest backend/tests -q` (48 pass)
+- Tests: `.venv/bin/python -m pytest backend/tests -q` (58 pass)
 - OpenSlide 4 reads the DICOM slides; `idc-index` + s5cmd download them (Google Cloud mirror, `source_bucket_location="gcs"`).
 
 ## Where things stand (2026-12-15)
@@ -74,6 +74,19 @@ CT was dropped on purpose. Not a git repo.
 - Scored streams are ONLY network + histology. Age/sex ("clinical") and the note are recorded and given to the assistant
   but carry no weight (`scoring.py` not_scored). The intake form splits them into two rows, "Scored:" (network,
   histology) and "Recorded only:" (note, clinical); the page copy must stay consistent with that split.
+- Shipping (2026-12-16): `Dockerfile` has two stages - `full` (torch, Phikon, MCP) and `demo`, which is
+  LAST so `docker build .` and Render's blueprint get the small one. `docker-compose.yml` runs app + mcp +
+  ollama. `render.yaml` deploys the demo on the free plan.
+  - Demo = `backend/hyperonco/demo/` + committed `demo_bundle/` (31 patients, 38 MB): `scripts/build_demo_bundle.py`
+    records the REAL app's answers, `serve_demo` replays them. 37 MB RSS vs 1.13 GB for the full app, image 293 MB.
+    `demo/bundle.py` must NOT import `preview.server` at module level (it pulls numpy/pandas; the slim image
+    has neither) - there is a test for this.
+  - Models/data too big for git live on a GitHub release: `scripts/fetch_models.py` (download),
+    `scripts/package_release_assets.sh` (build + upload). ~220 MB. Raw slides (60 GB) are NOT needed.
+  - MCP: `backend/hyperonco/mcp_server.py`, mcp SDK 2.x (`mcp.server.mcpserver.MCPServer`, not FastMCP).
+    Tools drive the same FastAPI app via an in-process TestClient, so parity needs no maintenance.
+    Writes (`score_patient`, `record_outcome`) only with `--allow-writes`, never in demo mode.
+    Raise `ToolError` for expected failures, else the client sees a generic "Error executing tool X".
 - Machine: i7-8665U (4 cores), 15 GB RAM, no GPU. On battery it clocks at 1.1 GHz: keep it on AC for the pipeline.
 - Presentation: `docs/HyperOnco_Lung_presentation.pptx` (generator + assets in `docs/presentation/`).
 

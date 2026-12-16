@@ -13,6 +13,6 @@ What the demo cannot do, and says so in the UI: score a NEW patient (that needs 
 visitor can click through - cohort, patient, network, monitoring, drug repurposing - is the real
 output of the real models on held-out CPTAC samples.
 """
-from .bundle import BUNDLE_VERSION, serve_demo
+from .bundle import BUNDLE_VERSION, demo_app, serve_demo
 
-__all__ = ["serve_demo", "BUNDLE_VERSION"]
+__all__ = ["serve_demo", "demo_app", "BUNDLE_VERSION"]

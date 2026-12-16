@@ -1,20 +1,14 @@
-# Milestones 1 + app preview
+# Core app: network stream, fusion, UI, API. No slide encoding and no LLM (see requirements-real.txt).
 numpy>=1.26
 pandas>=2.1
 scipy>=1.11
 scikit-learn>=1.4
+joblib>=1.3
 networkx>=3.2
-matplotlib>=3.8
 plotly>=5.20
-jupyterlab>=4.1
 fastapi>=0.110
 uvicorn>=0.29
-httpx>=0.27            # used by the API test client in notebook 00 and the tests
-ipywidgets>=8.1
+pydantic>=2.6
+httpx>=0.27            # the API test client used by the tests and the MCP server
+requests>=2.31         # UniProt, PubMed, DGIdb, PubChem, BindingDB, ClinicalTrials.gov
 pytest>=8.0
-
-# Added in later milestones (listed so you can see what's coming):
-# M2 data:      requests, cptac, openslide-python
-# M3 models:    torch, torchvision (histology), joblib
-# M4 agent/RAG: ollama (local LLM server), sentence-transformers, pypdf
-# M5 app:       sqlalchemy, prometheus-client, pyjwt

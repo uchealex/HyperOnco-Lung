@@ -1,0 +1,15 @@
+# Keep the build context small: without this, `docker build` ships the 60 GB slide folder.
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/real/cptac/slides/
+data/real/features_cptac*/
+data/reference/
+backups/
+dist/
+notebooks/
+docs/
+*.log
+.claude/

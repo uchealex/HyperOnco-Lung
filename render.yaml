@@ -1,0 +1,26 @@
+# Render blueprint: deploys the PUBLIC DEMO on the free plan.
+#
+# The demo replays a recorded bundle (demo_bundle/) of the real models' output on held-out CPTAC
+# patients. It is not a cut-down model - the numbers are the real ones; it simply does not recompute
+# them, which is what lets it run in 512 MB.
+#
+# Why not the full app here: it holds the propagation kernel, the proteomics matrix, torch and the
+# slide models in memory - about 1.1 GB measured - and the assistant's llama3.2:3b needs ~3 GB more.
+# That needs a Standard instance or larger, and Render has no GPU, so slide encoding stays slow.
+# Run the full app locally instead:  docker compose up --build
+#
+# The free plan spins a service down after ~15 minutes of inactivity; the next visit takes
+# a few seconds to wake it.
+services:
+  - type: web
+    name: hyperonco-lung-demo
+    runtime: docker
+    plan: free
+    region: frankfurt            # change to oregon / singapore / ohio / virginia if nearer to you
+    dockerfilePath: ./Dockerfile # the final stage is `demo`, so no build target is needed
+    dockerContext: .
+    healthCheckPath: /api/overview
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "8770"

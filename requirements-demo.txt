@@ -1,0 +1,7 @@
+# Demo / Render deployment: replays a recorded bundle (demo_bundle/), so NO torch, no sklearn
+# models, no propagation kernel. This is what keeps the image small enough for a 512 MB host.
+#   HYPERONCO_DEMO=demo_bundle bash scripts/run_app.sh
+fastapi>=0.110
+uvicorn>=0.29
+plotly>=5.20            # the UI fetches plotly.min.js from the installed package
+pydantic>=2.6

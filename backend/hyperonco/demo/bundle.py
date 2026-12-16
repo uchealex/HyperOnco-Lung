@@ -20,7 +20,32 @@ import re
 import time
 from pathlib import Path
 
+from pydantic import BaseModel as _BaseModel
+
 BUNDLE_VERSION = 1
+
+# The UI file, found WITHOUT importing preview.server: that module imports numpy and pandas, which
+# the demo image deliberately does not install.
+STATIC = Path(__file__).resolve().parents[1] / "preview" / "static"
+
+
+# NOTE: these must stay at module level. With `from __future__ import annotations` every annotation is
+# a string, and FastAPI resolves it against the MODULE globals. A model defined inside serve_demo() is
+# invisible there, so FastAPI silently falls back to treating the body as a query parameter and the
+# endpoint answers 422 instead of running.
+class Ask(_BaseModel):
+    question: str
+    patient_id: str | None = None
+
+
+class Intake(_BaseModel):
+    age: float | None = None
+    sex: str | None = None
+    note: str | None = None
+    proteomics_csv: str | None = None
+    tiles_csv: str | None = None
+    slide_path: str | None = None
+    patient_id: str | None = None
 
 
 def slug(pid: str) -> str:
@@ -111,14 +136,13 @@ def build_bundle(state, out: Path, n_patients: int = 24, questions: list[str] | 
 
 
 # --------------------------------------------------------------------------- serve
-def serve_demo(bundle: Path, port: int = 8770, open_browser: bool = False, quiet: bool = False):
-    """A FastAPI app that answers from a recorded bundle. Same routes as the real server."""
-    import uvicorn
+def demo_app(bundle: Path):
+    """Build (but do not run) a FastAPI app that answers from a recorded bundle.
+
+    Separate from serve_demo so the MCP server can drive it in-process with a test client.
+    """
     from fastapi import FastAPI, HTTPException
     from fastapi.responses import FileResponse, JSONResponse
-    from pydantic import BaseModel
-
-    from ..preview.server import STATIC
 
     bundle = Path(bundle)
     if not (bundle / "meta.json").exists():
@@ -134,19 +158,6 @@ def serve_demo(bundle: Path, port: int = 8770, open_browser: bool = False, quiet
         return JSONResponse(json.loads(f.read_text()))
 
     app = FastAPI(title="HyperOnco Lung (demo)")
-
-    class Ask(BaseModel):
-        question: str
-        patient_id: str | None = None
-
-    class Intake(BaseModel):
-        age: float | None = None
-        sex: str | None = None
-        note: str | None = None
-        proteomics_csv: str | None = None
-        tiles_csv: str | None = None
-        slide_path: str | None = None
-        patient_id: str | None = None
 
     @app.get("/")
     def index():
@@ -223,8 +234,18 @@ def serve_demo(bundle: Path, port: int = 8770, open_browser: bool = False, quiet
         f = STATIC / "favicon.ico"
         return FileResponse(f) if f.exists() else JSONResponse({}, status_code=404)
 
+    app.state.meta = meta
+    return app
+
+
+def serve_demo(bundle: Path, port: int = 8770, open_browser: bool = False, quiet: bool = False):
+    """Run the demo app on a port."""
+    import uvicorn
+
+    app = demo_app(Path(bundle))
     if not quiet:
-        print(f"demo bundle: {meta['n_patients']} patients, built {meta['built']}")
+        m = app.state.meta
+        print(f"demo bundle: {m['n_patients']} patients, built {m['built']}", flush=True)
     url = f"http://127.0.0.1:{port}"
     if open_browser:
         import webbrowser

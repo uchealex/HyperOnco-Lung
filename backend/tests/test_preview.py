@@ -33,14 +33,6 @@ def test_leakage_guard_and_extraction():
     assert extract("2.4 cm mass in the right upper lobe")["nodule_mm"] == 24
 
 
-@pytest.fixture(scope="module")
-def state():
-    if not (ROOT / "data/network/model/network_meta.json").exists():
-        pytest.skip("run notebook 01 or scripts/fit_network.py first")
-    from hyperonco.preview.state import build_state
-    return build_state(ROOT)
-
-
 def test_fusion_contributions_add_up(state):
     from scipy.special import expit
     pid = state.cohort.clinical.index[0]

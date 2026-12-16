@@ -11,6 +11,8 @@ models/histology_cptac*/
 backups/
 app.log
 *.log
+dist/
+# NOTE: demo_bundle/ is intentionally NOT ignored - the Render deploy serves it and has no models.
 # local settings
 .claude/settings.local.json
 # large derived tables (rebuild: scripts/build_network.py, scripts/train_network_stream.py)
